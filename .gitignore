@@ -1,0 +1,5 @@
+TensileBench_Data/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tensile Bench — pull-test your 3D prints with an Arduino and a load cell</title>
+<meta name="description" content="Tensile Bench logs force from an HX711 load cell through an Arduino Nano into Chrome, then turns every pull into peak stress, series statistics and an A4 test certificate. Runs offline on a Windows PC.">
+<meta name="theme-color" content="#1f2429">
+<link rel="canonical" href="https://almohands87.github.io/TensileBench/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tensile Bench">
+<meta property="og:title" content="Tensile Bench — pull-test your 3D prints on your own bench">
+<meta property="og:description" content="An Arduino Nano, an HX711 load cell and Chrome become a tensile test logger: live force, peak stress, Mean / SD / CV for every series, and an A4 test certificate.">
+<meta property="og:url" content="https://almohands87.github.io/TensileBench/">
+<meta property="og:image" content="https://almohands87.github.io/TensileBench/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N.">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.classList.add('js');
+try{var s=localStorage.getItem('tb-theme');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-theme',s);}catch(e){}
+</script>
+<style>
+/* ---------- tokens (DESIGN.md, v1.8 lab-workstation skin) ---------- */
+:root{
+  --chassis:#1f2429;--chassis-2:#2a3036;--chassis-line:#3b434b;
+  --chassis-ink:#f1f3f5;--chassis-muted:#aab4bd;
+  --chassis-live:#4cd18b;--chassis-rec:#ff7480;--chassis-off:#5c656e;
+  --chassis-signal:#4ea3f0;--chassis-signal-hover:#71b6f5;--on-chassis-signal:#04213b;
+  --rec-key:#d12f41;--on-rec-key:#fff;--run:#1d8a4b;
+  --signal:#0a62b0;--signal-hover:#1474c9;--on-signal:#fff;
+  --scope:#111417;--scope-ink:#f1f3f5;--scope-muted:#8f9aa4;--scope-major:#2b3238;--scope-minor:#1a1f23;
+  --scope-trace:#5ab4ff;--held:#ffd166;--scope-run:#2fae67;--on-scope-run:#06210f;
+  --tile:#0e2236;--tile-ink:#eaf3ff;--tile-label:#9fb8d2;
+  --bg:#e3e6e9;--surface:#fff;--surface-alt:#f4f5f7;--surface-top:#eaedf0;
+  --line:#d3d8dd;--line-strong:#9ea8b1;--ink:#15181b;--muted:#505a64;
+  --accent-ink:#8a6100;--warn:#985a00;--live:#1e7f4c;
+  --plot-bg:#fff;--plot-major:#d3d8dd;--plot-minor:#eef0f2;--plot-ink:#15181b;--plot-muted:#505a64;
+  --trace-1:#0b62b0;--trace-2:#b45d00;
+  --focus:#0a62b0;
+  --din:Bahnschrift,"DIN Alternate","D-DIN","Segoe UI",system-ui,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
+  --r-key:3px;--r-panel:6px;
+  --wrap:1320px;--gutter:clamp(16px,4vw,48px);--head:64px;
+  --shadow-float:0 24px 48px -20px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.12);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --chassis:#121518;--chassis-2:#1c2024;--chassis-line:#30373e;
+  --run:#2fae67;--signal:#4ea3f0;--signal-hover:#71b6f5;--on-signal:#04213b;
+  --tile:#0b1a29;
+  --bg:#1a1e22;--surface:#23282d;--surface-alt:#1e2327;--surface-top:#2c3238;
+  --line:#363d44;--line-strong:#525b65;--ink:#e9ecef;--muted:#a3adb6;
+  --accent-ink:#ffc21a;--warn:#ffb86b;--live:#4cd18b;
+  --plot-bg:#111417;--plot-major:#2b3238;--plot-minor:#1a1f23;--plot-ink:#f1f3f5;--plot-muted:#8f9aa4;
+  --trace-1:#5ab4ff;--trace-2:#ffc21a;
+  --focus:#f0b24a;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --chassis:#121518;--chassis-2:#1c2024;--chassis-line:#30373e;
+  --run:#2fae67;--signal:#4ea3f0;--signal-hover:#71b6f5;--on-signal:#04213b;
+  --tile:#0b1a29;
+  --bg:#1a1e22;--surface:#23282d;--surface-alt:#1e2327;--surface-top:#2c3238;
+  --line:#363d44;--line-strong:#525b65;--ink:#e9ecef;--muted:#a3adb6;
+  --accent-ink:#ffc21a;--warn:#ffb86b;--live:#4cd18b;
+  --plot-bg:#111417;--plot-major:#2b3238;--plot-minor:#1a1f23;--plot-ink:#f1f3f5;--plot-muted:#8f9aa4;
+  --trace-1:#5ab4ff;--trace-2:#ffc21a;
+  --focus:#f0b24a;color-scheme:dark;
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 12px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+@media (min-width:1024px){body{font-size:1.0625rem}}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--din);font-weight:600;margin:0;line-height:1.08;letter-spacing:-.008em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.chassis{background:var(--chassis);color:var(--chassis-ink);--focus:#ffc21a}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--chassis-signal);color:var(--on-chassis-signal);
+  font:600 1rem/1 var(--din);padding:14px 18px;border-radius:var(--r-key);text-decoration:none}
+.skip:focus{top:12px;outline-color:#ffc21a}
+
+/* ---------- keys ---------- */
+.key{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;
+  border:1px solid transparent;border-radius:var(--r-key);font:500 1rem/1 var(--din);text-decoration:none;
+  cursor:pointer;background:none;color:inherit;transition:background-color .15s,border-color .15s,color .15s}
+.key svg{width:20px;height:20px;flex:none}
+.key-lg{min-height:52px;padding:0 24px;font-size:1.0625rem}
+.key-primary{background:var(--signal);color:var(--on-signal)}
+.key-primary:hover{background:var(--signal-hover)}
+.key-quiet{border-color:var(--line-strong);color:var(--ink)}
+.key-quiet:hover{background:var(--surface-top)}
+.chassis .key-primary{background:var(--chassis-signal);color:var(--on-chassis-signal)}
+.chassis .key-primary:hover{background:var(--chassis-signal-hover)}
+.chassis .key-quiet{border-color:var(--chassis-muted);color:var(--chassis-ink)}
+.chassis .key-quiet:hover{background:var(--chassis-2)}
+.icon-key{width:44px;padding:0}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--chassis-line)}
+.head-row{display:flex;align-items:center;gap:8px;min-height:var(--head)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;min-height:44px;padding-right:6px;border-radius:var(--r-key)}
+.brand img{width:36px;height:36px}
+.brand b{font:600 1.125rem/1 var(--din)}
+.brand small{font:500 .8125rem/1 var(--din);color:var(--chassis-muted);margin-left:6px}
+.nav{display:none;gap:2px;margin-right:8px}
+.nav a{font:500 .9375rem/1 var(--din);color:var(--chassis-muted);text-decoration:none;padding:14px 12px;border-radius:var(--r-key)}
+.nav a:hover{color:var(--chassis-ink);background:var(--chassis-2)}
+.head-row .theme-btn{display:none}
+.menu{border-top:1px solid var(--chassis-line);padding:8px var(--gutter) 16px}
+.menu a{display:flex;align-items:center;min-height:48px;font:500 1.0625rem/1 var(--din);text-decoration:none;color:var(--chassis-ink);border-bottom:1px solid var(--chassis-line)}
+.menu .theme-btn{margin-top:12px;width:auto;padding:0 16px}
+@media (max-width:420px){.brand small{display:none}}
+@media (min-width:960px){
+  .nav{display:flex}.head-row .theme-btn{display:inline-flex}.menu-btn,.menu{display:none!important}
+}
+.theme-btn .moon{display:none}
+[data-mode="dark"] .sun{display:none}[data-mode="dark"] .moon{display:block}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - var(--head));display:flex;align-items:center;padding-block:clamp(36px,7vh,88px)}
+.hero-grid{display:grid;gap:clamp(32px,4.5vw,64px);align-items:center}
+@media (min-width:1100px){.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.eyebrow{font:500 .9375rem/1.3 var(--din);color:var(--chassis-muted);margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,1.25rem + 4.9vw,4.6rem);line-height:1;letter-spacing:-.018em;max-width:13ch}
+.hero .lede{font-size:clamp(1.0625rem,.98rem + .38vw,1.25rem);line-height:1.55;color:var(--chassis-muted);max-width:34em;margin:22px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.meta{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font:500 .9375rem/1.3 var(--din);color:var(--chassis-muted)}
+.meta li{display:flex;align-items:center;gap:8px}
+.meta li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--chassis-live)}
+@media (max-width:519px){.actions .key{width:100%}}
+
+/* ---------- trace panel (the bench's own display) ---------- */
+.trace{margin:0;background:var(--chassis-2);border:1px solid var(--chassis-line);border-radius:var(--r-panel);overflow:hidden;box-shadow:var(--shadow-float)}
+.trace-head{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;border-bottom:1px solid var(--chassis-line);font:500 .9375rem/1.2 var(--din)}
+.lamp{width:11px;height:11px;border-radius:50%;flex:none;background:var(--chassis-off)}
+.lamp[data-state="live"]{background:var(--chassis-live);box-shadow:0 0 10px rgba(76,209,139,.55)}
+.lamp[data-state="rec"]{background:var(--chassis-rec);box-shadow:0 0 12px rgba(255,116,128,.7);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.rec-tag{background:var(--rec-key);color:var(--on-rec-key);font:600 .75rem/1 var(--din);letter-spacing:.06em;padding:4px 7px;border-radius:2px}
+.spec{margin-left:auto;color:var(--chassis-muted);text-align:right;font-size:.875rem}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:var(--chassis-line);border-bottom:1px solid var(--chassis-line)}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;background:var(--tile);padding:12px 16px 14px;min-width:0}
+.tile dt{font:500 .875rem/1.2 var(--din);color:var(--tile-label)}
+.tile dd{margin:6px 0 0;font:500 clamp(1.75rem,1.2rem + 1.7vw,2.6rem)/1 var(--din);font-stretch:87.5%;color:var(--tile-ink);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile dd small{font-size:.48em;font-stretch:100%;color:var(--tile-label);margin-left:5px}
+.tile.held::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--held)}
+.tile.held dd{color:var(--held)}
+.scope{background:var(--scope);position:relative}
+.scope svg{width:100%;height:auto}
+.trace-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px 12px 10px 16px;border-top:1px solid var(--chassis-line)}
+.trace-cap{font-size:.875rem;line-height:1.4;color:var(--chassis-muted);margin-right:auto;flex:1 1 220px}
+.seg{display:inline-flex;border:1px solid var(--chassis-muted);border-radius:var(--r-key);overflow:hidden}
+.seg button{min-height:44px;min-width:84px;padding:0 14px;border:0;background:none;color:var(--chassis-ink);font:500 .9375rem/1 var(--din);cursor:pointer}
+.seg button+button{border-left:1px solid var(--chassis-muted)}
+.seg button[aria-pressed="true"]{background:var(--chassis-signal);color:var(--on-chassis-signal)}
+.seg button:focus-visible{outline-offset:-3px}
+.play{min-width:96px}
+
+/* ---------- sections ---------- */
+.section{padding-block:clamp(64px,9vw,128px)}
+.surface{background:var(--surface)}
+.kicker{font:500 .9375rem/1.3 var(--din);color:var(--accent-ink);margin-bottom:14px}
+.section h2{font-size:clamp(1.9rem,1.2rem + 2.5vw,3.25rem);max-width:20ch}
+.section .lede{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);color:var(--muted);max-width:62ch;margin-top:18px}
+
+/* ---------- results ---------- */
+.proof-grid{display:grid;gap:28px;margin-top:44px}
+@media (min-width:1080px){.proof-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:40px}}
+.plot-card{margin:0;border:1px solid var(--line);border-radius:var(--r-panel);overflow:hidden;background:var(--plot-bg)}
+.plot-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 16px;background:var(--surface-alt);border-bottom:1px solid var(--line);font:500 .9375rem/1.3 var(--din)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.legend li{display:flex;align-items:center;gap:8px}
+.swatch{width:20px;height:3px;border-radius:2px}
+.plot-head .note{margin-left:auto;color:var(--muted);font-size:.875rem}
+.plot{position:relative}
+.plot svg{width:100%;height:auto;touch-action:pan-y}
+.readout{position:absolute;pointer-events:none;z-index:2;background:var(--chassis);color:var(--chassis-ink);font:500 .875rem/1.35 var(--din);
+  font-variant-numeric:tabular-nums;padding:8px 10px;border-radius:var(--r-key);box-shadow:var(--shadow-float);white-space:nowrap}
+.readout b{display:block;font-weight:600}
+.plot-card figcaption{padding:12px 16px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);background:var(--surface)}
+.js .plot .curve{stroke-dasharray:1;stroke-dashoffset:1}
+.js .plot.drawn .curve{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1)}
+@media (prefers-reduced-motion:reduce){.js .plot .curve{stroke-dashoffset:0!important;transition:none!important}}
+.series{width:100%;border-collapse:collapse;font-family:var(--din);font-variant-numeric:tabular-nums;font-size:1rem}
+.series caption{text-align:left;font:600 1.0625rem/1.3 var(--din);padding-bottom:12px}
+.series th,.series td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.series th:first-child,.series td:first-child{text-align:left;padding-left:0}
+.series thead th{font-weight:500;font-size:.875rem;color:var(--muted);border-bottom:1px solid var(--line-strong)}
+.series .grp th{text-align:left;padding:18px 0 8px;font-weight:600;border-bottom:1px solid var(--line-strong)}
+.series .grp .swatch{display:inline-block;vertical-align:middle;margin-right:10px}
+.series .grp span.dir{font-weight:500;color:var(--muted)}
+.series .stat td,.series .stat th{background:var(--surface-alt);font-weight:600}
+.series .stat th{padding-left:10px}
+.series .stat.first td,.series .stat.first th{border-top:1px solid var(--line-strong)}
+.ratio{margin-top:22px;font:500 1.125rem/1.45 var(--din);display:flex;gap:14px;align-items:baseline;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface-alt)}
+.ratio strong{font:600 2.25rem/1 var(--din);font-stretch:87.5%;color:var(--ink)}
+.fine{font-size:.875rem;color:var(--muted);margin-top:14px}
+
+/* ---------- steps ---------- */
+.steps{list-style:none;padding:0;margin:48px 0 0;display:grid;gap:36px 24px}
+@media (min-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1240px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step-vis{aspect-ratio:4/3;background:var(--scope);color:var(--scope-ink);border-radius:var(--r-panel);padding:16px;
+  font:500 .8125rem/1.3 var(--din);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden;border:1px solid var(--chassis-line)}
+.step-no{font:600 .9375rem/1 var(--din);color:var(--muted);margin:20px 0 8px}
+.step h3{font-size:1.375rem;margin-bottom:8px}
+.step p:last-child{color:var(--muted)}
+.mini-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--scope-minor);border-radius:var(--r-key)}
+.mini-row span:first-child{color:var(--scope-muted)}
+.mini-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--scope-major);border-radius:999px;align-self:flex-start}
+.mini-key{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 14px;border-radius:var(--r-key);font-weight:500}
+.mk-blue{background:var(--chassis-signal);color:var(--on-chassis-signal)}
+.mk-run{background:var(--scope-run);color:var(--on-scope-run)}
+.mk-end{background:var(--rec-key);color:var(--on-rec-key)}
+.mk-ghost{border:1px solid var(--chassis-off);color:var(--scope-ink)}
+.mini-keys{display:flex;gap:8px;flex-wrap:wrap}
+.mini-url{font-family:var(--mono);font-size:.75rem;color:var(--scope-muted);padding:6px 10px;border:1px solid var(--scope-major);border-radius:var(--r-key);align-self:stretch}
+.mini-tile{background:var(--tile);border-radius:var(--r-key);padding:8px 12px;color:var(--tile-label)}
+.mini-tile b{display:block;font-size:1.5rem;font-stretch:87.5%;color:var(--tile-ink);font-variant-numeric:tabular-nums}
+.mini-tile.rec{background:var(--rec-key);color:var(--on-rec-key)}
+.mini-tile.rec b{color:var(--on-rec-key)}
+
+.wire-box{fill:none;stroke:var(--scope-muted);stroke-width:1.5}
+.wire-t{fill:var(--scope-ink);font:600 13px var(--din)}
+.wire-m{fill:var(--scope-muted);font:500 11px var(--din)}
+.wire-k{fill:var(--scope-trace);font:600 11px var(--din)}
+.wire-p{stroke:var(--scope-muted);stroke-width:1.5;fill:none}
+.wire-s{stroke:var(--scope-trace);stroke-width:2;fill:none}
+.step-vis svg{width:100%;height:auto}
+/* ---------- features + certificate ---------- */
+.feat-grid{display:grid;gap:48px}
+@media (min-width:1080px){.feat-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:64px}}
+.feats{display:grid;margin-top:40px}
+@media (min-width:720px){.feats{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}}
+.feat{padding:22px 0;border-top:1px solid var(--line)}
+.feat h3{font-size:1.25rem;margin-bottom:8px}
+.feat p{color:var(--muted)}
+.cert-fig{margin:0}
+@media (min-width:1080px){.cert-fig{position:sticky;top:calc(var(--head) + 32px)}}
+.cert{container-type:inline-size;aspect-ratio:210/297;background:#fff;color:#15181b;border-radius:2px;box-shadow:var(--shadow-float);
+  padding:6.5cqw 7cqw;display:flex;flex-direction:column;gap:2.6cqw;font:400 2.35cqw/1.35 var(--sans);overflow:hidden;
+  max-width:520px;margin-inline:auto;border:1px solid #d3d8dd}
+.cert .c-head{display:flex;align-items:center;gap:2.4cqw;border-bottom:.5cqw solid #15181b;padding-bottom:2.4cqw}
+.cert .c-head img{width:8cqw;height:8cqw}
+.cert .c-title{font:600 3.6cqw/1.1 var(--din)}
+.cert .c-sub{font:500 2.2cqw/1.2 var(--din);color:#505a64}
+.cert .c-no{margin-left:auto;text-align:right;font:600 2.5cqw/1.25 var(--din);font-variant-numeric:tabular-nums}
+.cert .c-no span{display:block;font-weight:500;color:#505a64;font-size:2cqw}
+.cert .c-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:.25cqw solid #9ea8b1}
+.cert .c-grid div{padding:1.3cqw 1.6cqw;border-right:.25cqw solid #d3d8dd;border-bottom:.25cqw solid #d3d8dd}
+.cert .c-grid div:nth-child(4n){border-right:0}
+.cert .c-grid div:nth-last-child(-n+4){border-bottom:0}
+.cert .c-grid span{display:block;font:500 1.85cqw/1.2 var(--din);color:#505a64}
+.cert .c-grid b{font:600 2.3cqw/1.25 var(--din)}
+.cert .c-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.cert .c-keys div{background:#f4f5f7;border-left:.7cqw solid #15181b;padding:1.4cqw 2cqw}
+.cert .c-keys span{display:block;font:500 1.9cqw/1.2 var(--din);color:#505a64}
+.cert .c-keys b{font:600 4.4cqw/1.1 var(--din);font-stretch:87.5%;font-variant-numeric:tabular-nums}
+.cert h4{font:600 2.5cqw/1.2 var(--din);margin:0;padding-bottom:.8cqw;border-bottom:.25cqw solid #9ea8b1}
+.cert .c-prep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6cqw 2cqw;font:500 2.05cqw/1.35 var(--din)}
+.cert .c-prep span{color:#505a64}
+.cert .c-curve{border:.25cqw solid #9ea8b1}
+.cert .c-sign{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;margin-top:auto}
+.cert .c-sign div{border-top:.25cqw solid #15181b;padding-top:1cqw;font:500 1.9cqw/1.2 var(--din);color:#505a64;min-height:7cqw}
+.cert-fig figcaption{text-align:center;font-size:.875rem;color:var(--muted);margin-top:16px}
+
+/* ---------- hardware ---------- */
+.parts{margin:44px 0 0;border-top:1px solid var(--line-strong)}
+.part{display:grid;gap:4px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.part{grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);align-items:baseline}}
+.part dt{font:600 1.0625rem/1.35 var(--din)}
+.part dd{margin:0}
+.part .val{font:500 1.0625rem/1.4 var(--din)}
+.part .note{color:var(--muted)}
+.caution{margin-top:28px;max-width:72ch;padding:16px 18px;border-left:4px solid var(--warn);background:var(--surface);border-radius:0 var(--r-panel) var(--r-panel) 0}
+.caution b{font-family:var(--din)}
+
+/* ---------- questions ---------- */
+.faq{max-width:860px;margin-top:36px;border-top:1px solid var(--line-strong)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;cursor:pointer;list-style:none;
+  font:600 1.1875rem/1.3 var(--din)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.faq details p{color:var(--muted);max-width:68ch;padding:0 0 20px}
+.faq code{font-family:var(--mono);font-size:.9em;background:var(--surface-alt);padding:1px 5px;border-radius:3px}
+
+/* ---------- closing band + footer ---------- */
+.cta{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--chassis-line)}
+.cta-grid{display:grid;gap:28px;align-items:end}
+@media (min-width:960px){.cta-grid{grid-template-columns:minmax(0,1fr) auto}}
+.cta h2{font-size:clamp(2rem,1.2rem + 3vw,3.75rem);max-width:16ch}
+.cta p{color:var(--chassis-muted);margin-top:16px;max-width:46ch;font-size:1.0625rem}
+.foot{background:var(--chassis);color:var(--chassis-muted);border-top:1px solid var(--chassis-line);padding-block:32px;font-size:.9375rem}
+.foot-grid{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+.foot .who{display:flex;align-items:center;gap:12px;margin-right:auto;color:var(--chassis-ink)}
+.foot .who img{width:32px;height:32px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 8px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:var(--chassis-ink);border-radius:var(--r-key)}
+.foot nav a:hover{background:var(--chassis-2)}
+.foot .data-note{flex-basis:100%;font-size:.8125rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head chassis" id="top">
+  <div class="wrap head-row">
+    <a class="brand" href="#top"><img src="assets/logo-72.png" width="36" height="36" alt=""><span><b>Tensile Bench</b><small>v1.8.2</small></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a><a href="#results">Results</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a>
+    </nav>
+    <button class="key key-quiet icon-key theme-btn" type="button" aria-label="Switch to dark theme">%%ICON_THEME%%</button>
+    <a class="key key-primary" href="%%DOWNLOAD%%">Download</a>
+    <button class="key key-quiet icon-key menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Sections" hidden>
+    <a href="#how">How it works</a><a href="#results">Results</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a>
+    <button class="key key-quiet theme-btn" type="button" aria-label="Switch to dark theme">%%ICON_THEME%%<span class="theme-word">Dark theme</span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero chassis" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Tensile test logger · Arduino Nano · HX711 load cell · Chrome</p>
+        <h1 id="hero-title">Pull-test your 3D prints on your own bench.</h1>
+        <p class="lede">Tensile Bench logs force from an HX711 load cell through an Arduino Nano, straight into Chrome. Every pull becomes peak stress, series statistics and an A4 test certificate. Runs offline on a Windows PC.</p>
+        <div class="actions">
+          <a class="key key-primary key-lg" href="%%DOWNLOAD%%">%%ICON_DL%%Download Tensile Bench</a>
+          <a class="key key-quiet key-lg" href="%%REPO%%">%%ICON_GH%%See the source on GitHub</a>
+        </div>
+        <ul class="meta"><li>Windows PC with Python 3</li><li>Chrome or Edge</li><li>No account, works offline</li></ul>
+      </div>
+
+      <figure class="trace" aria-labelledby="trace-cap">
+        <div class="trace-head">
+          <span class="lamp" id="lamp" data-state="live"></span><span id="status">Completed</span>
+          <span class="rec-tag" id="recTag" hidden>REC</span>
+          <span class="spec" id="spec">PETG-CF · Flat · Test 1</span>
+        </div>
+        <dl class="tiles">
+          <div class="tile"><dt>Force</dt><dd><span id="vForce">%%HERO_LAST%%</span><small>N</small></dd></div>
+          <div class="tile held"><dt>Peak force</dt><dd><span id="vPeak">%%HERO_PEAK%%</span><small>N</small></dd></div>
+          <div class="tile held"><dt>Peak stress</dt><dd><span id="vStress">%%HERO_STRESS%%</span><small>MPa</small></dd></div>
+          <div class="tile"><dt>Test time</dt><dd><span id="vTime">%%HERO_TIME%%</span><small>s</small></dd></div>
+        </dl>
+        <div class="scope" id="heroScope">%%HERO_SVG%%</div>
+        <figcaption class="trace-foot">
+          <span class="trace-cap" id="trace-cap">Replay of a recorded pull at 2× speed. Black TINMORRY PETG-CF, 2 Dec 2026.<span class="sr" id="heroSummary"> %%HERO_SR%%</span></span>
+          <span class="seg" role="group" aria-label="Pull to replay">
+            <button type="button" data-pull="Flat" aria-pressed="true">Flat</button><button type="button" data-pull="Upright" aria-pressed="false">Upright</button>
+          </span>
+          <button class="key key-quiet play" id="playBtn" type="button">Play</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section surface" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <p class="kicker">Measured on this bench</p>
+      <h2 id="results-title">Same filament, same settings: %%PCT_LOWER%%% weaker across the layers.</h2>
+      <p class="lede">Six pulls of black TINMORRY PETG-CF, printed on a Bambu Lab H2S at 265 °C with 0.20 mm layers, 4 walls and 100% infill. Printed flat, the coupons pull along their layers. Printed upright, they pull across them.</p>
+      <div class="proof-grid">
+        <figure class="plot-card">
+          <div class="plot-head">
+            <ul class="legend">
+              <li><span class="swatch" style="background:var(--trace-1)"></span>Flat · along the layers</li>
+              <li><span class="swatch" style="background:var(--trace-2)"></span>Upright · across the layers</li>
+            </ul>
+            <span class="note">Aligned where force first rose past 2 N</span>
+          </div>
+          <div class="plot" id="proofPlot">%%PROOF_SVG%%</div>
+          <figcaption>Engineering stress against time from the start of each pull. Hover or tap a curve to read it.</figcaption>
+        </figure>
+        <div>
+          %%SERIES_TABLE%%
+          <p class="ratio"><strong>%%RATIO%%</strong><span>Upright held %%PCT_HELD%%% of flat strength: %%UP_MEAN%% ÷ %%FLAT_MEAN%% MPa.</span></p>
+          <p class="fine">n = 3 per orientation. Engineering stress = force ÷ original section, 5.2 mm². Pulled on 2 Dec 2026 with a 100 kg cell at about 10 readings a second.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="lede">The Nano reads the load cell and streams force over USB. The bench page records it, holds the peak, and files the test with its print settings.</p>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-vis" aria-hidden="true">%%WIRING_SVG%%</div>
+          <p class="step-no" aria-hidden="true">Step 1</p>
+          <h3>Wire the load cell</h3>
+          <p>Connect the HX711 to the Nano: DOUT to D5 and SCK to D4. Upload TensileLogger with the HX711 library by Bogdan Necula.</p>
+        </li>
+        <li class="step">
+          <div class="step-vis" aria-hidden="true">
+            <span class="mini-url">http://127.0.0.1:8765/</span>
+            <span class="mini-pill"><span class="lamp" data-state="live"></span>Connected · USB-SERIAL CH340</span>
+            <span class="mini-row"><span>Load cell</span><span>Needs tare</span></span>
+            <span class="mini-keys"><span class="mini-key mk-blue">Tare unloaded</span></span>
+          </div>
+          <p class="step-no" aria-hidden="true">Step 2</p>
+          <h3>Start the bench</h3>
+          <p>Double-click Open_TensileBench.cmd and Chrome opens the bench. Choose Connect device, unload the grips, then Tare unloaded.</p>
+        </li>
+        <li class="step">
+          <div class="step-vis" aria-hidden="true">
+            <span class="mini-row"><span>Material</span><span>PETG-CF · TINMORRY</span></span>
+            <span class="mini-row"><span>Orientation</span><span>Flat</span></span>
+            <span class="mini-row"><span>Nozzle · layer</span><span>265 °C · 0.20 mm</span></span>
+            <span class="mini-row"><span>Area</span><span>5.2 mm²</span></span>
+            <span class="mini-keys"><span class="mini-key mk-ghost">Load from 3MF</span></span>
+          </div>
+          <p class="step-no" aria-hidden="true">Step 3</p>
+          <h3>Describe the coupon</h3>
+          <p>Pick the material, brand, colour, printer and orientation, then enter the section area. Print settings can come from a Bambu Studio, OrcaSlicer or PrusaSlicer 3MF.</p>
+        </li>
+        <li class="step">
+          <div class="step-vis" aria-hidden="true">
+            <span class="mini-tile rec"><span>Status</span><b>Recording</b></span>
+            <span class="mini-tile"><span>Peak force</span><b>284.5 N</b></span>
+            <span class="mini-keys"><span class="mini-key mk-run">Record test</span><span class="mini-key mk-end">End recording</span></span>
+          </div>
+          <p class="step-no" aria-hidden="true">Step 4</p>
+          <h3>Pull</h3>
+          <p>Choose Record test, then start the motor on its own controller. Stop the motor and choose End recording. Peak force and stress stay on screen.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section surface" id="features" aria-labelledby="features-title">
+    <div class="wrap feat-grid">
+      <div>
+        <h2 id="features-title">What you get</h2>
+        <p class="lede">The numbers a test machine reports, kept with the print settings that produced them.</p>
+        <div class="feats">
+          <div class="feat"><h3>Statistics in every table</h3><p>Each series ends in Mean, SD and CV rows. Series split by material, brand, colour, printer, orientation, print profile, nozzle and spool, so different settings never average together.</p></div>
+          <div class="feat"><h3>Compare pulls</h3><p>Overlay any tests, aligned at rising force, at peak or at recording start. Hover or tap a curve to read its time, force and stress.</p></div>
+          <div class="feat"><h3>Property map</h3><p>One point per series, on the axes you choose: strength against nozzle temperature, layer height, infill and more, with ±1 SD bars. Save it as a 1600 × 1000 PNG.</p></div>
+          <div class="feat"><h3>Settings from your slicer</h3><p>Load a 3MF project from Bambu Studio, OrcaSlicer or PrusaSlicer to fill in the material, printer and print settings. The file is read in the browser.</p></div>
+          <div class="feat"><h3>A certificate for every pull</h3><p>An A4 report with a report number, specimen preparation, results with statistics, the curve on graph paper, test conditions and sign-off boxes.</p></div>
+          <div class="feat"><h3>Your data stays on your PC</h3><p>Results live in the browser and in a folder beside the launcher, with the newest 30 snapshots kept as backups. Export any test as CSV.</p></div>
+        </div>
+      </div>
+      <figure class="cert-fig">
+        %%CERT%%
+        <figcaption>The A4 report Tensile Bench prints for flat test 1.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="hardware" aria-labelledby="hardware-title">
+    <div class="wrap">
+      <h2 id="hardware-title">What you need</h2>
+      <p class="lede">The parts this bench runs on. Motion stays on its own controller, so the pulling frame is yours to choose.</p>
+      <dl class="parts">
+        <div class="part"><dt>Microcontroller</dt><dd class="val">Arduino Nano (classic)</dd><dd class="note">CH340 USB clones work. Pick the actual board and port in the Arduino IDE.</dd></div>
+        <div class="part"><dt>Load cell amplifier</dt><dd class="val">HX711 board</dd><dd class="note">DOUT to D5, SCK to D4. Its RATE pin sets 10 or 80 readings a second.</dd></div>
+        <div class="part"><dt>Load cell</dt><dd class="val">100 kg cell on this bench</dd><dd class="note">Calibrate with a known mass: new factor = old factor × displayed ÷ known force.</dd></div>
+        <div class="part"><dt>Pulling frame</dt><dd class="val">Motorised, with its own controller</dd><dd class="note">This bench uses a ZK-SMC02. Tensile Bench records force; it does not drive the motor.</dd></div>
+        <div class="part"><dt>Computer</dt><dd class="val">Windows PC with Python 3</dd><dd class="note">Desktop Chrome or Edge, for Web Serial. No other installs.</dd></div>
+        <div class="part"><dt>Arduino library</dt><dd class="val">HX711 Arduino Library</dd><dd class="note">By Bogdan Necula, from the Arduino IDE library manager.</dd></div>
+      </dl>
+      <p class="caution"><b>Check your limits.</b> The 100 kg rating covers the load cell only. The frame, grips and fasteners each have their own limits.</p>
+    </div>
+  </section>
+
+  <section class="section surface" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Questions</h2>
+      <div class="faq">
+        <details><summary>Does it measure strain or Young's modulus?</summary><p>No. Tensile Bench records force against time, and time is not displacement. Strain, modulus and elongation at break need crosshead displacement, which is on the roadmap.</p></details>
+        <details><summary>How accurate is it?</summary><p>As accurate as your calibration. Tare the unloaded cell, then hang a known reference load. If the reading is off, set new factor = old factor × displayed force ÷ known force as <code>COUNTS_PER_KG</code> in the sketch, upload it, and check again across your force range. At 10 readings a second a very fast peak can fall between samples.</p></details>
+        <details><summary>Does it run on a Mac or Linux?</summary><p>It is built and tested on Windows. The launcher is plain Python 3 and Web Serial runs in Chrome on other systems, but those are not tested.</p></details>
+        <details><summary>Is any of my data uploaded?</summary><p>No. Results stay in your browser and in a folder beside the launcher. 3MF files are read in the browser and are not copied anywhere.</p></details>
+        <details><summary>Which browsers work?</summary><p>Desktop Chrome or Edge. They support Web Serial, which the bench uses to talk to the Nano over USB.</p></details>
+        <details><summary>Can I use my own pulling frame?</summary><p>Yes. Tensile Bench only records force, and the motor runs on its own controller. Start recording before the grips move, and end it after the motor stops.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta chassis" aria-labelledby="cta-title">
+    <div class="wrap cta-grid">
+      <div>
+        <h2 id="cta-title">Build the bench. Pull your first coupon.</h2>
+        <p>One download holds the bench page, the Arduino sketch and the launcher. Extract it, double-click Open_TensileBench.cmd, and connect your Nano.</p>
+      </div>
+      <div class="actions">
+        <a class="key key-primary key-lg" href="%%DOWNLOAD%%">%%ICON_DL%%Download Tensile Bench</a>
+        <a class="key key-quiet key-lg" href="%%README%%">Read the setup guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="who"><img src="assets/logo-72.png" width="32" height="32" alt=""><span>Tensile Bench v1.8.2 by Ahmed Alsarraf</span></div>
+    <nav aria-label="Elsewhere">
+      <a href="https://www.youtube.com/@AhmedAlsarraf">YouTube</a>
+      <a href="https://www.instagram.com/a_alsarraf80s/">Instagram</a>
+      <a href="%%REPO%%">GitHub</a>
+      <a href="%%LICENSE%%">MIT licence</a>
+    </nav>
+    <p class="data-note">Data on this page: six pulls recorded on 2 December 2026, taken from the bench's own results file.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const PULLS = %%DATA%%;
+const NS = 'http://www.w3.org/2000/svg';
+const root = document.documentElement;
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const fx = (v, d) => (v < 0 && v > -0.05 ? 0 : v).toFixed(d).replace('-', '−');
+
+/* precompute: running peak and the 2 N rising crossing (linear interpolation, as the bench does) */
+for (const p of PULLS) {
+  p.peak = []; let m = -Infinity;
+  for (const f of p.f) { m = Math.max(m, f); p.peak.push(m); }
+  p.tc = null;
+  for (let i = 1; i < p.f.length; i++) {
+    if (p.f[i - 1] < 2 && p.f[i] >= 2) { p.tc = p.t[i - 1] + (2 - p.f[i - 1]) / (p.f[i] - p.f[i - 1]) * (p.t[i] - p.t[i - 1]); break; }
+  }
+}
+
+/* ---------- theme ---------- */
+const sysDark = matchMedia('(prefers-color-scheme: dark)');
+const themeNow = () => root.dataset.theme || (sysDark.matches ? 'dark' : 'light');
+const themeBtns = [...document.querySelectorAll('.theme-btn')];
+function syncTheme() {
+  const t = themeNow();
+  themeBtns.forEach(b => {
+    b.dataset.mode = t;
+    b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    const w = b.querySelector('.theme-word'); if (w) w.textContent = t === 'dark' ? 'Light theme' : 'Dark theme';
+  });
+}
+themeBtns.forEach(b => b.addEventListener('click', () => {
+  const next = themeNow() === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try { localStorage.setItem('tb-theme', next); } catch (e) {}
+  syncTheme(); drawProof();
+}));
+sysDark.addEventListener('change', () => { if (!root.dataset.theme) { syncTheme(); drawProof(); } });
+syncTheme();
+
+/* ---------- menu (phones) ---------- */
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+const setMenu = open => { menuBtn.setAttribute('aria-expanded', String(open)); menu.hidden = !open; };
+menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+matchMedia('(min-width: 960px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+/* ---------- shared plot frame: minor + major graticule, ticks on majors ---------- */
+function frame(svg, w, h, pad, xr, yr, xMajor, yMajor, col, xUnit, yUnit) {
+  const X = v => pad.l + (v - xr[0]) / (xr[1] - xr[0]) * (w - pad.l - pad.r);
+  const Y = v => h - pad.b - (v - yr[0]) / (yr[1] - yr[0]) * (h - pad.t - pad.b);
+  el('rect', { x: 0, y: 0, width: w, height: h, fill: col.bg }, svg);
+  const g = el('g', { 'shape-rendering': 'crispEdges' }, svg);
+  const lines = (step, color) => {
+    for (let v = xr[0]; v <= xr[1] + 1e-9; v += step) el('line', { x1: X(v), x2: X(v), y1: Y(yr[0]), y2: Y(yr[1]), stroke: color }, g);
+    for (let v = yr[0]; v <= yr[1] + 1e-9; v += step * (yMajor / xMajor)) el('line', { x1: X(xr[0]), x2: X(xr[1]), y1: Y(v), y2: Y(v), stroke: color }, g);
+  };
+  lines(xMajor / 5, col.minor); lines(xMajor, col.major);
+  el('rect', { x: X(xr[0]), y: Y(yr[1]), width: X(xr[1]) - X(xr[0]), height: Y(yr[0]) - Y(yr[1]), fill: 'none', stroke: col.frame }, g);
+  const fs = w < 480 ? 11 : 12;
+  for (let v = xr[0]; v <= xr[1] + 1e-9; v += xMajor) {
+    const t = el('text', { x: X(v), y: h - pad.b + fs + 7, 'text-anchor': 'middle', fill: col.muted, 'font-size': fs, 'font-family': css('--din') }, svg);
+    t.textContent = Math.abs(v - xr[1]) < 1e-9 ? v + ' ' + xUnit : String(v);
+  }
+  for (let v = yr[0]; v <= yr[1] + 1e-9; v += yMajor) {
+    const t = el('text', { x: pad.l - 8, y: Y(v) + 4, 'text-anchor': 'end', fill: col.muted, 'font-size': fs, 'font-family': css('--din') }, svg);
+    t.textContent = Math.abs(v - yr[1]) < 1e-9 ? v + ' ' + yUnit : String(v);
+  }
+  return { X, Y };
+}
+
+/* ---------- hero: replay of a recorded pull ---------- */
+const hero = { pull: PULLS.find(p => p.o === 'Flat' && p.n === 1), t: 0, phase: 'done', wait: 0, playing: false, visible: true, raf: 0, last: 0, svg: null, map: null };
+const ui = { lamp: $('#lamp'), status: $('#status'), rec: $('#recTag'), spec: $('#spec'), force: $('#vForce'), peak: $('#vPeak'), stress: $('#vStress'), time: $('#vTime'), play: $('#playBtn'), scope: $('#heroScope') };
+const HX = [0, 18], HY = [0, 300];
+
+function heroDraw() {
+  const w = Math.round(ui.scope.clientWidth); if (!w) return;
+  const h = Math.round(w * (w < 640 ? 0.75 : 0.5625));
+  const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: 'img', 'aria-label': 'Force against time for the replayed pull' });
+  const col = { bg: css('--scope'), minor: css('--scope-minor'), major: css('--scope-major'), frame: css('--scope-major'), muted: css('--scope-muted') };
+  const pad = { l: w < 480 ? 44 : 52, r: 14, t: 14, b: 30 };
+  hero.map = frame(svg, w, h, pad, HX, HY, 3, 50, col, 's', 'N');
+  hero.peakLine = el('line', { stroke: css('--held'), 'stroke-dasharray': '5 5', 'stroke-width': 1.5, opacity: 0.9 }, svg);
+  hero.path = el('path', { fill: 'none', stroke: css('--scope-trace'), 'stroke-width': 2.25, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+  hero.peakDot = el('circle', { r: 5, fill: css('--held') }, svg);
+  hero.cursor = el('circle', { r: 5.5, fill: css('--scope'), stroke: css('--scope-ink'), 'stroke-width': 2 }, svg);
+  hero.pts = hero.pull.t.map((t, i) => [hero.map.X(t), hero.map.Y(hero.pull.f[i])]);
+  ui.scope.replaceChildren(svg); hero.svg = svg;
+  heroRender();
+}
+function heroRender() {
+  const p = hero.pull, T = hero.t, n = p.t.length;
+  let i = 0; while (i < n - 1 && p.t[i + 1] <= T) i++;
+  let f = p.f[i], x = hero.pts[i][0], y = hero.pts[i][1];
+  if (i < n - 1 && T > p.t[i]) {
+    const k = (T - p.t[i]) / (p.t[i + 1] - p.t[i]);
+    f = p.f[i] + k * (p.f[i + 1] - p.f[i]);
+    x = hero.map.X(T); y = hero.map.Y(f);
+  }
+  const live = hero.phase !== 'ready';
+  const peak = Math.max(0, live ? Math.max(p.peak[i], f) : 0);
+  if (hero.path) {
+    hero.path.setAttribute('d', live ? 'M' + hero.pts.slice(0, i + 1).map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'L' + x.toFixed(1) + ' ' + y.toFixed(1) : '');
+    const show = live && peak > 2;
+    const pi = p.f.indexOf(p.peak[i]);
+    hero.peakLine.setAttribute('visibility', show ? 'visible' : 'hidden');
+    hero.peakDot.setAttribute('visibility', show ? 'visible' : 'hidden');
+    hero.cursor.setAttribute('visibility', live ? 'visible' : 'hidden');
+    if (show) {
+      const py = hero.map.Y(peak);
+      hero.peakLine.setAttribute('x1', hero.map.X(HX[0])); hero.peakLine.setAttribute('x2', hero.map.X(HX[1]));
+      hero.peakLine.setAttribute('y1', py); hero.peakLine.setAttribute('y2', py);
+      const atPeak = f >= p.peak[i];
+      hero.peakDot.setAttribute('cx', atPeak ? x : hero.pts[pi][0]); hero.peakDot.setAttribute('cy', py);
+    }
+    hero.cursor.setAttribute('cx', x); hero.cursor.setAttribute('cy', y);
+  }
+  ui.force.textContent = fx(live ? f : 0, 1);
+  ui.peak.textContent = fx(peak, 1);
+  ui.stress.textContent = fx(peak / p.area, 2);
+  ui.time.textContent = fx(live ? T : 0, 1);
+  const st = { ready: ['live', 'Ready'], rec: ['rec', 'Recording'], done: ['live', 'Completed'] }[hero.phase];
+  ui.lamp.dataset.state = st[0]; ui.status.textContent = st[1]; ui.rec.hidden = hero.phase !== 'rec';
+}
+function heroTick(now) {
+  const dt = Math.min(0.1, (now - (hero.last || now)) / 1000); hero.last = now;
+  const end = hero.pull.t[hero.pull.t.length - 1];
+  if (hero.phase === 'ready') { hero.wait -= dt; if (hero.wait <= 0) { hero.phase = 'rec'; hero.t = 0; } }
+  else if (hero.phase === 'rec') { hero.t += dt * 2; if (hero.t >= end) { hero.t = end; hero.phase = 'done'; hero.wait = 2.8; } }
+  else { hero.wait -= dt; if (hero.wait <= 0) { hero.phase = 'ready'; hero.t = 0; hero.wait = 0.9; } }
+  heroRender();
+  hero.raf = (hero.playing && hero.visible && !document.hidden) ? requestAnimationFrame(heroTick) : 0;
+}
+function heroRun() { if (!hero.raf && hero.playing && hero.visible && !document.hidden) { hero.last = 0; hero.raf = requestAnimationFrame(heroTick); } }
+function setPlaying(on) {
+  hero.playing = on;
+  ui.play.textContent = on ? 'Pause' : 'Play';
+  ui.play.setAttribute('aria-label', on ? 'Pause replay' : 'Play replay');
+  if (on) { if (hero.phase === 'done' && hero.wait <= 0) { hero.phase = 'ready'; hero.wait = 0.6; hero.t = 0; } heroRun(); }
+  else if (hero.raf) { cancelAnimationFrame(hero.raf); hero.raf = 0; }
+}
+function setPull(o) {
+  hero.pull = PULLS.find(p => p.o === o && p.n === 1);
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pull === o)));
+  ui.spec.textContent = 'PETG-CF · ' + o + ' · Test 1';
+  $('#heroSummary').textContent = ` Final reading: peak ${hero.pull.peak.at(-1).toFixed(1)} N, ${(hero.pull.peak.at(-1) / hero.pull.area).toFixed(2)} MPa.`;
+  heroDraw();
+  if (hero.playing) { hero.phase = 'ready'; hero.wait = 0.6; hero.t = 0; heroRender(); }
+  else { hero.phase = 'done'; hero.t = hero.pull.t.at(-1); hero.wait = 0; heroRender(); }
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setPull(b.dataset.pull)));
+ui.play.addEventListener('click', () => setPlaying(!hero.playing));
+new IntersectionObserver(es => { hero.visible = es[0].isIntersecting; if (hero.visible) heroRun(); }, { threshold: 0.15 }).observe($('.trace'));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) heroRun(); });
+
+/* ---------- results: six pulls overlaid ---------- */
+const plotBox = $('#proofPlot');
+let proof = null;
+function drawProof() {
+  const w = Math.round(plotBox.clientWidth); if (!w) return;
+  const h = Math.round(Math.min(520, w * (w < 640 ? 0.82 : 0.6)));
+  const svg = el('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: 'img', 'aria-label': 'Stress against time for six pulls: three flat, three upright. The table beside it lists every value.' });
+  const col = { bg: css('--plot-bg'), minor: css('--plot-minor'), major: css('--plot-major'), frame: css('--line-strong'), muted: css('--plot-muted') };
+  const xmax = Math.ceil(Math.max(...PULLS.map(p => p.t.at(-1) - p.tc)) / 2) * 2;
+  const pad = { l: w < 480 ? 50 : 58, r: 16, t: 16, b: 30 };
+  const map = frame(svg, w, h, pad, [0, xmax], [0, 60], 2, 10, col, 's', 'MPa');
+  const colors = { Flat: css('--trace-1'), Upright: css('--trace-2') };
+  const series = [];
+  PULLS.forEach((p, k) => {
+    const pts = [[map.X(0), map.Y(2 / p.area)]], raw = [[0, 2 / p.area]];
+    p.t.forEach((t, i) => { if (t > p.tc) { pts.push([map.X(t - p.tc), map.Y(p.f[i] / p.area)]); raw.push([t - p.tc, p.f[i] / p.area]); } });
+    const path = el('path', { class: 'curve', pathLength: 1, d: 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'), fill: 'none', stroke: colors[p.o], 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: 0.92 }, svg);
+    path.style.transitionDelay = (k * 0.12) + 's';
+    series.push({ p, pts, raw });
+  });
+  const mark = el('circle', { r: 5, fill: col.bg, 'stroke-width': 2.5, visibility: 'hidden' }, svg);
+  plotBox.replaceChildren(svg);
+  const tip = document.createElement('div'); tip.className = 'readout'; tip.hidden = true; plotBox.appendChild(tip);
+  const move = e => {
+    const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * (w / r.width), sy = (e.clientY - r.top) * (h / r.height);
+    let best = null, bd = Infinity;
+    for (const s of series) s.pts.forEach((q, i) => { const d = (q[0] - sx) ** 2 + (q[1] - sy) ** 2; if (d < bd) { bd = d; best = { s, i }; } });
+    if (!best || bd > 2500) { hide(); return; }
+    const q = best.s.pts[best.i], v = best.s.raw[best.i], p = best.s.p;
+    mark.setAttribute('cx', q[0]); mark.setAttribute('cy', q[1]); mark.setAttribute('stroke', colors[p.o]); mark.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${p.o} · Test ${p.n}</b>${v[0].toFixed(1)} s · ${v[1].toFixed(2)} MPa · ${(v[1] * p.area).toFixed(1)} N`;
+    tip.hidden = false;
+    const tx = q[0] * r.width / w, ty = q[1] * r.height / h, tw = tip.offsetWidth;
+    tip.style.left = Math.max(6, Math.min(r.width - tw - 6, tx - tw / 2)) + 'px';
+    tip.style.top = Math.max(6, ty - tip.offsetHeight - 14) + 'px';
+  };
+  const hide = () => { mark.setAttribute('visibility', 'hidden'); tip.hidden = true; };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', hide);
+  proof = svg;
+}
+new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { plotBox.classList.add('drawn'); ob.disconnect(); } }, { threshold: 0.3 }).observe(plotBox);
+
+/* ---------- start ---------- */
+heroDraw(); drawProof();
+hero.t = hero.pull.t.at(-1); heroRender();
+if (!reduced.matches) setPlaying(true); else setPlaying(false);
+let rz = 0, wH = ui.scope.clientWidth, wP = plotBox.clientWidth;
+new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => {
+  if (ui.scope.clientWidth !== wH) { wH = ui.scope.clientWidth; heroDraw(); }
+  if (plotBox.clientWidth !== wP) { wP = plotBox.clientWidth; drawProof(); }
+}); }).observe(document.body);
+})();
+</script>
+</body>
+</html>

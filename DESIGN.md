@@ -1,0 +1,76 @@
+# Tensile Bench design system
+
+Direction: **a test-and-measurement instrument**. The bench is framed like a machine: a graphite chassis (header, console and status bar, in both themes) holds white working surfaces in light mode and slate ones in dark mode. Live data sits on a dark scope screen. Signal yellow marks the main action and held values, nothing else. Windows lab PCs run this offline, so fonts are system fonts only (no web fonts).
+
+All CSS lives in one `<style>` layer in `TensileBench.html`, ordered: tokens, base, keys, form controls, chassis (header, console, status bar), layout, panels, specimen sheet, trace, switcher, saved results, tables, averages, compare, reference, dialogs, report, responsive, print.
+
+## Principles
+1. **Chassis is graphite, work is paper.** Header, console and status bar never change with the theme; panels do.
+2. **Yellow means act or held.** Primary keys (Connect device, Record test, Save, Print), the peak-hold bar over Peak force, the next-test tag and the first scope trace. Never decoration, never text on white.
+3. **DIN for what you read off a machine, Segoe for sentences.** Labels, units, numbers, buttons and headings are Bahnschrift; help text, notes and status messages are Segoe UI.
+4. **Statistics are part of the table.** Every series ends with Mean, SD and CV rows, as on a test machine.
+5. **The report is a test certificate.** Title block, numbered sections, preparation, results with statistics, curve on graph paper, conditions, remarks, sign-off. Always light, monochrome except for curve colours.
+
+## Color tokens
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--chassis` / `--chassis-2` / `--chassis-line` | #1f2429 / #2a3036 / #3b434b | #121518 / #1c2024 / #30373e | header, console, status bar; hover; edges |
+| `--chassis-ink` / `--chassis-muted` | #f1f3f5 / #aab4bd | same | text on the chassis |
+| `--chassis-live` / `--chassis-rec` / `--chassis-off` | #4cd18b / #ff7480 / #5c656e | same | lamps: connected, recording, off |
+| `--rec-key` / `--on-rec-key` | #d12f41 / #fff | same | End recording key, REC tag |
+| `--signal` / `--signal-hover` / `--on-signal` | #ffc21a / #ffce4a / #1a1d20 | same | primary keys, peak hold, next-test tag |
+| `--signal-edge` | #c99300 | #ffc21a | edge of yellow keys on white |
+| `--scope` / `--scope-ink` / `--scope-muted` | #111417 / #f1f3f5 / #8f9aa4 | same | live display and plots (always dark) |
+| `--bg` | #e3e6e9 | #1a1e22 | page (bench aluminium / graphite) |
+| `--surface` / `--surface-alt` / `--surface-top` | #fff / #f4f5f7 / #eaedf0 | #23282d / #1e2327 / #2c3238 | panels; panel header strips and insets; hover |
+| `--line` / `--line-strong` | #d3d8dd / #9ea8b1 | #363d44 / #525b65 | dividers / control borders |
+| `--ink` / `--muted` | #15181b / #505a64 | #e9ecef / #a3adb6 | text (≥ 4.5:1 on every surface) |
+| `--accent-ink` | #8a6100 | #ffc21a | yellow-family text where text must carry the accent |
+| `--select` / `--on-select` | #23282d / #fff | #ffc21a / #1a1d20 | pressed segment, checked choice, selected-row bar |
+| `--highlight` | #fff3c9 | #3a3321 | selected table row |
+| `--live` / `--rec` / `--warn` | #1e7f4c / #c42b3c / #985a00 | #4cd18b / #ff6b77 / #ffb86b | state text on surfaces |
+| `--bar` / `--bar-track` | #2b3137 / #dfe3e7 | #ffc21a / #333a41 | mean bars |
+| `--focus` | #15181b | #ffc21a | focus ring (yellow inside the chassis in both themes) |
+
+Trace colours live in the script: `traceColors` for the scope (first channel signal yellow, then cyan, pink, green, orange, violet, teal, light grey) and `paperColors` for reports (first curve in graphite ink, then blue, red, green, violet, orange, teal, olive). The orientation sketch takes its colours from `sketchColors()`. The report sheet re-declares light tokens on `.report-sheet`.
+
+## Type
+- **Bahnschrift** (DIN 1451 lineage, ships with Windows), tabular figures: headings 600, labels and buttons 500, readouts 500 at 87.5 % width. Live load 2.75 rem, trace readouts 1.75–2.5 rem.
+- **Segoe UI Variable Text**: body 15 px, help 0.8 rem, notes.
+- **Cambria Math**: formulas. **Cascadia Mono**: code only.
+- No all-caps labels; `REC` is the one exception.
+
+## Shape, size and depth
+Radius 3 px for keys and fields, 6 px for panels and dialogs. Key height 36 px (`--ctl`), compact 32 px (`--ctl-sm`); console keys 44 px. No shadows on the page; hierarchy comes from the chassis, surface steps and 1 px lines. Floating layers (dialogs, plot tooltip, report sheet on screen) use `--shadow-float`.
+
+## Components
+- **Chassis header**: logo, name, version; Settings and theme are quiet; the connection pill has a lamp; *Connect device* is yellow until connected.
+- **Console** (sticky, full-bleed): scope-black live display with a lamp (grey off, green connected, red pulsing with `REC` while recording), notes, Tare and Record keys. End recording is red.
+- **Run column** (v1.8.4): there is no left rail. The trace panel holds the plot on the left and a 300 px run column on the right, split from it by a 1 px line. The plot header names the test being viewed; the column is about the next pull, top to bottom in working order: *Next specimen* (with the next-test tag), then *Run control* (Original area, Start pull clock, Tare and Record, notes). Column headings are small muted capitals, so the plot title stays the only h2. At 1440 × 900 the Test tab fits one screen with a 1035 × 450 px plot. Under 860 px the column drops below the plot actions with a top rule.
+- **Auto stop after break** (v1.8.4): a tick box under the coupon fields, on by default and remembered per browser. The app arms once the peak passes 20 N and sends End (`X`) when force stays below 10 % of the peak for 1.0 s (about 10 samples). It only reads samples, so peak force, stress, peak time and the pull clock are as measured; only the unloaded tail is shorter. The status bar says "Break detected … Stop the motor." The ZK-SMC02 is not stopped. Static run notes sit in a collapsed *How a pull runs* toggle so the column fits 1440 × 900.
+- **Specimen card** (v1.8.3): the series in three lines (material · brand · colour · spool; orientation · printer; print profile) with *Edit specimen* and *Load from 3MF*. Original area and Start pull clock sit in Run control above Tare and Record, because they are checked every coupon. *Edit specimen* opens the full sheet in a right-side drawer (`<dialog id="specDrawer">`, modal, 780 px): Filament, the orientation sketch and Readings on the left; Print settings on the right, a two-column grid of number fields with units inside, right-aligned. Annealing is a two-way choice; Annealed reveals temperature (°C) and time (h). Under 900 px the drawer is one column with Readings last. The next test number is a tag in the Next specimen heading.
+- **Panels**: header strip in `--surface-alt` with a hairline.
+- **Readouts**: one strip; Peak force carries a 3 px yellow peak-hold bar. From 521 px wide the strip is sticky (v1.8.4): it pins directly under the sticky header (`top: var(--head-h)`, measured by a ResizeObserver) on a `--bg` backing, so live values stay visible while the plot or run column scrolls. Focus scrolling clears both (`scroll-padding-top`). Phones (≤ 520 px, three rows of tiles) scroll it away to keep the plot usable.
+- **Scope**: graticule with five minor divisions per major step, framed plot area.
+- **Saved results**: series heading shows brand, orientation and short print profile, then the full print profile; table ends with Mean / SD / CV.
+- **Report**: header with logo and report number (`TB-<first test date>-<checksum of test IDs>`), title block grid, key results, sections 1 to 5, sign-off boxes, footer; printed pages numbered "Page n of N".
+
+## Landing page
+`landing/index.html` uses the same tokens, type and trace colours: graphite chassis bands for the header, hero and call to action, the trace panel as the hero figure (yellow peak-hold bar on Highest peak), scope-black step visuals, and a preview of the test certificate. Off Windows, headings and numbers fall back to DIN Alternate (macOS, iOS) and then the system font.
+
+## Rules
+Use tokens, never raw hex, outside the report sheet and the canvas drawing code. Any new state colour needs a light and dark value and a stated role here. Yellow never carries text on a light surface; use `--accent-ink`.
+
+
+## v1.8 lab-workstation skin
+A layer at the end of the `<style>` block re-tokens and re-arranges the bench; the report sheet is unchanged.
+References: Shimadzu Trapezium X (navy readout tiles, white graph), Instron Bluehill (workflow tabs), Test Resources (green Start / red Stop, status bar).
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--signal` | #0a62b0 | #4ea3f0 | main action, selection, active tab (was yellow) |
+| `--tile` / `--tile-ink` / `--tile-label` | #0e2236 / #eaf3ff / #9fb8d2 | #0b1a29 | readout tiles |
+| `--held` | #ffd166 | same | peak value in tiles; status needing attention |
+| `--run` | #1d8a4b | #2fae67 | Record key |
+| `--rec-key` | (existing) | | End key, Recording tile |
+| `--plot-bg` | #fff | `--scope` | plot background on screen |
+Screen trace colors: dark scope starts with #5ab4ff then #ffc21a; light screen uses `lightScreenColors` (blue first). Paper colors are unchanged.
