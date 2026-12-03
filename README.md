@@ -6,6 +6,10 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
+## What's new in v1.8.5
+
+- **New look** to match the website: navy header with a blue glow, rounded buttons and panels, dark mode by default. The printed report is unchanged.
+
 ## What's new in v1.8.4
 
 - **Auto stop after the break.** Once force passes 20 N, recording ends when it stays below 10 % of the peak for 1 s. It only reads samples, so peak force, stress, peak time and the pull clock are exactly as measured. The motor keeps running on its own controller.

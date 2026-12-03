@@ -1,5 +1,11 @@
-Tensile Bench v1.8.4
+Tensile Bench v1.8.5
 ====================
+
+What is new in v1.8.5
+- New look to match the website: navy header with a blue glow, rounded
+  buttons and panels, and dark mode by default (Light mode is one click
+  away and is remembered). Functions, layout and the printed report are
+  unchanged.
 
 What is new in v1.8.4
 - Auto stop after the break. A tick box under the area fields in Run
