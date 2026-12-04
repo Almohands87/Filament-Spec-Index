@@ -2,7 +2,9 @@ Tensile Bench v1.8.6
 ====================
 
 What is new in v1.8.6
-- Orientation comparison (Results tab). For each flat (XY) series that has
+- Orientation comparison: "Compare orientations (n)" in the Results tab
+  opens a compact table, one row per pair, sortable, first 12 rows then
+  "Show all". For each flat (XY) series that has
   an upright (ZX) or on-edge (XZ) series printed with the same filament and
   settings, the bench shows the strength retention: mean peak stress of the
   other orientation divided by the flat mean, with its 95 % confidence
