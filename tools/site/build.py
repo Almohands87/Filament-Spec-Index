@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 TESTS, TEMPLATE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 REPO = 'https://github.com/Almohands87/TensileBench'
-VERSION = 'v1.8.5'
+VERSION = 'v1.8.6'
 
 h = open(TEMPLATE, encoding='utf-8').read()
 
@@ -153,7 +153,7 @@ ICO = {
 NEW = '<span class="tag-new">New</span>'
 feats = [
  ('stop', 'Auto stop after the break' + NEW, 'Once force passes 20 N, recording ends when it stays below 10 % of the peak for 1 s. It only reads the samples, so peak force, stress and time are exactly as measured.'),
- ('pin', 'Readings in view, controls beside the plot' + NEW, 'Status, force, peak force, peak stress and test time stay pinned under the header. The next specimen, area, Tare and Record sit in a column next to the trace.'),
+ ('compare', 'XY against Z strength' + NEW, 'Pair a flat series with an upright one printed the same way and read the strength retention, here 78.4 % (95 % CI 76.2–80.7 %), with a Welch t-test. It prints on the report too.'),
  ('stats', 'Statistics in every table', 'Each series ends in Mean, SD and CV rows. Series split by material, brand, colour, printer, orientation, print profile, nozzle and spool, so different settings never average together.'),
  ('compare', 'Compare pulls', 'Overlay any tests, aligned at rising force, at peak or at recording start. Hover or tap a curve to read its time, force and stress.'),
  ('map', 'Property map', 'One point per series, on the axes you choose: strength against nozzle temperature, layer height, infill and more, with ±1 SD bars. Save it as a 1600 × 1000 PNG.'),

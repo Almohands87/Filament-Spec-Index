@@ -6,6 +6,10 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
+## What's new in v1.8.6
+
+- **XY against Z strength.** The Results tab pairs each flat (XY) series with upright (ZX) or on-edge (XZ) series printed the same way and shows the strength retention with a 95 % confidence interval (Fieller, Welch df) and a Welch t-test. It prints on the reports and can be plotted on the Property map.
+
 ## What's new in v1.8.5
 
 - **New look** to match the website: navy header with a blue glow, rounded buttons and panels, dark mode by default. The printed report is unchanged.

@@ -1,5 +1,18 @@
-Tensile Bench v1.8.5
+Tensile Bench v1.8.6
 ====================
+
+What is new in v1.8.6
+- Orientation comparison (Results tab). For each flat (XY) series that has
+  an upright (ZX) or on-edge (XZ) series printed with the same filament and
+  settings, the bench shows the strength retention: mean peak stress of the
+  other orientation divided by the flat mean, with its 95 % confidence
+  interval, the strength lost and a Welch t-test. Example: Z keeps 78.4 % of
+  XY strength (95 % CI 76.2-80.7 %).
+- The same comparison prints on test and averages reports, and "Print
+  report" on a card gives a full Orientation comparison report.
+- The Property map can plot "Strength retention vs XY" on either axis.
+- Use at least 5 coupons per orientation and measure every coupon's area;
+  the card warns when either is missing.
 
 What is new in v1.8.5
 - New look to match the website: navy header with a blue glow, rounded
