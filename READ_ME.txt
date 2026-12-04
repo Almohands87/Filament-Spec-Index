@@ -10,6 +10,15 @@ What is new in v1.8.6
   other orientation divided by the flat mean, with its 95 % confidence
   interval, the strength lost and a Welch t-test. Example: Z keeps 78.4 % of
   XY strength (95 % CI 76.2-80.7 %).
+- Terms, with XY (flat) as the reference:
+    Strength retention    = Z / XY x 100              (78.4 %)
+    Strength reduction    = (XY - Z) / XY x 100       (21.6 %)
+    XY strength advantage = (XY - Z) / Z x 100        (27.5 %)
+    Absolute difference   = XY - Z                    (11.70 MPa)
+  Reduction and advantage describe the same difference against different
+  references. Stress or force can be compared; force only when every
+  coupon has the same cross-section. Modulus and elongation are not
+  measured by this bench.
 - The same comparison prints on test and averages reports, and "Print
   report" on a card gives a full Orientation comparison report.
 - The Property map can plot "Strength retention vs XY" on either axis.

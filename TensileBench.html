@@ -598,6 +598,8 @@ body>header>div{min-height:4.6rem}
 .orient-table .xy{color:var(--trace-1,#5ab4ff)}
 .orient-ret{display:grid;grid-template-columns:8.5rem auto;justify-content:start;gap:.7rem;align-items:center}
 .orient-ret b{color:var(--held);font:600 1.05rem var(--din);text-align:right;min-width:3.6rem}
+.orient-table td.ret small{margin-top:.25rem}
+.orient-panel .panel-head .actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .orient-bar{position:relative;height:10px;border-radius:999px;background:var(--bar-track)}
 .orient-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--held)}
 .orient-bar .ci{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ink)}
@@ -625,6 +627,8 @@ body>header>div{min-height:4.6rem}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .report-sheet .doc-orient-note{margin-top:1.5mm}
 @media print{.report-sheet .doc-orient{break-inside:avoid}}
+.report-sheet .doc-orient-table td{white-space:pre-line;vertical-align:top}
+.report-sheet .doc-orient-table td:first-child{font-weight:600}
 .doc-bars .orient-track{position:relative;height:10px;background:#e8ecf0;border-radius:1px}
 .doc-bars .orient-track i{position:absolute;left:0;top:0;bottom:0;background:#4b5560;border-radius:1px}
 .doc-bars .orient-track .ci{position:absolute;top:50%;height:1.2px;background:#111;transform:translateY(-50%)}
@@ -684,7 +688,7 @@ dialog::backdrop{background:rgb(4 10 18/.66);backdrop-filter:blur(2px)}
 <div class="align-controls"><label>Align specimens at<select id="meanAlign"><option value="crossing">Rising force</option><option value="peak">Peak force</option><option value="record">Recording start</option></select></label><label id="meanLevelLabel">Reference force (N)<input id="meanLevel" min="0.000001" step="any" type="number" value="50"/></label></div>
 <p aria-live="polite" class="small" id="meanCurveNote"></p><div class="legend" id="meanLegend"></div>
 <div class="chart"><canvas aria-label="Average filament curves" id="meanChart" role="img" tabindex="0"></canvas><div class="plot-overlay"></div><div class="plot-tip" hidden=""></div></div></details><button hidden="" id="printMeans">Print averages report</button></section>
-<div id="history"></div><p class="empty" id="empty">No saved tests yet.</p><div class="storage-bar"><span class="small" id="storage" role="status">Opening the results folder…</span><button hidden="" id="retryFolder">Retry folder save</button></div></section><section aria-labelledby="orientTitle" class="panel orient-panel" hidden="" id="orientPanel"><div class="panel-head"><h2 id="orientTitle">Orientation comparison</h2><div class="actions"><label class="orient-sort">Sort<select id="orientSort"><option value="high">Retention, high to low</option><option value="low">Retention, low to high</option><option value="z">Z strength, high to low</option><option value="name">Filament name</option></select></label></div></div><p class="small orient-intro">Strength retention = mean peak stress of an orientation ÷ that of the flat (XY) series printed with the same filament and settings. Completed, included pulls only; the filters above apply, except orientation.</p><div aria-live="polite" id="orientList"></div></section><section aria-labelledby="mapTitle" class="panel map-panel" id="mapPanel"><div class="panel-head"><h2 id="mapTitle">Property map</h2><div class="actions"><button id="mapSave" type="button">Save image</button></div></div><div class="map-controls"><label>Y axis<select id="mapY"></select></label><label>X axis<select id="mapX"></select></label><label>Color by<select id="mapColor"></select></label><label>Y reference<input id="mapRefY" inputmode="decimal" placeholder="None" step="any" type="number"></label><label>X reference<input id="mapRefX" inputmode="decimal" placeholder="None" step="any" type="number"></label><label class="map-check"><input checked="" id="mapSd" type="checkbox">±1 SD bars</label></div><div class="map-chart"><canvas aria-label="Property map of saved series" id="mapChart" role="img"></canvas><div class="map-tip" hidden="" id="mapTip"></div></div><p class="small" id="mapInfo" role="status"></p></section><section class="panel compare-panel" hidden="" id="comparison">
+<div id="history"></div><p class="empty" id="empty">No saved tests yet.</p><div class="storage-bar"><span class="small" id="storage" role="status">Opening the results folder…</span><button hidden="" id="retryFolder">Retry folder save</button></div></section><section aria-labelledby="orientTitle" class="panel orient-panel" hidden="" id="orientPanel"><div class="panel-head"><h2 id="orientTitle">Orientation comparison</h2><div class="actions"><div aria-label="Compared property" class="switcher"><button aria-pressed="true" id="orientStress">Stress</button><button aria-pressed="false" id="orientForce">Force</button></div><label class="orient-sort">Sort<select id="orientSort"><option value="high">Retention, high to low</option><option value="low">Retention, low to high</option><option value="z">Z strength, high to low</option><option value="name">Filament name</option></select></label></div></div><p class="small orient-intro">Each row compares an orientation (Z) with the flat series (XY) printed with the same filament and settings, XY as the reference. Completed, included pulls only; the filters above apply, except orientation.</p><div aria-live="polite" id="orientList"></div></section><section aria-labelledby="mapTitle" class="panel map-panel" id="mapPanel"><div class="panel-head"><h2 id="mapTitle">Property map</h2><div class="actions"><button id="mapSave" type="button">Save image</button></div></div><div class="map-controls"><label>Y axis<select id="mapY"></select></label><label>X axis<select id="mapX"></select></label><label>Color by<select id="mapColor"></select></label><label>Y reference<input id="mapRefY" inputmode="decimal" placeholder="None" step="any" type="number"></label><label>X reference<input id="mapRefX" inputmode="decimal" placeholder="None" step="any" type="number"></label><label class="map-check"><input checked="" id="mapSd" type="checkbox">±1 SD bars</label></div><div class="map-chart"><canvas aria-label="Property map of saved series" id="mapChart" role="img"></canvas><div class="map-tip" hidden="" id="mapTip"></div></div><p class="small" id="mapInfo" role="status"></p></section><section class="panel compare-panel" hidden="" id="comparison">
 <div class="plot-head"><h2>Compare tests</h2><div aria-label="Comparison quantity" class="switcher"><button aria-pressed="true" id="compareForce">Force</button><button aria-pressed="false" id="compareStress">Stress</button></div></div>
 <div class="align-controls"><label>Align curves at<select id="alignMode"><option value="crossing">Rising force</option><option value="peak">Peak force</option><option value="record">Recording start</option></select></label>
 <label id="levelLabel">Reference force (N)<input id="alignForce" min="0.000001" required="" step="any" type="number" value="50"/></label></div><p aria-live="polite" class="small alignment-note" id="compareInfo">Select two or more saved tests.</p><div class="legend" id="legend"></div><p class="small" hidden="" id="compareSpread"></p>
@@ -2112,21 +2116,29 @@ function incompleteBeta(x,a,b){
 }
 const tCdf=(t,df)=>{const tail=0.5*incompleteBeta(df/(df+t*t),df/2,0.5);return t>0?1-tail:tail;};
 function tQuantile(p,df){let lo=0,hi=1e4;for(let i=0;i<200;i++){const mid=(lo+hi)/2;if(tCdf(mid,df)<p)lo=mid;else hi=mid;}return (lo+hi)/2;}
-// R = mean stress of the other orientation / mean stress of XY. 95 % CI by Fieller's method, Welch–Satterthwaite df.
-function retention(xyRuns,otherRuns){
-  const a=repeatStats(xyRuns,'peakStress'),b=repeatStats(otherRuns,'peakStress');
-  if(!a||!b||!(a.mean>0))return null;
-  const out={xy:a,other:b,R:b.mean/a.mean,diff:a.mean-b.mean,lo:null,hi:null,p:null,unbounded:false};
+// Compare one property of another orientation (Z) with the flat series (XY), XY as the reference.
+//   retention = Z / XY, reduction = (XY − Z) / XY = 1 − retention, XY advantage = (XY − Z) / Z = 1 / retention − 1.
+// 95 % CI of the ratio by Fieller's method and of the difference by Welch, both with Welch–Satterthwaite df.
+function retention(xyRuns,otherRuns,key='peakStress'){
+  const a=repeatStats(xyRuns,key),b=repeatStats(otherRuns,key);
+  if(!a||!b||!(a.mean>0)||!(b.mean>0))return null;
+  const out={key,xy:a,other:b,R:b.mean/a.mean,diff:a.mean-b.mean,lo:null,hi:null,diffLo:null,diffHi:null,p:null,unbounded:false};
   if(a.n<2||b.n<2)return out;
   const vx=a.sd**2/a.n,vz=b.sd**2/b.n;
-  if(!(vx+vz>0)){out.lo=out.hi=out.R;out.p=a.mean===b.mean?1:0;return out;}
+  if(!(vx+vz>0)){out.lo=out.hi=out.R;out.diffLo=out.diffHi=out.diff;out.p=a.mean===b.mean?1:0;return out;}
   const df=(vx+vz)**2/((vx>0?vx**2/(a.n-1):0)+(vz>0?vz**2/(b.n-1):0)),t=tQuantile(0.975,df);
   const A=a.mean**2-t*t*vx,B=-2*a.mean*b.mean,C=b.mean**2-t*t*vz,D=B*B-4*A*C;
   if(A>0&&D>=0){const r1=(-B-Math.sqrt(D))/(2*A),r2=(-B+Math.sqrt(D))/(2*A);out.lo=Math.min(r1,r2);out.hi=Math.max(r1,r2);}
   else out.unbounded=true;
-  const tw=(a.mean-b.mean)/Math.sqrt(vx+vz);out.t=tw;out.df=df;out.p=2*(1-tCdf(Math.abs(tw),df));
+  const se=Math.sqrt(vx+vz);out.diffLo=out.diff-t*se;out.diffHi=out.diff+t*se;
+  out.t=out.diff/se;out.df=df;out.p=2*(1-tCdf(Math.abs(out.t),df));
   return out;
 }
+// The three percentages and their intervals, as fractions.
+const terms=s=>({retention:[s.R,s.lo,s.hi],reduction:[1-s.R,s.hi!=null?1-s.hi:null,s.lo!=null?1-s.lo:null],
+  advantage:[1/s.R-1,s.hi>0?1/s.hi-1:null,s.lo>0?1/s.lo-1:null]});
+const quantityOf=key=>key==='peakN'?{name:'Peak force',unit:'N',digits:2}:{name:'Peak stress',unit:'MPa',digits:2};
+const sameArea=pair=>new Set([...pair.xy,...pair.other].map(r=>r.area)).size===1;
 // Every flat series with a partner printed the same way in another orientation.
 function orientationPairs(runs){
   const keys=new Map();
@@ -2152,8 +2164,7 @@ function orientWarnings(pair){
   if(s.xy.n<2||s.other.n<2)notes.push('Needs 2 or more coupons per orientation for a confidence interval.');
   else if(s.unbounded)notes.push('The interval is unbounded: the XY scatter is too large for this number of coupons.');
   if(s.xy.n<5||s.other.n<5)notes.push('Fewer than 5 coupons per orientation; ISO 527 and ASTM D638 ask for at least 5.');
-  const areas=new Set([...pair.xy,...pair.other].map(r=>r.area));
-  if(areas.size===1&&pair.xy.length+pair.other.length>=4)notes.push('Every coupon has the same area ('+number(pair.xy[0].area,2)+' mm²). Measure each one: 0.1 mm of thickness on a 2 mm coupon is a 5 % stress error.');
+  if(sameArea(pair)&&pair.xy.length+pair.other.length>=4)notes.push('Every coupon has the same area ('+number(pair.xy[0].area,2)+' mm²). Measure each one: 0.1 mm of thickness on a 2 mm coupon is a 5 % stress error.');
   return notes;
 }
 function orientBar(host,s,cls){
@@ -2164,90 +2175,113 @@ function orientBar(host,s,cls){
   const ref=document.createElement('span');ref.className='ref';ref.style.left=pos(1);bar.append(ref);
   host.append(bar);return {bar,ref,pos};
 }
-let orientShowAll=false;
-const orientTags=pair=>{
+let orientShowAll=false,orientKey=readPref('orientKey','peakStress')==='peakN'?'peakN':'peakStress';
+const orientTags=(pair,key)=>{
   const s=pair.stats,tags=[];
+  if(key==='peakN'&&!sameArea(pair))tags.push('Areas differ');
   if(s.xy.n<2||s.other.n<2)tags.push('No CI');else if(s.unbounded)tags.push('Wide CI');
   if(s.xy.n<5||s.other.n<5)tags.push('n < 5');
-  if(new Set([...pair.xy,...pair.other].map(r=>r.area)).size===1&&pair.xy.length+pair.other.length>=4)tags.push('Same area');
+  if(sameArea(pair)&&pair.xy.length+pair.other.length>=4)tags.push('Same area');
   return tags;
 };
-const orientTagText={'No CI':'needs 2 or more coupons per orientation','Wide CI':'the XY scatter is too large for this number of coupons','n < 5':'fewer than 5 coupons per orientation (ISO 527 and ASTM D638 ask for 5)','Same area':'every coupon has the same area: measure each one'};
+const orientTagText={'Areas differ':'peak force is compared only when every coupon has the same cross-section; use stress','No CI':'needs 2 or more coupons per orientation','Wide CI':'the XY scatter is too large for this number of coupons','n < 5':'fewer than 5 coupons per orientation (ISO 527 and ASTM D638 ask for 5)','Same area':'every coupon has the same area: measure each one'};
+const ciText=(lo,hi,digits=1)=>lo!=null&&hi!=null?'CI '+number(lo*100,digits)+'–'+number(hi*100,digits):'No CI';
+const shortName=o=>orientNotation[o]||o;
 function renderOrientation(){
   const host=$('orientList');if(!host)return;
   const chosen=fields.map(f=>f==='orientation'?'':$(fieldId(f,'filter')).value);
   const runs=[...saved.values()].filter(r=>!fields.some((f,i)=>chosen[i]&&chosen[i]!==JSON.stringify(materialKey(filterValue(r,f)))));
-  const pairs=orientationPairs(runs),locked=active||!!pending||busy,panel=$('orientPanel');
-  $('orientToggle').textContent='Compare orientations'+(pairs.length?' ('+pairs.length+')':'');
+  const all=orientationPairs(runs),locked=active||!!pending||busy,panel=$('orientPanel');
+  $('orientToggle').textContent='Compare orientations'+(all.length?' ('+all.length+')':'');
+  $('orientStress').setAttribute('aria-pressed',String(orientKey==='peakStress'));$('orientForce').setAttribute('aria-pressed',String(orientKey==='peakN'));
   if(panel.hidden){host.replaceChildren();return;}
   host.replaceChildren();
-  if(!pairs.length){addText(host,'p','No pairs yet. Record a flat (XY) series and an upright (ZX) or on-edge (XZ) series with the same filament and print settings, or clear the filters.','small orient-empty');return;}
+  if(!all.length){addText(host,'p','No pairs yet. Record a flat (XY) series and an upright (ZX) or on-edge (XZ) series with the same filament and print settings, or clear the filters.','small orient-empty');return;}
+  const q=quantityOf(orientKey);
+  // Stats for the chosen property; force only where every coupon of the pair has the same cross-section.
+  const pairs=all.map(p=>({...p,valid:orientKey==='peakStress'||sameArea(p),stats:retention(p.xy,p.other,orientKey)||p.stats}));
   const name=pair=>seriesLabel({...pair.sample,orientation:''});
-  const order=$('orientSort').value;
-  pairs.sort(order==='low'?(a,b)=>a.stats.R-b.stats.R:order==='z'?(a,b)=>b.stats.other.mean-a.stats.other.mean:order==='name'?(a,b)=>name(a).localeCompare(name(b))||a.orientation.localeCompare(b.orientation):(a,b)=>b.stats.R-a.stats.R);
+  const order=$('orientSort').value,score=p=>p.valid?p.stats.R:-1;
+  pairs.sort(order==='low'?(a,b)=>(a.valid?a.stats.R:9)-(b.valid?b.stats.R:9):order==='z'?(a,b)=>b.stats.other.mean-a.stats.other.mean:order==='name'?(a,b)=>name(a).localeCompare(name(b))||a.orientation.localeCompare(b.orientation):(a,b)=>score(b)-score(a));
   const limit=12,shown=orientShowAll?pairs:pairs.slice(0,limit);
   const wrap=document.createElement('div');wrap.className='table-wrap';host.append(wrap);
   const table=document.createElement('table');table.className='orient-table';wrap.append(table);
-  addText(table,'caption','Strength retention of each orientation against the flat series printed the same way','visually-hidden');
+  addText(table,'caption',q.name+' of each orientation against the flat (XY) series printed the same way','visually-hidden');
+  const heads=[['Filament series',''],['XY · Flat',''],['Compared',''],['Difference','num'],['Strength retention',''],['Reduction','num'],['XY advantage','num'],['Check',''],['','']];
   const head=table.createTHead().insertRow();
-  for(const [title,cls] of [['Filament series',''],['XY · Flat, MPa','num'],['Compared with, MPa','num'],['Retention · 95 % CI bar',''],['95 % CI','num'],['Lost','num'],['Check',''],['','']]){
-    const th=document.createElement('th');th.scope='col';th.textContent=title;if(cls)th.className=cls;head.append(th);
-  }
+  for(const [title,cls] of heads){const th=document.createElement('th');th.scope='col';th.textContent=title;if(cls)th.className=cls;head.append(th);}
   const body=table.createTBody(),used=new Set();
   for(const pair of shown){
-    const s=pair.stats,tr=body.insertRow();
+    const s=pair.stats,t=terms(s),tr=body.insertRow(),val=v=>pair.valid?v:'—';
     const c0=tr.insertCell();addText(c0,'span',name(pair));if(profileShort(pair.sample))addText(c0,'small',profileShort(pair.sample));
-    const c1=tr.insertCell();c1.className='num';addText(c1,'span',number(s.xy.mean)+(s.xy.sd!=null?' ± '+number(s.xy.sd):''),'xy');addText(c1,'small','n = '+s.xy.n);
-    const c2=tr.insertCell();c2.className='num';addText(c2,'span',number(s.other.mean)+(s.other.sd!=null?' ± '+number(s.other.sd):''));addText(c2,'small',orientName(pair.orientation)+' · n = '+s.other.n);
-    const c3=tr.insertCell();c3.className='ret';const ret=document.createElement('div');ret.className='orient-ret';orientBar(ret,s,'orient-bar');addText(ret,'b',pctText(s.R));c3.append(ret);
-    const c4=tr.insertCell();c4.className='num';c4.textContent=s.lo!=null?number(s.lo*100,1)+'–'+number(s.hi*100,1)+' %':'—';
-    const c5=tr.insertCell();c5.className='num';addText(c5,'span',pctText(1-s.R));addText(c5,'small',s.p==null?'—':pText(s.p));
-    const c6=tr.insertCell();const tags=orientTags(pair);for(const t of tags){addText(c6,'span',t,'orient-tag');used.add(t);}if(!tags.length)c6.textContent='—';
-    const c7=tr.insertCell(),print=document.createElement('button');print.textContent='Print';print.disabled=locked;
-    print.setAttribute('aria-label','Print orientation report for '+name(pair)+', '+pair.orientation);print.onclick=()=>printOrientation(pair);c7.append(print);
-    ['','XY · Flat, MPa','Compared with, MPa','Retention','95 % CI','Lost','Check',''].forEach((l,i)=>{if(l)tr.cells[i].dataset.l=l;});
+    const c1=tr.insertCell();addText(c1,'span',number(s.xy.mean,q.digits)+(s.xy.sd!=null?' ± '+number(s.xy.sd,q.digits):'')+' '+q.unit,'xy');addText(c1,'small','n = '+s.xy.n);
+    const c2=tr.insertCell();addText(c2,'span',number(s.other.mean,q.digits)+(s.other.sd!=null?' ± '+number(s.other.sd,q.digits):'')+' '+q.unit);addText(c2,'small',orientName(pair.orientation)+' · n = '+s.other.n);
+    const c3=tr.insertCell();c3.className='num';addText(c3,'span',val(number(s.diff,q.digits)+' '+q.unit));addText(c3,'small',pair.valid?(s.p==null?'—':pText(s.p)):'');
+    const c4=tr.insertCell();c4.className='ret';
+    if(pair.valid){const ret=document.createElement('div');ret.className='orient-ret';orientBar(ret,s,'orient-bar');addText(ret,'b',pctText(t.retention[0]));c4.append(ret);addText(c4,'small',ciText(t.retention[1],t.retention[2]));}
+    else c4.textContent='—';
+    const c5=tr.insertCell();c5.className='num';addText(c5,'span',val(pctText(t.reduction[0])));if(pair.valid)addText(c5,'small',ciText(t.reduction[1],t.reduction[2]));
+    const c6=tr.insertCell();c6.className='num';addText(c6,'span',val(pctText(t.advantage[0])));if(pair.valid)addText(c6,'small',ciText(t.advantage[1],t.advantage[2]));
+    const c7=tr.insertCell();const tags=orientTags(pair,orientKey);for(const g of tags){addText(c7,'span',g,'orient-tag');used.add(g);}if(!tags.length)c7.textContent='—';
+    const c8=tr.insertCell(),print=document.createElement('button');print.textContent='Print';print.disabled=locked;
+    print.setAttribute('aria-label','Print orientation report for '+name(pair)+', '+pair.orientation);print.onclick=()=>printOrientation(all.find(x=>x.key===pair.key&&x.orientation===pair.orientation));c8.append(print);
+    ['','XY · Flat','Compared','Difference','Strength retention','Reduction','XY advantage','Check',''].forEach((l,i)=>{if(l)tr.cells[i].dataset.l=l;});
   }
   if(pairs.length>limit){
     const more=document.createElement('button');more.className='quiet orient-more';
     more.textContent=orientShowAll?'Show the first '+limit:'Show all '+pairs.length+' pairs';
     more.onclick=()=>{orientShowAll=!orientShowAll;renderOrientation();};host.append(more);
   }
+  const defs=document.createElement('p');defs.className='orient-legend';
+  defs.append('Retention = Z ÷ XY × 100. Reduction = (XY − Z) ÷ XY × 100 = 100 − retention. XY advantage = (XY − Z) ÷ Z × 100. Reduction and advantage describe the same difference against different references. CI = 95 % confidence interval.');
+  host.append(defs);
   if(used.size){const p=document.createElement('p');p.className='orient-legend';
-    [...used].forEach((t,i)=>{if(i)p.append(' · ');addText(p,'b',t);p.append(': '+orientTagText[t]);});host.append(p);}
+    [...used].forEach((g,i)=>{if(i)p.append(' · ');addText(p,'b',g);p.append(': '+orientTagText[g]);});host.append(p);}
 }
 // Report section: every orientation printed the same way as the runs in the report.
 function orientationSection(host,runs){
   const keys=new Set(runs.map(pairKey)),pairs=orientationPairs([...saved.values()]).filter(p=>keys.has(p.key));
   if(!pairs.length)return;
   const section=docSection(host,'Orientation comparison');section.classList.add('doc-orient');
+  const several=new Set(pairs.map(p=>p.key)).size>1;
   const bars=document.createElement('div');bars.className='doc-bars';section.append(bars);
   for(const pair of pairs){
     const row=document.createElement('div');row.className='mean-row';
-    addText(row,'span',orientName(pair.orientation)+' ÷ '+orientName('Flat')+(pairs.length>1&&new Set(pairs.map(p=>p.key)).size>1?' · '+seriesLabel({...pair.sample,orientation:''}):''));
+    addText(row,'span','Stress retention, '+shortName(pair.orientation)+' ÷ XY'+(several?' · '+seriesLabel({...pair.sample,orientation:''}):''));
     orientBar(row,pair.stats,'orient-track');addText(row,'b',pctText(pair.stats.R));bars.append(row);
   }
-  const table=docTable(section,[['Orientation'],['n','',1],['Mean peak stress','MPa',1],['SD','MPa',1],['Retention','% of XY',1],['95 % CI','%',1],['Difference','MPa',1]],'results');
-  const seen=new Set();
+  let forceSkipped=false;
   for(const pair of pairs){
-    if(!seen.has(pair.key)){seen.add(pair.key);const s=pair.stats.xy;docRow(table,[orientName('Flat'),String(s.n),number(s.mean),number(s.sd),'100.0','reference',''],[1,2,3,4,5,6]);}
-    const s=pair.stats;
-    docRow(table,[orientName(pair.orientation),String(s.other.n),number(s.other.mean),number(s.other.sd),number(s.R*100,1),s.lo!=null?number(s.lo*100,1)+'–'+number(s.hi*100,1):'—',number(s.diff)+(s.p!=null?' ('+pText(s.p)+')':'')],[1,2,3,4,5,6]);
+    const z=shortName(pair.orientation);
+    const nx=pair.xy.length,nz=pair.other.length;
+    const table=docTable(section,[[several?seriesLabel({...pair.sample,orientation:''}):'Property'],['XY · Flat','mean ± SD, n = '+nx,1],[z+' · '+pair.orientation,'mean ± SD, n = '+nz,1],['Difference','XY − '+z,1],['Retention',z+' ÷ XY',1],['Reduction','of XY',1],['XY advantage','over '+z,1]],'results doc-orient-table');
+    for(const key of ['peakStress','peakN']){
+      if(key==='peakN'&&!sameArea(pair)){forceSkipped=true;continue;}
+      const s=retention(pair.xy,pair.other,key);if(!s)continue;
+      const q=quantityOf(key),t=terms(s),pc=v=>v==null?'—':number(v*100,1)+' %',ci=v=>v[1]!=null?pc(v[0])+'\n'+number(v[1]*100,1)+'–'+number(v[2]*100,1):pc(v[0]);
+      docRow(table,[q.name+'\n'+q.unit,number(s.xy.mean)+' ± '+number(s.xy.sd),number(s.other.mean)+' ± '+number(s.other.sd),
+        number(s.diff)+(s.p!=null?'\n'+pText(s.p):''),ci(t.retention),ci(t.reduction),ci(t.advantage)],[1,2,3,4,5,6]);
+    }
   }
-  addText(section,'p','Retention = mean peak stress ÷ that of the flat (XY) series printed with the same filament and settings; completed, included pulls only. 95 % confidence interval by Fieller’s method with Welch–Satterthwaite degrees of freedom; difference tested with Welch’s t-test. Orientation notation after ISO/ASTM 52921.','doc-note doc-orient-note');
+  addText(section,'p','Retention = Z ÷ XY × 100. Reduction = (XY − Z) ÷ XY × 100 = 100 − retention. XY advantage = (XY − Z) ÷ Z × 100; reduction and advantage state the same difference against different references. Under each percentage, its 95 % confidence interval; under the difference, its p-value: Fieller’s method for the ratios, Welch’s t-test for the difference, Welch–Satterthwaite degrees of freedom. XY is the flat series printed with the same filament and settings; completed, included pulls only. Orientation notation after ISO/ASTM 52921.','doc-note doc-orient-note');
+  if(forceSkipped)addText(section,'p','Peak force is not compared where coupon cross-sections differ.','doc-note');
+  addText(section,'p','Young’s modulus and elongation at break are not compared: the bench records force against time, not displacement.','doc-note');
   for(const pair of pairs)for(const w of orientWarnings(pair))addText(section,'p',w,'doc-note');
 }
 function printOrientation(pair){
-  if(active||pending||busy)return;
+  if(!pair||active||pending||busy)return;
   returnFocus=document.activeElement;reportData=null;
   const body=$('reportBody');body.replaceChildren();sectionNo=0;
-  const runs=[...pair.xy,...pair.other],groups=[{key:'xy',runs:pair.xy,sample:pair.xy[0]},{key:'other',runs:pair.other,sample:pair.other[0]}],s=pair.stats;
+  const runs=[...pair.xy,...pair.other],groups=[{key:'xy',runs:pair.xy,sample:pair.xy[0]},{key:'other',runs:pair.other,sample:pair.other[0]}];
+  const s=retention(pair.xy,pair.other,'peakStress'),t=terms(s),z=shortName(pair.orientation);
+  const ci=v=>v[1]!=null?'95 % CI '+number(v[1]*100,1)+'–'+number(v[2]*100,1)+' %':'No interval';
   $('reportTitle').textContent='Orientation comparison report';stampReport(runs);
   docBlock(body,[['Material',common(runs.map(visibleMaterial))],['Brand',common(runs.map(r=>r.brand))],['Color',common(runs.map(r=>r.color))],['Spool / batch',common(runs.map(r=>r.batch))],
-    ['Orientations',orientName('Flat')+' and '+orientName(pair.orientation)],['Printer',common(runs.map(r=>r.printer))],['Specimens',s.xy.n+' + '+s.other.n],['Tested',dateSpan(runs)],['Issued',isoDate(Date.now())],['Comparison','Strength retention']]);
-  docKeys(body,[['XY mean peak stress',number(s.xy.mean),'MPa',s.xy.sd!=null?'SD '+number(s.xy.sd)+' MPa · n = '+s.xy.n:'n = '+s.xy.n],
-    [(orientNotation[pair.orientation]||pair.orientation)+' mean peak stress',number(s.other.mean),'MPa',s.other.sd!=null?'SD '+number(s.other.sd)+' MPa · n = '+s.other.n:'n = '+s.other.n],
-    ['Retention',number(s.R*100,1),'%',s.lo!=null?'95 % CI '+number(s.lo*100,1)+'–'+number(s.hi*100,1)+' %':'No interval'],
-    ['Strength lost',number((1-s.R)*100,1),'%',number(s.diff)+' MPa'+(s.p!=null?' · '+pText(s.p):'')]]);
+    ['Orientations',orientName('Flat')+' and '+orientName(pair.orientation)],['Printer',common(runs.map(r=>r.printer))],['Specimens',s.xy.n+' + '+s.other.n],['Tested',dateSpan(runs)],['Issued',isoDate(Date.now())],['Reference','XY · Flat']]);
+  docKeys(body,[['Strength retention',number(t.retention[0]*100,1),'%',z+' ÷ XY · '+ci(t.retention)],
+    ['Strength reduction',number(t.reduction[0]*100,1),'%','(XY − '+z+') ÷ XY · '+ci(t.reduction)],
+    ['XY strength advantage',number(t.advantage[0]*100,1),'%','(XY − '+z+') ÷ '+z+' · '+ci(t.advantage)],
+    ['Difference',number(s.diff),'MPa','XY '+number(s.xy.mean)+' − '+z+' '+number(s.other.mean)+(s.p!=null?' · '+pText(s.p):'')]]);
   prepSection(body,groups);
   const results=docSection(body,'Results');
   const table=docTable(results,[['Specimen'],['Orientation'],['A₀','mm²',1],['Peak force','N',1],['Peak stress','MPa',1],['Remarks']],'results');
@@ -2755,6 +2789,7 @@ $('orientToggle').onclick=()=>{
 };
 $('orientSort').value=['high','low','z','name'].includes(readPref('orientSort','high'))?readPref('orientSort','high'):'high';
 $('orientSort').onchange=()=>{writePref('orientSort',$('orientSort').value);renderOrientation();};
+for(const [id,key] of [['orientStress','peakStress'],['orientForce','peakN']])$(id).onclick=()=>{orientKey=key;writePref('orientKey',key);renderOrientation();};
 if(readPref('orientOpen','no')==='yes'){$('orientPanel').hidden=false;$('orientToggle').setAttribute('aria-expanded','true');}
 $('meanToggle').onclick=()=>{
   const panel=$('meanPanel');panel.hidden=!panel.hidden;
