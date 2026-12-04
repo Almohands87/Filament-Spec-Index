@@ -1,5 +1,17 @@
-Tensile Bench v1.8.6
+Tensile Bench v1.8.7
 ====================
+
+What is new in v1.8.7
+- Saved results is one table: one row per filament series with tests,
+  mean force, mean stress (with a bar), CV and the last date. Click a
+  column heading to sort.
+- Search box and Filters button; active filters show as chips you can
+  remove with one click.
+- Tick series to compare them: a bar appears with Compare averages,
+  Compare orientations and Overlay curves.
+- Click a series to open its panel: statistics, its tests (Open, overlay,
+  delete), Export CSV and Edit series. Deleting a whole series is only
+  there, at the bottom, and always asks first.
 
 What is new in v1.8.6
 - Orientation comparison: "Compare orientations (n)" in the Results tab

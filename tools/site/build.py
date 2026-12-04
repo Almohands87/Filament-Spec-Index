@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 TESTS, TEMPLATE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 REPO = 'https://github.com/Almohands87/TensileBench'
-VERSION = 'v1.8.6'
+VERSION = 'v1.8.7'
 
 h = open(TEMPLATE, encoding='utf-8').read()
 
