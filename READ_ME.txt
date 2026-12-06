@@ -1,5 +1,26 @@
-Tensile Bench v1.8.8
+Tensile Bench v1.9.0
 ====================
+
+What is new in v1.9.0
+- Library tab: the Filament Spec Index is now the Materials library,
+  inside the bench. It needs library.html in the same folder as
+  TensileBench.html (the launcher serves it too).
+- Property map: every material on one strength-density (or
+  stiffness-density) chart. Your saved series appear as white diamonds.
+  A dashed line through your best series, or Al 6061-T6, shows what is
+  lighter for the same job as a tie, beam or panel. A ranking table
+  below lists the best materials for that index.
+- 44 printed filaments (new: PA12, PA12-CF, PEKK, PEEK-CF, PPSU, PVDF,
+  PC-ABS, PP-GF30, LW-PLA, TPU 64D, PEBA). PAHT-CF and PA12-CF are now
+  separate entries.
+- 26 engineering benchmarks: aluminium (1100, 5052, 6061, 6082, 2024,
+  7075), S235/S355, 4140, 304/316, 17-4PH, Ti-6Al-4V, AZ31B magnesium,
+  carbon/glass/aramid composites and machined PEEK, POM, PA6, UHMW-PE,
+  PC. Metals show the specification minimum and the typical value, with
+  advantages, disadvantages, uses and sources.
+- The library is English/Arabic (button at the top). The same page is
+  public at almohands87.github.io/TensileBench/library.html, where you
+  can load a backup file to see your own results.
 
 What is new in v1.8.8
 - Strength-to-weight. Each series shows its specific strength sigma/rho

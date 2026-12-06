@@ -313,6 +313,7 @@ p{margin:0}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:var(--chassis-ink);border-radius:var(--r-key)}
 .foot nav a:hover{background:var(--chassis-2)}
 .foot .data-note{flex-basis:100%;font-size:.8125rem}
+.nav a,.brand span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -322,7 +323,7 @@ p{margin:0}
   <div class="wrap head-row">
     <a class="brand" href="#top"><img src="assets/logo-72.png" width="36" height="36" alt=""><span><b>Tensile Bench</b><small>v1.8.2</small></span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#how">How it works</a><a href="#results">Results</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a>
+      <a href="#how">How it works</a><a href="#results">Results</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a><a href="library.html">Library</a>
     </nav>
     <button class="key key-quiet icon-key theme-btn" type="button" aria-label="Switch to dark theme">%%ICON_THEME%%</button>
     <a class="key key-primary" href="%%DOWNLOAD%%">Download</a>
@@ -331,7 +332,7 @@ p{margin:0}
     </button>
   </div>
   <nav class="menu" id="menu" aria-label="Sections" hidden>
-    <a href="#how">How it works</a><a href="#results">Results</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a>
+    <a href="#how">How it works</a><a href="#results">Results</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a><a href="library.html">Library</a>
     <button class="key key-quiet theme-btn" type="button" aria-label="Switch to dark theme">%%ICON_THEME%%<span class="theme-word">Dark theme</span></button>
   </nav>
 </header>
@@ -456,7 +457,7 @@ p{margin:0}
         <div class="feats">
           <div class="feat"><h3>Statistics in every table</h3><p>Each series ends in Mean, SD and CV rows. Series split by material, brand, colour, printer, orientation, print profile, nozzle and spool, so different settings never average together.</p></div>
           <div class="feat"><h3>Compare pulls</h3><p>Overlay any tests, aligned at rising force, at peak or at recording start. Hover or tap a curve to read its time, force and stress.</p></div>
-          <div class="feat"><h3>Property map</h3><p>One point per series, on the axes you choose: strength against nozzle temperature, layer height, infill and more, with ±1 SD bars. Save it as a 1600 × 1000 PNG.</p></div>
+          <div class="feat"><h3>Materials library</h3><p>Put your series on one strength–density chart with 44 printed filaments, aluminium, steel, titanium, composites and machined plastics, using specification minimums and typical values, then rank them for minimum-weight design. <a href="library.html">Open the library</a>.</p></div>
           <div class="feat"><h3>Settings from your slicer</h3><p>Load a 3MF project from Bambu Studio, OrcaSlicer or PrusaSlicer to fill in the material, printer and print settings. The file is read in the browser.</p></div>
           <div class="feat"><h3>A certificate for every pull</h3><p>An A4 report with a report number, specimen preparation, results with statistics, the curve on graph paper, test conditions and sign-off boxes.</p></div>
           <div class="feat"><h3>Your data stays on your PC</h3><p>Results live in the browser and in a folder beside the launcher, with the newest 30 snapshots kept as backups. Export any test as CSV.</p></div>

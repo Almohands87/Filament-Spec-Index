@@ -15,6 +15,7 @@ HOST, PORT = "127.0.0.1", 8765
 URL = f"http://{HOST}:{PORT}/"
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT / "TensileBench.html"
+LIBRARY = ROOT / "library.html"
 ARCHIVE = ROOT / "TensileBench_Data" / "tests.json"
 BACKUPS = ARCHIVE.parent / "backups"
 KEEP_BACKUPS = 30          # newest snapshots kept
@@ -115,6 +116,8 @@ class BenchPage(BaseHTTPRequestHandler):
         try:
             if path in ("/", "/TensileBench.html"):
                 self.respond(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif path == "/library.html" and LIBRARY.exists():
+                self.respond(200, LIBRARY.read_bytes(), "text/html; charset=utf-8")
             elif path == "/api/results":
                 with archive_lock:
                     archive = read_archive()

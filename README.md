@@ -6,6 +6,10 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
+## What's new in v1.9.0
+
+- **Materials library.** The [Filament Spec Index](https://github.com/Almohands87/Filament-Spec-Index) joins the bench as a *Library* tab and a [public page](https://almohands87.github.io/TensileBench/library.html). It holds 44 printed filaments plus 26 engineering benchmarks: aluminium, steels, stainless, titanium, magnesium, composites and machined plastics. Metals carry the specification minimum and the typical value with sources. A log–log property map plots strength or stiffness against density with tie, beam and panel index lines, and your saved series appear on it. The library is in English and Arabic.
+
 ## What's new in v1.8.8
 
 - **Strength-to-weight.** Specific strength σ/ρ for every series, plus the beam (σ²ᐟ³/ρ) and panel (σ¹ᐟ²/ρ) indices for lightweight parts, using the typical filament density from the [Filament Spec Index](https://github.com/Almohands87/Filament-Spec-Index) (assumed, not measured).
