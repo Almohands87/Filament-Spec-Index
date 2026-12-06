@@ -1,5 +1,27 @@
-Tensile Bench v1.9.0
+Tensile Bench v1.9.1
 ====================
+
+What is new in v1.9.1
+- Materials library rebuilt: 45 printed filaments (new: ABS Pro) and 71
+  industrial materials (aluminium, steels and cast irons, stainless,
+  titanium, nickel and copper alloys, magnesium and zinc, moulded
+  engineering plastics, elastomers, composites, ceramics and glass,
+  wood and foam cores).
+- Search everywhere: type PET-CF, ABS, 6061, 4130... on the property map
+  (matches are highlighted and labelled), in Compare, in Filaments and in
+  Industrial materials. The ranking can show every material.
+- Compare now takes any 8 materials, printed or industrial, plus your own
+  series: density, tensile, Z, yield, E, elongation, sigma/rho, E/rho and
+  the mass needed for the same tie, beam or panel, against a reference
+  you choose. Every card has an "Add to comparison" button.
+- Filaments and Classes are one tab; the structure explanation folds
+  away at the top.
+- Arabic corrected: chart labels and the temperature legend were mirrored,
+  letter spacing broke the Arabic script, "enclosure" is now حجرة طباعة
+  مغلقة instead of حاضنة, and several phrases were rewritten.
+- New type: IBM Plex Sans, Plex Sans Arabic and Plex Mono, embedded so they
+  work offline. The bench and the website use the same fonts on screen;
+  the printed report is unchanged.
 
 What is new in v1.9.0
 - Library tab: the Filament Spec Index is now the Materials library,

@@ -1,15 +1,30 @@
 """Build library.html from the Filament Spec Index plus the v2 additions.
 Every patch asserts that its anchor exists exactly once, so a changed source fails loudly."""
-import re, sys, pathlib
+import re, base64, pathlib
 here = pathlib.Path(__file__).parent
 src = (here / 'spec.html').read_text(encoding='utf-8')
 new = (here / 'newfil.js').read_text(encoding='utf-8')
-eng = (here / 'eng.js').read_text(encoding='utf-8')
+eng = (here / 'eng.js').read_text(encoding='utf-8') + '\n' + (here / 'eng2.js').read_text(encoding='utf-8')
 ext = (here / 'libext.js').read_text(encoding='utf-8')
 css = (here / 'lib.css').read_text(encoding='utf-8')
 
 parts = dict(re.findall(r'//@@(\w+)\n(.*?)(?=//@@|\Z)', new, re.S))
 assert set(parts) == {'M', 'EXT', 'SAFETY', 'AR_M', 'AR_X'}, parts.keys()
+
+# ---- embedded fonts (IBM Plex, SIL OFL 1.1; see fonts/OFL.txt) ----
+LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+GREEK = 'U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF'
+ARABIC = 'U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC'
+FACES = [('TB Sans', 400, 'ibm-plex-sans-latin-400-normal.woff2', LATIN),
+         ('TB Sans', 600, 'ibm-plex-sans-latin-600-normal.woff2', LATIN),
+         ('TB Sans', 400, 'ibm-plex-sans-greek-400-normal.woff2', GREEK),
+         ('TB Sans', 400, 'ibm-plex-sans-arabic-arabic-400-normal.woff2', ARABIC),
+         ('TB Sans', 600, 'ibm-plex-sans-arabic-arabic-600-normal.woff2', ARABIC),
+         ('TB Mono', 400, 'ibm-plex-mono-latin-400-normal.woff2', LATIN),
+         ('TB Mono', 500, 'ibm-plex-mono-latin-500-normal.woff2', LATIN)]
+fontcss = '/* IBM Plex Sans, Sans Arabic and Mono: Copyright IBM Corp., SIL Open Font License 1.1 */\n' + ''.join(
+    "@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}\n"
+    % (fam, w, base64.b64encode((here / 'fonts' / f).read_bytes()).decode(), rng) for fam, w, f, rng in FACES)
 
 def once(s, old, rep):
     n = s.count(old)
@@ -17,12 +32,13 @@ def once(s, old, rep):
     return s.replace(old, rep)
 
 h = src
-# --- head: offline fonts, new title ---
+# --- head: embedded fonts instead of web fonts, new title ---
 h = re.sub(r'<link rel="preconnect"[^>]*>\n|<link href="https://fonts.googleapis[^>]*>\n', '', h)
 h = once(h, '<title>Filament Spec Index — material selection for FDM manufacturing</title>',
          '<title>Materials Library — Tensile Bench</title>')
 h = re.sub(r'<meta name="description" content="[^"]*">',
-           '<meta name="description" content="Printed filaments, metals, composites and machined plastics on one property map, with specification minimums, typical values and lightweight-design rankings. Compare your own tensile tests.">', h)
+           '<meta name="description" content="Printed filaments and industrial materials (metals, plastics, composites, ceramics, wood) on one property map, with specification minimums, typical values, side-by-side comparison and lightweight-design rankings. Compare your own tensile tests.">', h)
+h = once(h, '<style>', '<style>\n' + fontcss)
 h = once(h, '</style>', css + '\n</style>')
 # --- page chrome ---
 h = once(h, '<div class="wrap">\n  <header class="hd">',
@@ -40,6 +56,15 @@ h = once(h, 'const AR_X={\n', 'const AR_X={\n' + parts['AR_X'])
 # PAHT-CF and PA12-CF are now separate entries
 h = once(h, 'name: "PAHT-CF / PA12-CF"', 'name: "PAHT-CF"')
 h = once(h, '      { b: "Polymaker", p: "Fiberon PA12-CF10", v: "77.4 MPa · HDT 131 °C", m: "ISO 527, annealed" },\n', '')
+# --- Arabic wording that misled readers ---
+# "حاضنة" means incubator; a printer enclosure is a closed print chamber
+h = once(h, 'حاضنة مغلقة', 'حجرة طباعة مغلقة')
+h = h.replace('الحاضنة', 'الحجرة المغلقة').replace('حاضنة', 'حجرة مغلقة')
+h = once(h, "'معياري ٠–١٠'", "'تقييم من ٠ إلى ١٠'")
+h = once(h, "'الكتلة لكل قطعة'", "'الكتلة لكل وحدة حجم'")
+h = once(h, "'mass per part'", "'mass per unit volume'")
+h = once(h, "'الانحراف الحراري',", "'الانحراف الحراري تحت الحِمل',")
+assert 'حاضنة' not in h
 # --- behaviour fixes for the new materials ---
 h = once(h, "if(m.id!=='tpu'&&m.hdt<T)", "if(m.fam!=='Flexible'&&m.hdt!=null&&m.hdt<T)")
 h = once(h, "if(m.dry==='Required') warns.push(",
@@ -47,17 +72,30 @@ h = once(h, "if(m.dry==='Required') warns.push(",
 h = once(h, "m.id==='tpu'?t('flexNote')", "m.fam==='Flexible'?t('flexNote')")
 h = once(h, "R(SP[3],m.impact+' kJ/m²',SN[3])", "R(SP[3],m.impact==null?'n/a':m.impact+' kJ/m²',SN[3])")
 h = once(h, "R(SP[0],m.tensile+' MPa',SN[0]+' '+m.tLo+'–'+m.tHi)", "R(SP[0],m.tensile+' MPa',m.tLo===m.tHi?'':SN[0]+' '+m.tLo+'–'+m.tHi)")
+# every filament card can be sent to the universal comparison
+h = once(h, "  h+='<p class=\"verdict\">'+esc(mf(m,'n'))+'</p>';",
+         "  h+='<p class=\"verdict\">'+esc(mf(m,'n'))+'</p>';\n  h+='<div class=\"cardact\"><button class=\"chip\" data-act=\"cmpadd\" data-v=\"f:'+m.id+'\">'+t2('addCmp')+'</button></div>';")
 # --- engineering data + new views, before render ---
 h = once(h, '/* ================= render + events ================= */',
          eng + '\n' + ext + '\n/* ================= render + events ================= */')
 h = once(h, "const TABS=[['finder','Finder'],['classes','Classes'],['compare','Compare'],['data','Data']];",
-         "const TABS=[['map'],['finder'],['data'],['eng'],['compare'],['classes']];\n"
+         "const TABS=[['map'],['compare'],['finder'],['data'],['eng']];\n"
          "['en','ar'].forEach(l=>{T[l].eyebrow=T2[l].eyebrow;T[l].title=T2[l].title;T[l].sub=T2[l].sub({f:M.length,e:ENG.length});T[l].foot=T[l].foot.concat([T2[l].footX]);});")
 h = once(h, "'\">'+t('tabs')[i]+'</button>'", "'\">'+t2('tabs')[id]+'</button>'")
-h = once(h, "S.tab==='finder'?vFinder():", "S.tab==='map'?vMap():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():")
+h = once(h, "function render(){\n", "function render(){\n  document.body.dataset.tab=S.tab;\n")
+h = once(h, "S.tab==='finder'?vFinder():S.tab==='classes'?vClasses():S.tab==='compare'?vCompare():vData()",
+         "S.tab==='map'?vMap():S.tab==='compare'?vCmp():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():vFil()")
+h = once(h, "if(S.tab!=='data'){S.tab='data'; S.open=v; S.struct='All'; S.fiber='All';}",
+         "if(S.tab!=='data'){S.tab='data'; S.open=v; S.struct='All'; S.fiber='All'; S.fq='';}")
 h = once(h, "  else if(a==='lang'){setLang(v); return;}",
          "  else if(a==='mhide') S.mhide=S.mhide.includes(v)?S.mhide.filter(x=>x!==v):S.mhide.concat(v);\n"
-         "  else if(a==='eopen'){const was=S.eopen===v; S.eopen=was?null:v; if(S.tab!=='eng'){S.tab='eng'; S.eopen=v; S.efam='all';}}\n"
+         "  else if(a==='preset') S.mhide=PRESETS[v].slice();\n"
+         "  else if(a==='rankall') S.rankAll=!S.rankAll;\n"
+         "  else if(a==='cmpadd'){const from=S.tab; if(!S.ck.includes(v)){ if(S.ck.length>=8) S.ck.pop(); S.ck.push(v);} S.cq=''; S.tab='compare'; if(from!=='compare') window.scrollTo({top:0,behavior:'smooth'});}\n"
+         "  else if(a==='cmprm') S.ck=S.ck.filter(k=>k!==v);\n"
+         "  else if(a==='cmpref') S.ck=[v].concat(S.ck.filter(k=>k!==v));\n"
+         "  else if(a==='cmpclear') S.ck=[];\n"
+         "  else if(a==='eopen'){const was=S.eopen===v; S.eopen=was?null:v; if(S.tab!=='eng'){S.tab='eng'; S.eopen=v; S.efam='all'; S.eq='';}}\n"
          "  else if(a==='youload'){const f=document.getElementById('youFile'); if(f) f.click(); return;}\n"
          "  else if(a==='youclear') setUser([],'');\n"
          "  else if(a==='lang'){setLang(v); return;}")
@@ -66,4 +104,4 @@ h = once(h, "  if(a==='open'&&S.open){",
          "  if(a==='open'&&S.open){")
 out = here / 'library.html'
 out.write_text(h, encoding='utf-8')
-print(out, len(h), 'bytes')
+print(out, len(h.encode()), 'bytes')

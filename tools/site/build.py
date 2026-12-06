@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 TESTS, TEMPLATE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 REPO = 'https://github.com/Almohands87/TensileBench'
-VERSION = 'v1.9.0'
+VERSION = 'v1.9.1'
 
 h = open(TEMPLATE, encoding='utf-8').read()
 
@@ -107,7 +107,7 @@ rep('Tensile Bench v1.8.2 by Ahmed Alsarraf', f'Tensile Bench {VERSION} by Ahmed
 
 # hero label
 rep('<p class="eyebrow">Tensile test logger · Arduino Nano · HX711 load cell · Chrome</p>',
-    '<p class="eyebrow"><span class="dot" aria-hidden="true"></span>New: auto stop after the break</p>')
+    '<p class="eyebrow"><span class="dot" aria-hidden="true"></span>New: materials library, 116 materials</p>')
 
 # kickers above each section heading
 rep('<h2 id="how-title">How it works</h2>', '<p class="kicker">Four steps</p>\n      <h2 id="how-title">How it works</h2>')

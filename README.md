@@ -6,6 +6,10 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
+## What's new in v1.9.1
+
+- **Ultimate materials library.** 45 printed filaments (now with ABS Pro) and 71 industrial materials: aluminium, steels and cast irons, stainless, titanium, nickel and copper alloys, magnesium and zinc, moulded engineering plastics, elastomers, composites, ceramics, glass, wood and foam cores. Search works on every tab. **Compare** puts any 8 materials side by side (printed, industrial or your own series) with specific strength, specific stiffness and the mass needed for the same tie, beam or panel. Filaments and Classes are merged. The Arabic text and layout have been corrected, and IBM Plex Sans, Sans Arabic and Mono are embedded for offline use.
+
 ## What's new in v1.9.0
 
 - **Materials library.** The [Filament Spec Index](https://github.com/Almohands87/Filament-Spec-Index) joins the bench as a *Library* tab and a [public page](https://almohands87.github.io/TensileBench/library.html). It holds 44 printed filaments plus 26 engineering benchmarks: aluminium, steels, stainless, titanium, magnesium, composites and machined plastics. Metals carry the specification minimum and the typical value with sources. A log–log property map plots strength or stiffness against density with tie, beam and panel index lines, and your saved series appear on it. The library is in English and Arabic.

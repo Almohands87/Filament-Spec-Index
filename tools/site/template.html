@@ -314,6 +314,13 @@ p{margin:0}
 .foot nav a:hover{background:var(--chassis-2)}
 .foot .data-note{flex-basis:100%;font-size:.8125rem}
 .nav a,.brand span{white-space:nowrap}
+/* IBM Plex Sans + Mono (SIL OFL 1.1, assets/fonts/OFL.txt): the same type as the bench and the library */
+@font-face{font-family:'TB Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'TB Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'TB Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'TB Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'TB Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--din:"TB Sans","IBM Plex Sans","Segoe UI",system-ui,sans-serif;--ui:"TB Sans","IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"TB Mono","IBM Plex Mono",Consolas,monospace}
 </style>
 </head>
 <body>
@@ -457,7 +464,7 @@ p{margin:0}
         <div class="feats">
           <div class="feat"><h3>Statistics in every table</h3><p>Each series ends in Mean, SD and CV rows. Series split by material, brand, colour, printer, orientation, print profile, nozzle and spool, so different settings never average together.</p></div>
           <div class="feat"><h3>Compare pulls</h3><p>Overlay any tests, aligned at rising force, at peak or at recording start. Hover or tap a curve to read its time, force and stress.</p></div>
-          <div class="feat"><h3>Materials library</h3><p>Put your series on one strength–density chart with 44 printed filaments, aluminium, steel, titanium, composites and machined plastics, using specification minimums and typical values, then rank them for minimum-weight design. <a href="library.html">Open the library</a>.</p></div>
+          <div class="feat"><h3>Materials library</h3><p>Search and compare 45 printed filaments with 71 industrial materials (metals, plastics, composites, ceramics and wood) using specification minimums and typical values. Put your own series on the property map and rank them for minimum-weight design. <a href="library.html">Open the library</a>.</p></div>
           <div class="feat"><h3>Settings from your slicer</h3><p>Load a 3MF project from Bambu Studio, OrcaSlicer or PrusaSlicer to fill in the material, printer and print settings. The file is read in the browser.</p></div>
           <div class="feat"><h3>A certificate for every pull</h3><p>An A4 report with a report number, specimen preparation, results with statistics, the curve on graph paper, test conditions and sign-off boxes.</p></div>
           <div class="feat"><h3>Your data stays on your PC</h3><p>Results live in the browser and in a folder beside the launcher, with the newest 30 snapshots kept as backups. Export any test as CSV.</p></div>
