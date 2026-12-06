@@ -1,5 +1,17 @@
-Tensile Bench v1.8.7
+Tensile Bench v1.8.8
 ====================
+
+What is new in v1.8.8
+- Strength-to-weight. Each series shows its specific strength sigma/rho
+  (kN*m/kg) using the typical filament density from the Filament Spec
+  Index (assumed, not measured; PETG-CF 1.30 g/cm3). Sort Saved results
+  by it to find the strongest material per gram.
+- For lightweight design (aircraft, drones) use the index that matches
+  the part: sigma/rho for parts in tension, sigma^(2/3)/rho for beams and
+  spars, sigma^(1/2)/rho for skins and panels. All three are on the
+  Property map and in a "Lightweight design" section of the reports.
+- Stiffness-limited parts (deflection, buckling, flutter) need Young's
+  modulus, which the bench does not measure yet.
 
 What is new in v1.8.7
 - Saved results is one table: one row per filament series with tests,

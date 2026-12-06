@@ -6,6 +6,10 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
+## What's new in v1.8.8
+
+- **Strength-to-weight.** Specific strength σ/ρ for every series, plus the beam (σ²ᐟ³/ρ) and panel (σ¹ᐟ²/ρ) indices for lightweight parts, using the typical filament density from the [Filament Spec Index](https://github.com/Almohands87/Filament-Spec-Index) (assumed, not measured).
+
 ## What's new in v1.8.7
 
 - **Saved results as one table.** One row per filament series with mean force, mean stress, CV and the last date; search, filter chips and sortable columns. Tick series to compare averages, orientations or curves; click a series for its tests and actions. Deleting is only inside the series panel and always asks first.

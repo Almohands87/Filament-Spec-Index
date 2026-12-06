@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 TESTS, TEMPLATE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 REPO = 'https://github.com/Almohands87/TensileBench'
-VERSION = 'v1.8.7'
+VERSION = 'v1.8.8'
 
 h = open(TEMPLATE, encoding='utf-8').read()
 
@@ -156,7 +156,7 @@ feats = [
  ('compare', 'XY against Z strength' + NEW, 'Pair a flat series with an upright one printed the same way and read the strength retention, here 78.4 % (95 % CI 76.2–80.7 %), with a Welch t-test. It prints on the report too.'),
  ('stats', 'Statistics in every table', 'Each series ends in Mean, SD and CV rows. Series split by material, brand, colour, printer, orientation, print profile, nozzle and spool, so different settings never average together.'),
  ('compare', 'Compare pulls', 'Overlay any tests, aligned at rising force, at peak or at recording start. Hover or tap a curve to read its time, force and stress.'),
- ('map', 'Property map', 'One point per series, on the axes you choose: strength against nozzle temperature, layer height, infill and more, with ±1 SD bars. Save it as a 1600 × 1000 PNG.'),
+ ('map', 'Property map', 'One point per series, on the axes you choose: strength, strength per weight (σ/ρ, beam and panel indices for lightweight parts), nozzle temperature, layer height, infill and more, with ±1 SD bars.'),
  ('file', 'Settings from your slicer', 'Load a 3MF project from Bambu Studio, OrcaSlicer or PrusaSlicer to fill in the material, printer and print settings. The file is read in the browser.'),
  ('cert', 'A certificate for every pull', 'An A4 report with a report number, specimen preparation, results with statistics, the curve on graph paper, test conditions and sign-off boxes.'),
  ('lock', 'Your data stays on your PC', 'Results live in the browser and in a folder beside the launcher, with the newest 30 snapshots kept as backups. Export any test as CSV.'),
