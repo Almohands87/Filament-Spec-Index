@@ -1,5 +1,32 @@
-Tensile Bench v1.9.1
+Tensile Bench v1.9.2
 ====================
+
+What is new in v1.9.2
+- Selection tab in the library: enter the minimum design strength,
+  tensile strength, modulus, elongation and temperature limit and the
+  maximum density, choose groups and the process (printable, or
+  machined/cast/moulded), and rank what passes by the lightest tie,
+  beam or panel. Each value shows its margin and its type: specification
+  minimum (min), typical, your test (test) or estimate (est). Materials
+  without the data are listed under "Need data", not dropped.
+- Calculators tab: axial member (with Euler buckling), beam (four load
+  cases; rectangle, round bar, round tube), torsion, thermal expansion
+  and restraint stress, specific strength and breaking length, and
+  tension + torsion (von Mises and Tresca). The library fills in the
+  properties; you can overwrite any of them. Formulas and limits are
+  shown. Checked against textbook cases.
+- Property map: seven charts (strength or stiffness vs density,
+  stiffness vs strength, toughness vs density, expansion vs
+  conductivity, hardness vs strength, strength vs temperature limit).
+  Hollow markers are estimates; bars are published ranges.
+- Compare: a property table with numbered sources and a radar profile.
+  Your repeat tests appear as box plots next to the datasheet value
+  (the bench now sends every specimen, not only the mean).
+- 359 sourced values for 64 industrial materials (thermal expansion,
+  conductivity, specific heat, Poisson's ratio, shear modulus, hardness,
+  fracture toughness, fatigue strength, temperature limits). The build
+  checks every value and refuses to build if one fails.
+- Units switch: SI or imperial (ksi, Msi, lb/in3, F) for the library.
 
 What is new in v1.9.1
 - Materials library rebuilt: 45 printed filaments (new: ABS Pro) and 71

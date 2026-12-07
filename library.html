@@ -408,6 +408,74 @@ body.embed .tabs{padding-top:10px}
 .ctable tr:first-child th{border-bottom:0;padding-bottom:0}
 [dir=rtl] .ramp-ax span{direction:rtl;unicode-bidi:isolate}
 @media (max-width:560px){.csug .chip:nth-of-type(n+9){display:none}}
+/* ===== v2.2: units, provenance tags, more charts, selection, calculators ===== */
+.ubar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 4px;padding:0 18px}
+.idxhelp a,.note a{color:var(--accent)}
+.ubar .lab{margin:0}
+.ubar .chips{margin:0}
+.vt{display:inline-block;margin-inline-start:5px;padding:0 5px;border-radius:4px;font-size:10px;line-height:15px;font-weight:600;vertical-align:1px;border:1px solid currentColor;font-family:var(--body);font-style:normal;letter-spacing:0}
+.vt-min{color:#7CC0FF}.vt-mor{color:var(--dim)}.vt-est{color:#FBBF24}.vt-meas{color:#fff}.vt-user{color:#F472B6}
+td.est .ltr{font-style:italic}
+.amap .guide{fill:none;stroke:var(--dim2);stroke-width:1;stroke-dasharray:3 4}
+.amap .hbg{stroke:#FBBF24;stroke-dasharray:none;stroke-width:1.4;opacity:.85}
+.amap .gtx{fill:var(--dim);font-size:10.5px}
+.amap .rgw{stroke-width:2.2;opacity:.45;stroke-linecap:round}
+.xtable th[scope=row]{text-align:start;font-weight:500;color:var(--dim);white-space:nowrap}
+.xtable th small{display:block;color:var(--dim2);font-size:10.5px;font-weight:400}
+.rg{color:var(--dim2);font-size:10.5px}
+.xtable .rg{display:block}
+.xtable sup{color:var(--accent);margin-inline-start:2px}
+.srcl{margin:8px 0 0;padding-inline-start:22px;font-size:12px;color:var(--dim);line-height:1.6;list-style:decimal}
+.srcl li{display:list-item}
+.srcl a{color:var(--accent)}
+.radarbox{max-width:560px;margin:0 auto}
+.radar{width:100%;height:auto;display:block;direction:ltr}
+.radar .rg{fill:none;stroke:var(--line2)}
+.radar .rax{stroke:var(--line2)}
+.radar .rp{fill-opacity:.12;stroke-width:2}
+.radar .axt{fill:var(--dim);font-size:12px}
+.rleg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:12.5px;margin-top:6px}
+.rleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.boxp .bxr{margin:8px 0}
+.bxh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.bxh bdi{color:var(--text);font-weight:600}
+.bx{width:100%;height:auto;display:block;direction:ltr}
+.bx .bxa{stroke:var(--line2)}
+.bx .bw{stroke:var(--dim);stroke-width:1.2}
+.bx .bb{fill:rgba(124,192,255,.16);stroke:#7CC0FF}
+.bx .bm{stroke:#fff;stroke-width:2.2}
+.bx .bd{fill:#FFD166;fill-opacity:.85}
+.bx .tds{stroke:#34D399;stroke-width:2}
+.bx .tdsz{stroke:#34D399;stroke-width:1.5;stroke-dasharray:2 2}
+.bx .tdsl{fill:#34D399;font-size:9.5px}
+.bx .ax{fill:var(--dim2);font-size:10px}
+.selform{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0 16px}
+.rqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 16px;margin:6px 0 10px}
+.rq{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.rq small{display:block;color:var(--dim2);font-size:11px}
+.rqi{display:flex;align-items:center;gap:6px}
+.rqi input{width:100%;min-width:0;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;color:var(--text);padding:8px 10px;font:inherit;font-family:var(--mono);direction:ltr}
+.rqi input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(78,163,240,.18)}
+.rqi input[aria-invalid=true]{border-color:#F2705B}
+.rqi em{font-style:normal;color:var(--dim2);font-size:12px;white-space:nowrap;min-width:46px}
+.selsum{margin:6px 0 10px;color:var(--dim)}
+.selsum b{color:var(--text)}
+.seltab td.ok .mg{color:#34D399}
+.seltab td.bad,.seltab td.bad .mg{color:#F2705B}
+.seltab td.unk{color:#FBBF24}
+.seltab .mg{display:block;font-size:10.5px}
+.calcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin:12px 0}
+.cpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.csel2{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;color:var(--text);padding:8px 10px;font:inherit;margin-top:6px}
+.cprops{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 14px;margin:6px 0 10px}
+.ctab th{text-align:start;font-weight:500;color:var(--dim)}
+.ctab td.ok{color:#34D399}
+.ctab td.warnc{color:#FBBF24}
+.ctab td.bad{color:#F2705B}
+.fml{margin:10px 0 4px}
+.fml code{display:block;margin-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:normal}
+.err{color:#F2705B;font-size:12px}
+@media (max-width:760px){.calcg{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -2260,19 +2328,19 @@ function card(m){
     '</div></div><span class="crt">'+(open?'−':'+')+'</span></button>';
   if(!open) return h+'</div>';
   h+='<div class="card-b"><div class="spec">'+
-    R(SP[0],m.tensile+' MPa',m.tLo===m.tHi?'':SN[0]+' '+m.tLo+'–'+m.tHi)+
-    R(SP[1],'≈'+Math.round(m.tensile*m.zRatio)+' MPa',Math.round(m.zRatio*100)+'% '+SN[1])+
-    R(SP[2],m.modulus+' MPa',m.fam==='Flexible'?t('flexNote'):SN[2])+
+    R(SP[0],fuu('MPa',m.tensile),m.tLo===m.tHi?'':SN[0]+' '+fu('MPa',m.tLo)+'–'+fu('MPa',m.tHi))+
+    R(SP[1],'≈'+fuu('MPa',m.tensile*m.zRatio)+vtb('est'),Math.round(m.zRatio*100)+'% '+SN[1])+
+    R(SP[2],fuu('MPa',m.modulus),m.fam==='Flexible'?t('flexNote'):SN[2])+
     R(SP[3],m.impact==null?'n/a':m.impact+' kJ/m²',SN[3])+R(SP[4],m.elong+'%',SN[4])+
-    R(SP[5],m.tg+' °C',SN[5])+
-    R(SP[6],m.tm?m.tm+' °C':t('noTm'),m.tm?SN[6]:t('amorphNoTm'))+
-    R(SP[7],m.hdt?m.hdt+' °C':'n/a',SN[7])+
-    R(SP[8],m.density+' g/cm³',SN[8])+
+    R(SP[5],fuu('C',m.tg),SN[5])+
+    R(SP[6],m.tm?fuu('C',m.tm):t('noTm'),m.tm?SN[6]:t('amorphNoTm'))+
+    R(SP[7],m.hdt?fuu('C',m.hdt):'n/a',SN[7])+
+    R(SP[8],fuu('rho',m.density),SN[8])+
     R(SP[9],arOpt(m.clarity),m.struct==='Amorphous'?t('noCrys'):t('crys'))+
     R(SP[10],'$'+m.cost[0]+'–'+m.cost[1]+'/kg',SN[9])+'</div>';
   h+='<div class="blk"><div class="lab">'+t('printReq')+'</div><div class="pg">'+
-    '<span><b>'+PR[0]+'</b>'+m.nozzle[0]+'–'+m.nozzle[1]+' °C</span>'+
-    '<span><b>'+PR[1]+'</b>'+m.bed[0]+'–'+m.bed[1]+' °C</span>'+
+    '<span><b>'+PR[0]+'</b>'+fu('C',m.nozzle[0])+'–'+fu('C',m.nozzle[1])+' '+uu('C')+'</span>'+
+    '<span><b>'+PR[1]+'</b>'+fu('C',m.bed[0])+'–'+fu('C',m.bed[1])+' '+uu('C')+'</span>'+
     '<span><b>'+PR[2]+'</b>'+(m.fan[0]===m.fan[1]?m.fan[0]+'%':m.fan[0]+'–'+m.fan[1]+'%')+'</span>'+
     '<span><b>'+PR[3]+'</b>'+t('encL')[m.enc]+'</span>'+
     '<span><b>'+PR[4]+'</b>'+(m.hard?t('hardened'):t('brass'))+'</span>'+
@@ -2670,11 +2738,13 @@ ENG.push(
    ar:{p:['يتحمل حرارة المعالجة في الأوتوكلاف','خفيف جداً وخلاياه منتظمة'],c:['مرتفع الثمن','هش عند القطع'],u:['ألواح الساندويتش في الطيران','ألواح هياكل سيارات السباق','شفرات دوّار المروحيات'],n:''}}
 );
 
-/* ================= v2.1 library: property map, universal compare, industrial materials ================= */
+const XSRC=[{"l":"MakeItFrom: 6061 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/6061-T6-Aluminum"},{"l":"MakeItFrom: 7075 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/7075-T6-Aluminum"},{"l":"MakeItFrom: A356.0 T6 Cast Aluminum","u":"https://www.makeitfrom.com/material-properties/A356.0-T6-Cast-Aluminum"},{"l":"MakeItFrom: 6082 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/6082-T6-Aluminum"},{"l":"MakeItFrom: 6063 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/6063-T6-Aluminum"},{"l":"MakeItFrom: 5083 H116 Aluminum","u":"https://www.makeitfrom.com/material-properties/5083-H116-Aluminum"},{"l":"MakeItFrom: 1100 O Aluminum","u":"https://www.makeitfrom.com/material-properties/1100-O-Aluminum"},{"l":"MakeItFrom: 2024 T3 Aluminum","u":"https://www.makeitfrom.com/material-properties/2024-T3-Aluminum"},{"l":"MakeItFrom: 5052 H32 Aluminum","u":"https://www.makeitfrom.com/material-properties/5052-H32-Aluminum"},{"l":"MakeItFrom: Cold Drawn 1018 Carbon Steel","u":"https://www.makeitfrom.com/material-properties/Cold-Drawn-1018-Carbon-Steel"},{"l":"MakeItFrom: Cold Drawn 1045 Carbon Steel","u":"https://www.makeitfrom.com/material-properties/Cold-Drawn-1045-Carbon-Steel"},{"l":"MakeItFrom: 4130 SCM430 G41300 Cr Mo Steel","u":"https://www.makeitfrom.com/material-properties/SAE-AISI-4130-SCM430-G41300-Cr-Mo-Steel"},{"l":"MakeItFrom: Normalized 4130 Cr Mo Steel vs 4340 SNCM439 G43400 Ni Cr Mo Steel","u":"https://www.makeitfrom.com/compare/Normalized-4130-Cr-Mo-Steel/SAE-AISI-4340-SNCM439-G43400-Ni-Cr-Mo-Steel"},{"l":"MakeItFrom: A36 SS400 S275 Structural Carbon Steel vs Normalized 4130 Cr Mo Steel","u":"https://www.makeitfrom.com/compare/ASTM-A36-SS400-S275-Structural-Carbon-Steel/Normalized-4130-Cr-Mo-Steel"},{"l":"AISC 360 design values (E = 29,000 ksi, G = 11,200 ksi)","u":null},{"l":"EN 1993-1-1 §3.2.6 (E, G, ν, α) and EN 1993-1-2 (k at 20 °C): Eurocode 3 design values","u":null},{"l":"MakeItFrom: Annealed 304 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/Annealed-304-Stainless-Steel"},{"l":"MakeItFrom: Annealed 316 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/Annealed-316-Stainless-Steel"},{"l":"MakeItFrom: Grade 65 45 12 SAE D4512 ISO 450 10 Ductile Cast Iron","u":"https://www.makeitfrom.com/material-properties/ASTM-Grade-65-45-12-SAE-D4512-ISO-450-10-Ductile-Cast-Iron"},{"l":"MakeItFrom: Annealed 410 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/Annealed-410-Stainless-Steel"},{"l":"MakeItFrom: S17400 17 4 PH Alloy 630 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/UNS-S17400-17-4-PH-Alloy-630-Stainless-Steel"},{"l":"MakeItFrom: Annealed Grade 5 Titanium","u":"https://www.makeitfrom.com/material-properties/Annealed-Grade-5-Titanium"},{"l":"MakeItFrom: Grade 30 or 200 ISO 200 EN JL 1030 F12101 Grey Cast Iron","u":"https://www.makeitfrom.com/material-properties/ASTM-Grade-30-or-200-ISO-200-EN-JL-1030-F12101-Grey-Cast-Iron"},{"l":"MakeItFrom: S32205 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/UNS-S32205-Stainless-Steel"},{"l":"MakeItFrom: C11000 CW004A Electrolytic Tough Pitch Copper","u":"https://www.makeitfrom.com/material-properties/UNS-C11000-CW004A-Electrolytic-Tough-Pitch-Copper"},{"l":"MakeItFrom: Annealed OS050 C11000 Copper","u":"https://www.makeitfrom.com/material-properties/Annealed-OS050-C11000-Copper"},{"l":"MakeItFrom: C93200 SAE 660 Bearing Bronze","u":"https://www.makeitfrom.com/material-properties/UNS-C93200-SAE-660-Bearing-Bronze"},{"l":"MakeItFrom: Half Hard H02 C36000 Brass","u":"https://www.makeitfrom.com/material-properties/Half-Hard-H02-C36000-Brass"},{"l":"MakeItFrom: AZ31B H24 Magnesium","u":"https://www.makeitfrom.com/material-properties/AZ31B-H24-Magnesium"},{"l":"MakeItFrom: AZ91D M11916 Magnesium vs 512.0 512.0 F formerly B514.0 SG42A A05120 Cast Aluminum","u":"https://www.makeitfrom.com/compare/AZ91D-M11916-Magnesium/512.0-512.0-F-formerly-B514.0-SG42A-A05120-Cast-Aluminum"},{"l":"MakeItFrom: AZ91D M11916 Magnesium","u":"https://www.makeitfrom.com/material-properties/AZ91D-M11916-Magnesium"},{"l":"MakeItFrom: Zamak 3 AG40A Z33520 Mazak 3 Zinc Alloy","u":"https://www.makeitfrom.com/material-properties/Zamak-3-ASTM-AG40A-Z33520-Mazak-3-Zinc-Alloy"},{"l":"MakeItFrom: Nickel Alloy 625 N06625 NA21 vs Nickel Alloy 718 N07718 NA51","u":"https://www.makeitfrom.com/compare/Nickel-Alloy-625-N06625-NA21/Nickel-Alloy-718-N07718-NA51"},{"l":"MakeItFrom: Nickel Alloy 718 N07718 NA51","u":"https://www.makeitfrom.com/material-properties/Nickel-Alloy-718-N07718-NA51"},{"l":"MakeItFrom: Dry 30 Percent Glass Fiber 30 GF PA 6 6","u":"https://www.makeitfrom.com/material-properties/Dry-30-Percent-Glass-Fiber-30-GF-PA-6-6"},{"l":"Engineering ToolBox: linear thermal expansion coefficients","u":"https://www.engineeringtoolbox.com/linear-expansion-coefficients-d_95.html"},{"l":"Engineering ToolBox: thermoplastics, physical properties","u":"https://www.engineeringtoolbox.com/physical-properties-thermoplastics-d_808.html"},{"l":"Engineering ToolBox: thermal conductivity of common materials","u":"https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html"},{"l":"Engineering ToolBox: thermal conductivity of plastics","u":"https://www.engineeringtoolbox.com/thermal-conductivity-plastics-d_1786.html"},{"l":"Engineering ToolBox: piping materials, expansion coefficients","u":"https://www.engineeringtoolbox.com/pipes-temperature-expansion-coefficients-d_48.html"},{"l":"MakeItFrom: Alumina Aluminum Oxide Al2O3 vs Silicon Nitride Si3N4","u":"https://www.makeitfrom.com/compare/Alumina-Aluminum-Oxide-Al2O3/Silicon-Nitride-Si3N4"},{"l":"MakeItFrom: Silicon Carbide SiC vs Zirconia Zirconium Dioxide ZrO2","u":"https://www.makeitfrom.com/compare/Silicon-Carbide-SiC/Zirconia-Zirconium-Dioxide-ZrO2"},{"l":"MakeItFrom: 6061 T6 Aluminum vs Grade 2 3.7035 R50400 Titanium","u":"https://www.makeitfrom.com/compare/6061-T6-Aluminum/Grade-2-3.7035-R50400-Titanium"},{"l":"MakeItFrom: Annealed 4140 Cr Mo Steel vs Grade 2 3.7035 R50400 Titanium","u":"https://www.makeitfrom.com/compare/Annealed-4140-Cr-Mo-Steel/Grade-2-3.7035-R50400-Titanium"},{"l":"MakeItFrom: Yttria Partially Stabilized Zirconia TZP","u":"https://www.makeitfrom.com/material-properties/Yttria-Partially-Stabilized-Zirconia-TZP"},{"l":"MakeItFrom: Pressureless Sintered Silicon Nitride","u":"https://www.makeitfrom.com/material-properties/Pressureless-Sintered-Silicon-Nitride"},{"l":"Victrex PEEK 450G datasheet","u":"https://www.victrex.com/en/downloads/datasheets/victrex-peek-450g"},{"l":"MakeItFrom: Unfilled PEI","u":"https://www.makeitfrom.com/material-properties/Unfilled-PEI"},{"l":"MakeItFrom: 40 Percent Glass Fiber 40 GF PPS","u":"https://www.makeitfrom.com/material-properties/40-Percent-Glass-Fiber-40-GF-PPS"},{"l":"MakeItFrom: 4140 SCM440 G41400 Cr Mo Steel","u":"https://www.makeitfrom.com/material-properties/SAE-AISI-4140-SCM440-G41400-Cr-Mo-Steel"},{"l":"NETZSCH polymer database: silicone rubber (Q)","u":"https://polymers.netzsch.com/Materials/Details/59"},{"l":"Diab Divinycell H datasheet","u":"https://revchem.com/file-type/application-pdf/page/166/"},{"l":"Diab Divinycell H datasheet (older edition, via LBNL)","u":"https://www-eng.lbl.gov/~ecanderssen/Composite_Design/Divynicell/H_DS.pdf"}];
+const ENGX={"al6061":{"cte":[24,0],"k":[170,0],"cp":[900,0],"nu":[0.33,0],"G":[26,0],"hb":[93,0],"fat":[96,0],"tmax":[170,0],"sol":[580,0]},"al7075":{"cte":[23,1],"k":[130,1],"cp":[870,1],"nu":[0.32,1],"G":[26,1],"hb":[150,1],"fat":[160,1],"tmax":[200,1],"sol":[480,1]},"a356":{"cte":[21,2],"k":[150,2],"cp":[900,2],"nu":[0.33,2],"G":[26,2],"hb":[80,2],"fat":[90,2],"tmax":[170,2],"sol":[570,2]},"al6082":{"cte":[23,3],"k":[160,3],"cp":[900,3],"nu":[0.33,3],"G":[26,3],"hb":[93,3],"fat":[95,3],"tmax":[170,3],"sol":[580,3]},"al6063":{"cte":[23,4],"k":[200,4],"cp":[900,4],"nu":[0.33,4],"hb":[73,4],"fat":[70,4],"tmax":[160,4],"sol":[620,4]},"al5083":{"cte":[24,5],"k":[120,5],"cp":[900,5],"nu":[0.33,5],"G":[26,5],"hb":[83,5],"fat":[160,5],"tmax":[190,5],"sol":[580,5]},"al1100":{"cte":[24,6],"k":[220,6],"cp":[900,6],"nu":[0.33,6],"G":[26,6],"hb":[23,6],"fat":[35,6],"tmax":[180,6],"sol":[640,6]},"al2024":{"cte":[23,7],"k":[120,7],"cp":[880,7],"nu":[0.33,7],"G":[27,7],"hb":[120,7],"kic":[25,7],"fat":[140,7],"tmax":[200,7],"sol":[500,7]},"al5052":{"cte":[24,8],"k":[140,8],"cp":[900,8],"nu":[0.33,8],"G":[26,8],"hb":[60,8],"fat":[120,8],"tmax":[190,8],"sol":[610,8]},"s1018":{"cte":[12,9],"k":[52,9],"cp":[470,9],"nu":[0.29,9],"G":[73,9],"hb":[140,9],"fat":[270,9],"tmax":[400,9],"sol":[1420,9]},"s1045":{"cte":[12,10],"k":[51,10],"cp":[470,10],"nu":[0.29,10],"G":[72,10],"hb":[190,10],"fat":[370,10],"tmax":[400,10],"sol":[1420,10]},"s4130":{"cte":[13,11],"k":[43,11],"cp":[470,11],"nu":[0.29,11],"G":[73,11],"tmax":[420,11],"sol":[1420,11]},"s4340":{"cte":[13,12],"k":[44,12],"nu":[0.29,12],"tmax":[430,12]},"a36":{"cte":[11,13],"k":[50,13],"cp":[470,13],"nu":[0.3,14],"G":[77,14],"tmax":[400,13],"sol":[1420,13]},"s235":{"cte":[12,15],"k":[53,15],"nu":[0.3,15],"G":[81,15]},"s355":{"cte":[12,15],"k":[53,15],"nu":[0.3,15],"G":[81,15]},"ss304":{"cte":[17,16],"k":[16,16],"cp":[480,16],"nu":[0.28,16],"G":[77,16],"hb":[170,16],"fat":[210,16],"tmax":[710,16],"sol":[1400,16]},"ss316":{"cte":[16,17],"k":[15,17],"cp":[470,17],"nu":[0.28,17],"G":[78,17],"hb":[190,17],"fat":[210,17],"tmax":[590,17],"sol":[1380,17]},"di65":{"cte":[11,18],"k":[36,18],"cp":[490,18],"nu":[0.29,18],"G":[65,18],"hb":[180,18],"kic":[23,18],"tmax":[290,18],"sol":[1120,18]},"ss410":{"cte":[11,19],"k":[30,19],"cp":[480,19],"nu":[0.28,19],"G":[76,19],"hb":[190,19],"fat":[190,19],"tmax":[710,19],"sol":[1480,19]},"ph174h900":{"cte":[11,20],"k":[17,20],"cp":[480,20],"nu":[0.28,20],"G":[75,20],"tmax":[850,20],"sol":[1400,20]},"ph174h1025":{"cte":[11,20],"k":[17,20],"cp":[480,20],"nu":[0.28,20],"G":[75,20],"tmax":[850,20],"sol":[1400,20]},"ti64":{"cte":[8.9,21],"k":[6.8,21],"cp":[560,21],"nu":[0.32,21],"G":[40,21],"hrc":[33,21],"fat":[530,21],"tmax":[330,21]},"gi30":{"cte":[11,22],"k":[46,22],"cp":[490,22],"nu":[0.29,22],"hb":[210,22],"kic":[13,22],"fat":[97,22],"sol":[1180,22],"comp":[750,22]},"ss2205":{"cte":[13,23],"k":[15,23],"cp":[480,23],"nu":[0.27,23],"G":[80,23],"hb":[260,23],"fat":[370,23],"tmax":[1070,23],"sol":[1400,23]},"cu110":{"cte":[17,24],"k":[390,24],"cp":[390,24],"nu":[0.34,25],"G":[43,25],"fat":[75,25],"tmax":[200,24],"sol":[1070,24]},"cu932":{"cte":[18,26],"k":[59,26],"cp":[360,26],"nu":[0.35,26],"G":[38,26],"fat":[110,26],"tmax":[160,26],"sol":[850,26],"comp":[320,26]},"cu360":{"cte":[21,27],"k":[120,27],"cp":[380,27],"nu":[0.31,27],"G":[39,27],"tmax":[120,27],"sol":[890,27]},"az31":{"cte":[26,28],"k":[100,28],"cp":[990,28],"nu":[0.29,28],"G":[17,28],"hb":[73,28],"kic":[28,28],"fat":[100,28],"tmax":[150,28],"sol":[600,28]},"az91":{"cte":[27,29],"k":[78,30],"cp":[990,30],"hb":[70,30,"60–80"],"tmax":[130,30],"sol":[490,30]},"zamak3":{"cte":[27,31],"k":[110,31],"cp":[410,31],"nu":[0.25,31],"hb":[83,31],"kic":[12,31],"fat":[48,31],"tmax":[95,31],"sol":[380,31],"comp":[410,31]},"in718":{"cte":[13,32],"k":[11,32],"cp":[450,32],"nu":[0.29,33],"G":[75,33],"hrc":[40,33]},"in625":{"cte":[13,32],"k":[11,32],"cp":[440,32]},"pa66gf":{"cte":[29,34],"tmax":[110,34],"sol":[260,34],"hdt18":[250,34],"tg":[50,34]},"absm":{"cte":[90,35,"72–108"],"k":[0.19,36],"tmax":[80,36]},"pomh":{"cte":[97.5,35,"85–110"],"k":[0.23,37]},"pmmam":{"cte":[71.5,35,"68–75"],"k":[0.2,38]},"epoxy":{"cte":[55,35,"45–65"],"k":[0.17,38]},"pa66":{"cte":[70,35,"50–90"],"k":[0.25,38]},"pa6ext":{"cte":[70,35,"50–90"],"k":[0.25,38]},"pcsheet":{"cte":[67.5,35,"65–70"],"k":[0.19,37]},"petp":{"cte":[59.4,35]},"hdpe":{"cte":[120,39],"k":[0.5,38],"tmax":[70,36]},"pph":{"cte":[81,35,"72–90"],"k":[0.16,37,"0.10–0.22"]},"psu":{"cte":[57.5,35,"55–60"]},"ptfe":{"cte":[123.5,35,"112–135"],"k":[0.25,38]},"pvc":{"cte":[50.4,39],"k":[0.19,38],"tmax":[65,36]},"uhmw":{"cte":[108,35]},"nr":{"cte":[67.5,35,"66–69"],"k":[0.13,37]},"glass":{"cte":[9.0,35],"k":[0.96,37]},"al2o3":{"cte":[8.1,35],"k":[30,37],"kic":[5.45,40,"3.7–7.2"]},"sic":{"cte":[2.77,35],"k":[120,37],"nu":[0.175,41,"0.14–0.21"],"kic":[4.0,41,"3.4–4.6"]},"balsa":{"cte":[3,35],"k":[0.048,37]},"spruce":{"cte":[3,35]},"birch":{"cte":[3,35],"k":[0.14,37]},"tigr2":{"cte":[9.0,42],"k":[22,42],"cp":[540,42],"nu":[0.32,43],"G":[38,43],"hb":[150,43],"fat":[250,43],"tmax":[320,42]},"zro2":{"cte":[9.3,44],"k":[2.2,44],"cp":[510,44],"nu":[0.25,44],"kic":[11,44],"comp":[3080,44]},"si3n4":{"cte":[3.2,45],"k":[29,45],"cp":[780,45],"nu":[0.25,45],"kic":[5.6,45],"tmax":[1300,45],"comp":[2950,45]},"peek450":{"cte":[45,46],"k":[0.29,46],"tmax":[240,46],"sol":[343,46],"hdt18":[152,46],"tg":[143,46]},"pei1000":{"cte":[53,47],"k":[0.18,47],"cp":[1220,47],"tmax":[170,47],"hdt18":[200,47],"tg":[210,47],"comp":[140,47]},"ppsgf":{"cte":[20,48],"cp":[910,48],"hdt18":[260,48],"comp":[160,48]},"c4140":{"cte":[13,49],"k":[43,49],"cp":[470,49],"nu":[0.29,49],"tmax":[420,49],"sol":[1420,49]},"silicone":{"cte":[222.5,50,"190–255"],"k":[0.22,50],"cp":[1400,50,"1300–1500"]},"h80":{"cte":[40,51],"k":[0.031,51],"tmax":[70,52]}};
+/* ================= v2.2 library: property maps, universal compare, industrial materials ================= */
 const QS=new URLSearchParams(location.search);
 const EMBED=QS.get('embed')==='1';
 if(EMBED) document.body.classList.add('embed');
-const TAB_IDS=['map','compare','finder','data','eng'];
+const TAB_IDS=['map','compare','select','calc','finder','data','eng'];
 Object.assign(S,{tab:TAB_IDS.includes(QS.get('tab'))?QS.get('tab'):'map',
   efam:'all',esort:'spec',eopen:null,eq:'',mprop:'s',mbasis:'yield',morient:'xy',midx:'tie',mhide:[],mq:'',rankAll:false,
   ck:['f:petcf','f:abs','f:pa6cf','e:al6061','e:s235','e:ti64'],cq:'',fq:'',fgroup:'struct'});
@@ -2779,10 +2849,10 @@ function allItems(){
 /* design strength: yield where a yield exists, else tensile (composites, ceramics, wood, brittle plastics, printed parts) */
 const dStr=it=>it.kind==='eng'?(it.ys??it.uts):it.uts;
 function sVal(it){
-  if(it.kind==='fil') return {v:S.morient==='z'?it.z:it.uts,lo:null};
-  if(it.kind==='you') return {v:it.uts,lo:null};
-  if(S.mbasis==='ult'||it.ys==null) return {v:it.uts,lo:it.utsTyp!=null&&it.utsMin!=null?it.utsMin:null};
-  return {v:it.ys,lo:it.ysTyp!=null&&it.ysMin!=null?it.ysMin:null};
+  if(it.kind==='fil') return S.morient==='z'?{v:it.z,lo:null,t:'est'}:{v:it.uts,lo:null,t:'typ'};
+  if(it.kind==='you') return {v:it.uts,lo:null,t:'meas'};
+  if(S.mbasis==='ult'||it.ys==null) return {v:it.uts,lo:it.utsTyp!=null&&it.utsMin!=null?it.utsMin:null,t:it.utsTyp==null?'min':'typ'};
+  return {v:it.ys,lo:it.ysTyp!=null&&it.ysMin!=null?it.ysMin:null,t:it.ysTyp==null?'min':'typ'};
 }
 const K={s:{tie:1,beam:1.5,panel:2},e:{tie:1,beam:2,panel:3}};
 const idxOf=(v,rho,k)=>Math.pow(v,1/k)/rho;
@@ -2792,17 +2862,10 @@ function matchQ(it,q){
   return [it.name,it.full,f.en,f.ar].some(x=>sq(x).includes(s));
 }
 const PRESETS={all:[],pvm:['ni','cu','el','cx','ce','wd'],fil:ENG_FAMS.map(f=>f.id).filter(id=>id!=='fil')};
-function plotItems(all,prop,ignoreHidden){
-  return all.filter(it=>ignoreHidden||!S.mhide.includes(it.fam)).map(it=>{
-    if(prop==='e') return it.E>0?{...it,v:it.E,lo:null}:null;
-    const s=sVal(it); return s.v>0?{...it,v:s.v,lo:s.lo}:null;
-  }).filter(Boolean);
-}
-function refFor(items,all,k,prop){
-  const mine=items.filter(i=>i.kind==='you').sort((a,b)=>idxOf(b.v,b.rho,k)-idxOf(a.v,a.rho,k))[0];
-  if(mine) return mine;
-  const al=all.find(i=>i.key==='e:al6061');
-  return {...al,v:prop==='e'?al.E:sVal(al).v};
+/* reference for the index line: your best series, else 6061-T6 (points carry display-unit x and y) */
+function refFor(items,all,k,c){
+  const mine=items.filter(i=>i.kind==='you').sort((a,b)=>idxOf(b.y,b.x,k)-idxOf(a.y,a.x,k))[0];
+  return mine||chartPts(all,c,true).find(i=>i.key==='e:al6061');
 }
 
 /* ---------- log-log chart ---------- */
@@ -2818,56 +2881,76 @@ function logTicks(r){
   return out;
 }
 const tickTxt=v=>v>=1?String(Math.round(v)):String(+v.toPrecision(1));
-function mark(it,cx,cy,col,big){
-  const s=big?1.35:1, st=' stroke="#08111d" stroke-width=".9"';
+function mark(it,cx,cy,col,big,hollow){
+  const s=big?1.35:1, st=hollow?' fill="#08111d" stroke="'+col+'" stroke-width="1.7"':' fill="'+col+'" stroke="#08111d" stroke-width=".9"';
   if(it.kind==='you'){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=(i%2?3.6:8.5)*s;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}
     return '<path d="'+p+'Z" fill="#fff" stroke="#FFD166" stroke-width="1.8"/>';}
-  if(it.kind==='fil') return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(4.3*s)+'" fill="'+col+'"'+st+'/>';
-  if(METALS.includes(it.fam)){const d=4.4*s;return '<rect x="'+(cx-d)+'" y="'+(cy-d)+'" width="'+2*d+'" height="'+2*d+'" rx="1.5" fill="'+col+'"'+st+'/>';}
-  if(it.fam==='pl'||it.fam==='el'){const d=5.4*s;return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+(cy+d*.8)+' L'+(cx-d)+' '+(cy+d*.8)+' Z" fill="'+col+'"'+st+'/>';}
-  const d=5.6*s; return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+cy+' L'+cx+' '+(cy+d)+' L'+(cx-d)+' '+cy+' Z" fill="'+col+'"'+st+'/>';
+  if(it.kind==='fil') return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(4.3*s)+'"'+st+'/>';
+  if(METALS.includes(it.fam)){const d=4.4*s;return '<rect x="'+(cx-d)+'" y="'+(cy-d)+'" width="'+2*d+'" height="'+2*d+'" rx="1.5"'+st+'/>';}
+  if(it.fam==='pl'||it.fam==='el'){const d=5.4*s;return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+(cy+d*.8)+' L'+(cx-d)+' '+(cy+d*.8)+' Z"'+st+'/>';}
+  const d=5.6*s; return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+cy+' L'+cx+' '+(cy+d)+' L'+(cx-d)+' '+cy+' Z"'+st+'/>';
 }
+/* one chart for every pair of properties: points carry x and y in display units (see chartPts) */
 function mapSvg(items,opt){
   if(!items.length) return '<p class="empty">'+t2('none')+'</p>';
-  const P=opt.prop, k=opt.k, hl=opt.hl, W=760, H=opt.small?400:480, l=64, r=16, tp=18, b=48;
-  const xr=logRange(items.map(i=>i.rho),.07), yr=logRange(items.map(i=>i.v).concat(items.filter(i=>i.lo).map(i=>i.lo)),.1);
-  const X=v=>l+(Math.log10(v)-xr[0])/(xr[1]-xr[0])*(W-l-r), Y=v=>H-b-(Math.log10(v)-yr[0])/(yr[1]-yr[0])*(H-b-tp);
+  const c=opt.c||'sd', d=CHD[c], k=opt.k, hl=opt.hl, W=760, H=opt.small?400:480, l=64, r=16, tp=18, b=48, T=chartTitles(c);
+  const xa=axisOf(items.map(i=>i.x).concat(...items.filter(i=>i.xr).map(i=>i.xr)),!d.xl,.07);
+  const ya=axisOf(items.map(i=>i.y).concat(items.filter(i=>i.lo!=null).map(i=>i.lo)).concat(...items.filter(i=>i.yr).map(i=>i.yr)),!d.yl,.1);
+  const X=v=>l+(xa.f(v)-xa.r[0])/(xa.r[1]-xa.r[0])*(W-l-r), Y=v=>H-b-(ya.f(v)-ya.r[0])/(ya.r[1]-ya.r[0])*(H-b-tp);
+  const inX=v=>v>0||d.xl, inY=v=>v>0||d.yl;
   const rtl=L==='ar'?' style="direction:rtl;unicode-bidi:embed"':'';
-  let s='<svg viewBox="0 0 '+W+' '+H+'" class="amap" role="img" aria-label="'+esc((P==='s'?t2('yS'):t2('yE'))+' · '+t2('xAx'))+'">'+
-    '<defs><clipPath id="pc'+(opt.small?'s':'m')+'"><rect x="'+l+'" y="'+tp+'" width="'+(W-l-r)+'" height="'+(H-b-tp)+'"/></clipPath></defs>';
-  logTicks(xr).forEach(v=>{s+='<line class="gl" x1="'+X(v)+'" y1="'+tp+'" x2="'+X(v)+'" y2="'+(H-b)+'"/><text class="ax" x="'+X(v)+'" y="'+(H-b+15)+'" text-anchor="middle">'+tickTxt(v)+'</text>';});
-  logTicks(yr).forEach(v=>{s+='<line class="gl" x1="'+l+'" y1="'+Y(v)+'" x2="'+(W-r)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(l-7)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+tickTxt(v)+'</text>';});
+  const cid='pc'+(opt.small?'s':'m');
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="amap" role="img" aria-label="'+esc(T.yt+' · '+T.xt)+'">'+
+    '<defs><clipPath id="'+cid+'"><rect x="'+l+'" y="'+tp+'" width="'+(W-l-r)+'" height="'+(H-b-tp)+'"/></clipPath></defs>';
+  xa.t.forEach(v=>{s+='<line class="gl" x1="'+X(v)+'" y1="'+tp+'" x2="'+X(v)+'" y2="'+(H-b)+'"/><text class="ax" x="'+X(v)+'" y="'+(H-b+15)+'" text-anchor="middle">'+tickTxt(v)+'</text>';});
+  ya.t.forEach(v=>{s+='<line class="gl" x1="'+l+'" y1="'+Y(v)+'" x2="'+(W-r)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(l-7)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+tickTxt(v)+'</text>';});
   /* axes with arrowheads: values grow to the right and upward in both languages */
   s+='<path class="axl" d="M'+l+' '+(H-b)+' H'+(W-r)+' M'+l+' '+(H-b)+' V'+tp+'"/>'+
     '<path class="axh" d="M'+(W-r)+' '+(H-b)+' l-7 -3.5 v7 Z M'+l+' '+tp+' l-3.5 7 h7 Z"/>';
-  s+='<text class="axt" x="'+((l+W-r)/2)+'" y="'+(H-10)+'" text-anchor="middle"'+rtl+'>'+esc(t2('xAx'))+'</text>';
-  s+='<text class="axt" transform="translate(16 '+((tp+H-b)/2)+') rotate(-90)" text-anchor="middle"'+rtl+'>'+esc(P==='s'?t2('yS'):t2('yE'))+'</text>';
-  s+='<g clip-path="url(#pc'+(opt.small?'s':'m')+')">';
-  if(opt.ref){
-    const C=Math.pow(opt.ref.v,1/k)/opt.ref.rho, xs=[Math.pow(10,xr[0]),Math.pow(10,xr[1])], ln=xs.map(rho=>[X(rho),Y(Math.pow(C*rho,k))]);
+  s+='<text class="axt" x="'+((l+W-r)/2)+'" y="'+(H-10)+'" text-anchor="middle"'+rtl+'>'+esc(T.xt)+'</text>';
+  s+='<text class="axt" transform="translate(16 '+((tp+H-b)/2)+') rotate(-90)" text-anchor="middle"'+rtl+'>'+esc(T.yt)+'</text>';
+  s+='<g clip-path="url(#'+cid+')">';
+  if(opt.ref&&d.idx){
+    const C=Math.pow(opt.ref.y,1/k)/opt.ref.x, xs=[Math.pow(10,xa.r[0]),Math.pow(10,xa.r[1])], ln=xs.map(x=>[X(x),Y(Math.pow(C*x,k))]);
     s+='<path class="better" d="M'+ln[0][0]+' '+ln[0][1]+' L'+ln[1][0]+' '+ln[1][1]+' L'+(W-r)+' '+tp+' L'+l+' '+tp+' Z"/>'+
       '<line class="refl" x1="'+ln[0][0]+'" y1="'+ln[0][1]+'" x2="'+ln[1][0]+'" y2="'+ln[1][1]+'"/>';
   }
+  if(d.g==='strain'){ /* constant σ/E: E = σ / (ε·1000) holds in MPa/GPa and in ksi/Msi */
+    [0.001,0.01,0.1].forEach(e=>{const x0=Math.pow(10,xa.r[0]), x1=Math.pow(10,xa.r[1]);
+      s+='<line class="guide" x1="'+X(x0)+'" y1="'+Y(x0/(e*1000))+'" x2="'+X(x1)+'" y2="'+Y(x1/(e*1000))+'"/>';
+      const xl=Math.min(x1,Math.pow(10,ya.r[1])*e*1000)/1.6; if(inX(xl)&&xl>x0) s+='<text class="gtx" x="'+X(xl)+'" y="'+(Y(xl/(e*1000))-5)+'" text-anchor="middle">σ/E = '+(e*100)+'%</text>';});
+  }
+  if(d.g==='hb'){
+    const pts=HBC.map(([hb,ksi])=>[X(hb),Y(uc('MPa',ksi*6.894757))]);
+    s+='<polyline class="guide hbg" points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>';
+    const lp=HBC.find(([hb])=>X(hb)>W*.62)||HBC[HBC.length-1];
+    s+='<text class="gtx" x="'+(X(lp[0])+6)+'" y="'+(Y(uc('MPa',lp[1]*6.894757))+14)+'"'+rtl+'>'+esc(t3('hbLbl'))+'</text>';
+  }
   const rank=it=>it.kind==='you'?4:hl.has(it.key)?3:it.kind==='eng'?2:1;
   const dim=it=>hl.size&&!hl.has(it.key)&&it.kind!=='you';
+  const ytxt=(v,t)=>nv(v)+' '+uu(d.yq)+(t&&t!=='typ'?' ('+t3('vt')[t]+')':'');
   items.slice().sort((a,b)=>(dim(b)-dim(a))||(rank(a)-rank(b))).forEach(it=>{
-    const cx=X(it.rho), cy=Y(it.v), col=famCol(it.fam), big=hl.has(it.key);
-    const sv=it.v, tip=esc(it.name)+'|'+esc(famName(it.fam))+'|'+nv(sv)+(P==='s'?' MPa':' GPa')+(it.lo!=null?' · min '+nv(it.lo):'')+
-      (it.sd!=null?' ± '+nf(it.sd,1)+' · n='+it.n:'')+(it.sb==='flex'&&P==='s'?' · MOR':'')+'|ρ '+nv(it.rho)+' g/cm³'+(it.src?' ('+esc(it.src)+')':'')+'|'+esc(t2('index'))+' '+nv(idxOf(sv,it.rho,k));
+    const cx=X(it.x), cy=Y(it.y), col=famCol(it.fam), big=hl.has(it.key);
+    const tip=esc(it.name)+'|'+esc(famName(it.fam))+'|'+ytxt(it.y,it.ty)+(it.lo!=null?' · min '+nv(it.lo):'')+(it.yr?' · '+nv(it.yr[0])+'–'+nv(it.yr[1]):'')+
+      (it.sd!=null?' ± '+nf(uc('MPa',it.sd),1)+' · n='+it.n:'')+(it.sb==='flex'&&d.y==='s'?' · MOR':'')+
+      '|'+esc(t3('ax')[d.x])+' '+nv(it.x)+' '+uu(d.xq)+(it.tx&&it.tx!=='typ'?' ('+t3('vt')[it.tx]+')':'')+(it.xr?' · '+nv(it.xr[0])+'–'+nv(it.xr[1]):'')+(it.src?' ('+esc(it.src)+')':'')+
+      (d.idx?'|'+esc(t2('index'))+' '+nv(idxOf(it.y,it.x,k)):'');
     const act=it.kind==='fil'?' data-act="open" data-v="'+it.id+'"':it.kind==='eng'?' data-act="eopen" data-v="'+it.id+'"':'';
     s+='<g class="pt'+(dim(it)?' dim':'')+'" data-tip="'+tip+'"'+act+'>';
     if(it.lo!=null) s+='<line class="wh" x1="'+cx+'" y1="'+Y(it.lo)+'" x2="'+cx+'" y2="'+cy+'" stroke="'+col+'"/><line class="wh" x1="'+(cx-3)+'" y1="'+Y(it.lo)+'" x2="'+(cx+3)+'" y2="'+Y(it.lo)+'" stroke="'+col+'"/>';
-    s+=mark(it,cx,cy,col,big)+'<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="transparent"/></g>';
+    if(it.xr&&inX(it.xr[0])) s+='<line class="rgw" x1="'+X(it.xr[0])+'" y1="'+cy+'" x2="'+X(it.xr[1])+'" y2="'+cy+'" stroke="'+col+'"/>';
+    if(it.yr&&inY(it.yr[0])) s+='<line class="rgw" x1="'+cx+'" y1="'+Y(it.yr[0])+'" x2="'+cx+'" y2="'+Y(it.yr[1])+'" stroke="'+col+'"/>';
+    s+=mark(it,cx,cy,col,big,it.hollow)+'<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="transparent"/></g>';
   });
   /* direct labels, most important first; a label that would collide is skipped (hover shows every point) */
   const placed=[], cands=items.filter(it=>opt.hlOnly?(hl.has(it.key)||it.kind==='you'):!dim(it)).sort((a,b)=>rank(b)-rank(a));
   cands.forEach(it=>{
-    const cx=X(it.rho), cy=Y(it.v), w=it.name.length*5.5+4, y=cy+3.5, big=hl.has(it.key)||it.kind==='you';
+    const cx=X(it.x), cy=Y(it.y), w=it.name.length*5.5+4, y=cy+3.5, big=hl.has(it.key)||it.kind==='you';
     for(const side of [1,-1]){
       const x0=side>0?cx+9:cx-9-w, x1=x0+w;
       if(x0<l+2||x1>W-r-2) continue;
       if(placed.some(p=>Math.abs(p.y-y)<11&&x0<p.x1&&p.x0<x1)) continue;
-      if(!big&&items.some(o=>o!==it&&Math.abs(Y(o.v)-cy)<6&&X(o.rho)>x0&&X(o.rho)<x1)) continue;
+      if(!big&&items.some(o=>o!==it&&Math.abs(Y(o.y)-cy)<6&&X(o.x)>x0&&X(o.x)<x1)) continue;
       placed.push({x0,x1,y});
       s+='<text class="'+(it.kind==='you'?'lbl-you':big?'lbl-hl':'lbl')+'" x="'+(side>0?x0:x1)+'" y="'+y+'" text-anchor="'+(side>0?'start':'end')+'">'+esc(it.name)+'</text>';
       break;
@@ -2878,38 +2961,43 @@ function mapSvg(items,opt){
 
 /* ================= view: property map ================= */
 function mapState(){
-  const all=allItems(), P=S.mprop, items=plotItems(all,P,false), k=K[P][S.midx], q=S.mq.trim();
+  const c=S.mchart, d=CHD[c], all=allItems(), items=chartPts(all,c,false), P=d.idx||null, k=P?K[P][S.midx]:null, q=S.mq.trim();
   const hl=new Set(q?items.filter(i=>matchQ(i,q)).map(i=>i.key):[]);
-  return {all,items,k,hl,ref:refFor(items,all,k,P),P};
+  const shown=all.filter(it=>!S.mhide.includes(it.fam)).length;
+  return {all,items,k,hl,ref:P?refFor(items,all,k,c):null,P,c,d,shown};
+}
+function mapNote(st){
+  if(st.P) return (st.P==='s'?t2('idxHelp'):t2('idxHelpE'))[S.midx]+(st.ref?' '+t2('refLine')(esc(st.ref.name)):'');
+  return t3('chNote')[st.c]+' '+t3('count')(st.items.length,st.shown)+(st.c==='hu'?' <a href="'+HBC_URL+'" target="_blank" rel="noopener">'+t3('hbSrc')+'</a>':'');
 }
 function vMap(){
-  const st=mapState(), P=st.P, opt=arr=>arr.map(([id,label])=>({id,label}));
+  const st=mapState(), d=st.d, opt=arr=>arr.map(([id,label])=>({id,label})), usesS=d.x==='s'||d.y==='s';
   const presetOn=Object.keys(PRESETS).find(p=>PRESETS[p].slice().sort().join()===S.mhide.slice().sort().join());
-  let h='<div class="view"><p class="lede">'+t2('mapLede')+'</p><div class="mctl">'+
-    '<div><div class="lab">'+t2('prop')+'</div>'+chips2(opt([['s',t2('strength')],['e',t2('stiff')]]),P,'mprop')+'</div>'+
-    '<div><div class="lab">'+t2('idx')+'</div>'+chips2(opt([['tie',t2('tie')],['beam',t2('beam')],['panel',t2('panel')]]),S.midx,'midx')+'</div>'+
-    (P==='s'?'<div><div class="lab">'+t2('orient')+'</div>'+chips2(opt([['xy',t2('xy')],['z',t2('z')]]),S.morient,'morient')+'</div>'+
+  let h='<div class="view"><p class="lede">'+t2('mapLede')+'</p>'+
+    '<div class="lab">'+t3('chart')+'</div>'+chips2(Object.keys(CHD).map(id=>({id,label:t3('ch')[id]})),st.c,'mchart')+'<div class="mctl">'+
+    (st.P?'<div><div class="lab">'+t2('idx')+'</div>'+chips2(opt([['tie',t2('tie')],['beam',t2('beam')],['panel',t2('panel')]]),S.midx,'midx')+'</div>':'')+
+    (usesS?'<div><div class="lab">'+t2('orient')+'</div>'+chips2(opt([['xy',t2('xy')],['z',t2('z')]]),S.morient,'morient')+'</div>'+
       '<div><div class="lab">'+t2('basis')+'</div>'+chips2(opt([['yield',t2('yieldB')],['ult',t2('ultB')]]),S.mbasis,'mbasis')+'</div>':'')+
     '</div><div class="lab" style="margin-top:14px">'+t2('show')+'</div>'+
     chips2(Object.keys(PRESETS).map(p=>({id:p,label:t2('presets')[p]})),presetOn||'','preset')+
-    chips2(ENG_FAMS.map(f=>({id:f.id,label:f[L==='ar'?'ar':'en'],c:f.c})).concat(P==='s'?[{id:'you',label:t2('you'),c:'#FFFFFF'}]:[]),
+    chips2(ENG_FAMS.map(f=>({id:f.id,label:f[L==='ar'?'ar':'en'],c:f.c})).concat(st.c==='sd'?[{id:'you',label:t2('you'),c:'#FFFFFF'}]:[]),
       ENG_FAMS.map(f=>f.id).concat(['you']).filter(id=>!S.mhide.includes(id)),'mhide',true)+
     '<div class="sbox"><label class="lab" for="mq">'+t2('find')+'</label><div class="sfield"><input id="mq" type="search" autocomplete="off" value="'+esc(S.mq)+
     '" placeholder="'+esc(t2('findPh'))+'"><span class="scount" id="mqn">'+(S.mq.trim()?t2('matches')(st.hl.size):'')+'</span></div></div>'+
-    '<p class="idxhelp" id="idxhelp">'+(P==='s'?t2('idxHelp'):t2('idxHelpE'))[S.midx]+' '+t2('refLine')(esc(st.ref.name))+'</p>';
-  h+='<div class="mapbox"><div id="mapsvg">'+mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,prop:P})+'</div><div class="mtip" hidden></div></div>';
-  h+=youBlock();
-  h+='<div id="rankbox">'+rankTable(st)+'</div>';
+    '<p class="idxhelp" id="idxhelp">'+mapNote(st)+'</p>';
+  h+='<div class="mapbox"><div id="mapsvg">'+mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,c:st.c})+'</div><div class="mtip" hidden></div></div>'+
+    '<p class="note">'+t3('hollow')+'</p>';
+  if(st.c==='sd') h+=youBlock();
+  if(st.P) h+='<div id="rankbox">'+rankTable(st)+'</div>';
   return h+'</div>';
 }
 function updMap(){
   const st=mapState();
-  document.getElementById('mapsvg').innerHTML=mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,prop:st.P});
-  document.getElementById('rankbox').innerHTML=rankTable(st);
+  document.getElementById('mapsvg').innerHTML=mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,c:st.c});
+  const rb=document.getElementById('rankbox'); if(rb) rb.innerHTML=rankTable(st);
   document.getElementById('mqn').textContent=S.mq.trim()?t2('matches')(st.hl.size):'';
 }
 function youBlock(){
-  if(S.mprop!=='s') return '';
   let h='<div class="youbox"><div class="lab">'+t2('you')+'</div>';
   if(EMBED) h+='<p>'+t2('youEmbed')(USER.filter(u=>u.rho>0).length)+'</p>';
   else h+='<p>'+(USER.length?t2('loaded')(USER.length,USER_FROM):t2('youPublic'))+'</p>'+
@@ -2917,7 +3005,7 @@ function youBlock(){
     (USER.length?'<button class="chip" data-act="youclear">'+t2('clearMine')+'</button>':'')+
     '<input type="file" id="youFile" accept=".json,application/json" hidden></div>';
   if(USER_NOTE) h+='<p class="warnt">'+USER_NOTE+'</p>';
-  return h+'</div>';
+  return h+'</div>'+youBox();
 }
 function nameBtn(it){
   const n='<bdi>'+esc(it.name)+'</bdi>';
@@ -2925,16 +3013,17 @@ function nameBtn(it){
     it.kind==='eng'?'<button class="lnk" data-act="eopen" data-v="'+it.id+'">'+n+'</button>':'<b>'+n+'</b>';
 }
 function rankTable(st){
-  const k=st.k, refI=idxOf(st.ref.v,st.ref.rho,k), P=st.P;
-  const rows=st.items.map(i=>({...i,ix:idxOf(i.v,i.rho,k)})).sort((a,b)=>b.ix-a.ix);
+  if(!st.ref) return '';
+  const k=st.k, refI=idxOf(st.ref.y,st.ref.x,k), P=st.P, d=st.d;
+  const rows=st.items.map(i=>({...i,ix:idxOf(i.y,i.x,k)})).sort((a,b)=>b.ix-a.ix);
   const top=S.rankAll?rows:rows.slice(0,20), extra=S.rankAll?[]:rows.slice(20).filter(r=>r.kind==='you'||st.hl.has(r.key));
   const tr=r=>'<tr class="'+(r.kind==='you'?'me':'')+(r.key===st.ref.key?' ref':'')+(st.hl.has(r.key)?' hit':'')+'"><td class="num">'+(rows.indexOf(r)+1)+'</td>'+
     '<td><span class="sw" style="background:'+famCol(r.fam)+'"></span>'+nameBtn(r)+'</td><td class="grp">'+esc(famName(r.fam))+'</td>'+
-    '<td class="num">'+nv(r.v)+'</td><td class="num">'+nv(r.rho)+'</td><td class="num">'+nv(r.ix)+'</td><td class="num">'+nf(r.ix/refI*100)+'%</td></tr>';
+    '<td class="num">'+nv(r.y)+vtb(r.ty)+'</td><td class="num">'+nv(r.x)+'</td><td class="num">'+nv(r.ix)+'</td><td class="num">'+nf(r.ix/refI*100)+'%</td></tr>';
   return '<section class="rank"><div class="rank-h"><h4>'+t2('rankT')+' · <em>'+(P==='s'?{tie:'σ/ρ',beam:'σ^(2/3)/ρ',panel:'σ^(1/2)/ρ'}:{tie:'E/ρ',beam:'E^(1/2)/ρ',panel:'E^(1/3)/ρ'})[S.midx]+'</em></h4>'+
     '<button class="chip" data-act="rankall">'+(S.rankAll?t2('showTop'):t2('showAll')(rows.length))+'</button></div>'+
-    '<div class="tscroll"><table><thead><tr><th class="num">#</th><th>'+t2('mat')+'</th><th>'+t2('grp')+'</th><th class="num">'+(P==='s'?'σ MPa':'E GPa')+
-    '</th><th class="num">ρ</th><th class="num">'+t2('index')+'</th><th class="num">'+t2('vsRef')+'</th></tr></thead><tbody>'+
+    '<div class="tscroll"><table><thead><tr><th class="num">#</th><th>'+t2('mat')+'</th><th>'+t2('grp')+'</th><th class="num">'+(P==='s'?'σ ':'E ')+uu(d.yq)+
+    '</th><th class="num">ρ '+uu('rho')+'</th><th class="num">'+t2('index')+'</th><th class="num">'+t2('vsRef')+'</th></tr></thead><tbody>'+
     top.map(tr).join('')+(extra.length?'<tr class="gap"><td colspan="7">…</td></tr>'+extra.map(tr).join(''):'')+'</tbody></table></div></section>';
 }
 
@@ -2959,9 +3048,9 @@ function vCmp(){
     '<button class="pbtn" data-act="cmprm" data-v="'+it.key+'" title="'+esc(t2('rm'))+'" aria-label="'+esc(t2('rm'))+'">×</button></span>').join('')+
     (sel.length?'<button class="chip" data-act="cmpclear">'+t2('clearAll')+'</button>':'')+'</div>';
   if(!sel.length) return h+'<div class="empty">'+t2('cmpEmpty')+'</div></div>';
-  h+=cmpTable(sel)+cmpBars(sel);
-  const pts=plotItems(all,'s',true), ref=pts.find(p=>p.key===sel[0].key);
-  h+='<section class="chart"><h4>'+t2('mapT')+' <em>σ/ρ</em></h4><div class="mapbox">'+mapSvg(pts,{hl:new Set(S.ck),k:1,ref,prop:'s',small:true,hlOnly:true})+'<div class="mtip" hidden></div></div></section>';
+  h+=cmpTable(sel)+cmpProps(sel)+(sel.length>=2?cmpRadar(sel):'')+cmpBars(sel);
+  const pts=chartPts(all,'sd',true), ref=pts.find(p=>p.key===sel[0].key);
+  h+='<section class="chart"><h4>'+t2('mapT')+' <em>σ/ρ</em></h4><div class="mapbox">'+mapSvg(pts,{hl:new Set(S.ck),k:1,ref,c:'sd',small:true,hlOnly:true})+'<div class="mtip" hidden></div></div></section>';
   return h+'</div>';
 }
 function cmpTable(sel){
@@ -2969,31 +3058,32 @@ function cmpTable(sel){
   const mass=(it,k)=>{const s=dStr(it); return s>0&&rS>0?idxOf(rS,ref.rho,k)/idxOf(s,it.rho,k)*100:null;};
   const massE=it=>it.E>0&&ref.E>0?(Math.cbrt(ref.E)/ref.rho)/(Math.cbrt(it.E)/it.rho)*100:null;
   const pc=v=>v==null?'<td class="num">—</td>':'<td class="num '+(v<97?'good':v>103?'bad':'')+'">'+nf(v)+'%</td>';
-  let h='<section class="rank"><h4>'+t2('cTable')+'</h4><div class="tscroll"><table class="ctable"><thead><tr><th colspan="9"></th><th class="mh mg" colspan="4">'+t2('cMass')+'</th></tr><tr><th>'+t2('mat')+'</th><th class="num">ρ<small>g/cm³</small></th>'+
-    '<th class="num">'+t2('colTensile')+'<small>MPa</small></th><th class="num">Z<small>'+t2('colZ')+'</small></th><th class="num">'+t2('colYield')+'<small>MPa</small></th>'+
-    '<th class="num">E<small>GPa</small></th><th class="num">'+t2('colElong')+'<small>%</small></th><th class="num">σ/ρ<small>kN·m/kg</small></th><th class="num">E/ρ<small>MN·m/kg</small></th>'+
+  let h='<section class="rank"><h4>'+t2('cTable')+'</h4><div class="tscroll"><table class="ctable"><thead><tr><th colspan="9"></th><th class="mh mg" colspan="4">'+t2('cMass')+'</th></tr><tr><th>'+t2('mat')+'</th><th class="num">ρ<small>'+uu('rho')+'</small></th>'+
+    '<th class="num">'+t2('colTensile')+'<small class="ltr">'+uu('MPa')+'</small></th><th class="num">Z<small>'+(S.units==='imp'?uu('MPa'):t2('colZ'))+'</small></th><th class="num">'+t2('colYield')+'<small>'+uu('MPa')+'</small></th>'+
+    '<th class="num">E<small>'+uu('GPa')+'</small></th><th class="num">'+t2('colElong')+'<small>%</small></th><th class="num">σ/ρ<small>'+uu('sr')+'</small></th><th class="num">E/ρ<small>'+uu('er')+'</small></th>'+
     '<th class="num mh">'+t2('mTie')+'</th><th class="num mh">'+t2('mBeam')+'</th><th class="num mh">'+t2('mPanel')+'</th><th class="num mh">'+t2('mPanelE')+'</th></tr></thead><tbody>';
   sel.forEach((it,i)=>{const s=dStr(it);
     h+='<tr'+(i?'':' class="ref"')+'><td><span class="sw" style="background:'+famCol(it.fam)+'"></span>'+nameBtn(it)+'<small class="grp">'+esc(famName(it.fam))+'</small></td>'+
-      '<td class="num">'+nv(it.rho)+'</td><td class="num">'+nv(it.uts)+(it.sb==='flex'?'<sup>MOR</sup>':'')+'</td><td class="num">'+(it.z?nv(it.z):'—')+'</td>'+
-      '<td class="num">'+(it.kind==='eng'&&it.ys!=null?nv(it.ys):'—')+'</td><td class="num">'+nv(it.E)+'</td><td class="num">'+(it.elong!=null?nf(it.elong,it.elong<10?1:0):'—')+'</td>'+
-      '<td class="num">'+nv(s/it.rho)+'</td><td class="num">'+(it.E?nv(it.E/it.rho):'—')+'</td>'+pc(mass(it,1))+pc(mass(it,1.5))+pc(mass(it,2))+pc(massE(it))+'</tr>';});
+      '<td class="num">'+fu('rho',it.rho)+(it.kind==='you'?vtb('est'):'')+'</td><td class="num">'+fu('MPa',it.uts)+(it.sb==='flex'?'<sup>MOR</sup>':'')+(it.kind==='you'?vtb('meas'):it.kind==='eng'&&it.utsTyp==null?vtb('min'):'')+'</td>'+
+      '<td class="num">'+(it.z?'≈'+fu('MPa',it.z):'—')+'</td>'+
+      '<td class="num">'+(it.kind==='eng'&&it.ys!=null?fu('MPa',it.ys)+(it.ysTyp==null?vtb('min'):''):'—')+'</td><td class="num">'+fu('GPa',it.E)+'</td><td class="num">'+(it.elong!=null?nf(it.elong,it.elong<10?1:0):'—')+'</td>'+
+      '<td class="num">'+fu('sr',s/it.rho)+'</td><td class="num">'+(it.E?fu('er',it.E/it.rho):'—')+'</td>'+pc(mass(it,1))+pc(mass(it,1.5))+pc(mass(it,2))+pc(massE(it))+'</tr>';});
   return h+'</tbody></table></div><p class="note"><b>'+t2('cMass')+'.</b> '+t2('massNote')+'</p></section>';
 }
 function cmpBars(sel){
-  const sec=(title,unit,f,ghost)=>{
+  const sec=(title,q,f,ghost,note)=>{
     const vals=sel.map(it=>({it,v:f(it),g:ghost?ghost(it):null})).filter(x=>x.v>0);
     if(!vals.length) return '';
     const max=Math.max(...vals.map(x=>Math.max(x.v,x.g||0)));
-    return '<section class="chart"><h4>'+title+' <em>'+unit+'</em></h4>'+vals.map(({it,v,g})=>{const col=famCol(it.fam);
-      return '<div class="cbar"><div class="cbar-h"><span class="cbar-l"><bdi>'+esc(it.name)+'</bdi></span><span class="cbar-v">'+nv(g||v)+(g?' <small>Z '+nv(v)+'</small>':'')+'</span></div>'+
+    return '<section class="chart"><h4>'+title+' <em>'+(note||uu(q))+'</em></h4>'+vals.map(({it,v,g})=>{const col=famCol(it.fam);
+      return '<div class="cbar"><div class="cbar-h"><span class="cbar-l"><bdi>'+esc(it.name)+'</bdi></span><span class="cbar-v">'+fu(q,g||v)+(g?' <small>Z '+fu(q,v)+'</small>':'')+'</span></div>'+
         '<div class="trk">'+(g?'<div class="cf ghost" style="width:'+(g/max*100)+'%;background:'+col+'"></div>':'')+'<div class="cf" style="width:'+Math.max(1,v/max*100)+'%;background:'+col+'"></div></div></div>';}).join('')+'</section>';
   };
-  return sec(t2('bDens'),'g/cm³',it=>it.rho)+
-    sec(t2('bStr'),t2('bStrN'),it=>it.kind==='fil'?it.z:dStr(it),it=>it.kind==='fil'?it.uts:null)+
+  return sec(t2('bDens'),'rho',it=>it.rho)+
+    sec(t2('bStr'),'MPa',it=>it.kind==='fil'?it.z:dStr(it),it=>it.kind==='fil'?it.uts:null,uu('MPa')+' · '+t2('bStrN').replace(/^MPa · |^ميجاباسكال · /,''))+
     sec(t2('bE'),'GPa',it=>it.E)+
-    sec(t2('bSR'),'kN·m/kg',it=>dStr(it)/it.rho)+
-    sec(t2('bER'),'MN·m/kg',it=>it.E?it.E/it.rho:0);
+    sec(t2('bSR'),'sr',it=>dStr(it)/it.rho)+
+    sec(t2('bER'),'er',it=>it.E?it.E/it.rho:0);
 }
 
 /* ================= view: filaments (data + structure classes, merged) ================= */
@@ -3048,20 +3138,21 @@ function engList(){
 function engCard(e){
   const f=famOf(e.fam), open=S.eopen===e.id, al=ENG.find(x=>x.id==='al6061'), sr=eS(e)/e.rho, alsr=eS(al)/al.rho;
   const R=(k,v,n)=>'<div class="sr"><span class="sk">'+k+'</span><span class="sv"><span class="ltr">'+v+'</span></span><span class="sn">'+n+'</span></div>';
-  const pair=(a,b)=>(a==null&&b==null)?'—':nv(a)+' / '+(b==null?(e.sb==='flex'||!e.ys?t2('noYield'):'—'):nv(b))+' MPa';
+  const pair=(a,b)=>(a==null&&b==null)?'—':fu('MPa',a)+' / '+(b==null?(e.sb==='flex'||!e.ys?t2('noYield'):'—'):fu('MPa',b))+' '+uu('MPa');
   let h='<div class="card" id="eng-'+e.id+'"><button class="card-t" data-act="eopen" data-v="'+e.id+'" aria-expanded="'+open+'"><div>'+
     '<div class="card-n" style="color:'+f.c+'"><span class="ltr">'+esc(e.name)+'</span></div>'+
     '<div class="card-f"><span class="ltr">'+esc(e.form)+'</span></div>'+
     '<div class="tgs"><span class="tg" style="color:'+f.c+';border-color:'+f.c+'">'+esc(famName(e.fam))+'</span>'+
-    '<span class="tg"><span class="ltr">σ/ρ '+nf(sr)+'</span></span><span class="tg"><span class="ltr">ρ '+nv(e.rho)+'</span></span></div></div><span class="crt">'+(open?'−':'+')+'</span></button>';
+    '<span class="tg"><span class="ltr">σ/ρ '+fu('sr',sr)+'</span></span><span class="tg"><span class="ltr">ρ '+fu('rho',e.rho)+'</span></span></div></div><span class="crt">'+(open?'−':'+')+'</span></button>';
   if(!open) return h+'</div>';
   h+='<div class="card-b"><div class="spec">'+
-    (e.sb==='flex'?R(t2('flexB'),nv(e.uts)+' MPa',t2('flexNote')):
+    (e.sb==='flex'?R(t2('flexB'),fuu('MPa',e.uts),t2('flexNote')):
      R(t2('specMin')+' · '+t2('uts')+' / '+t2('ys'),pair(e.utsMin,e.ysMin),'<span class="ltr">'+esc(e.std)+'</span>')+
      R(t2('typical')+' · '+t2('uts')+' / '+t2('ys'),pair(e.uts,e.ys),''))+
-    R(t2('E'),nv(e.E)+' GPa','')+R(t2('dens'),nv(e.rho)+' g/cm³','')+
+    R(t2('E'),fuu('GPa',e.E),'')+R(t2('dens'),fuu('rho',e.rho),'')+
     R(t2('elong'),e.elong==null?'—':e.elong+'%','')+
-    R(t2('sr'),nf(sr),t2('srN')+' · '+nf(sr/alsr*100)+'% '+t2('vs6061'))+'</div>';
+    R(t2('sr'),fuu('sr',sr),t2('srN')+' · '+nf(sr/alsr*100)+'% '+t2('vs6061'))+'</div>';
+  h+=engXBlock(e);
   h+='<div class="pc"><div><div class="lab lab-p">'+t('strengths')+'</div><ul>'+engAr(e,'p').map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>'+
     '<div><div class="lab lab-c">'+t('weaknesses')+'</div><ul>'+engAr(e,'c').map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div></div>';
   h+='<div class="tags"><div class="tl"><b>'+t2('goodFor')+'</b>'+engAr(e,'u').map(u=>'<em>'+esc(u)+'</em>').join('')+'</div></div>';
@@ -3070,6 +3161,18 @@ function engCard(e){
   h+='<div class="blk"><div class="lab">'+t2('sources')+'<span class="conf c-'+e.conf+'">'+arOpt(e.conf)+' '+t('conf')+'</span></div>'+
     e.src.map(s=>'<div class="br"><div class="br-v ltr">'+(SRC_URL[s]?'<a href="'+SRC_URL[s]+'" target="_blank" rel="noopener">'+esc(SRC[s])+'</a>':esc(SRC[s]))+'</div></div>').join('')+'</div>';
   return h+'</div></div>';
+}
+/* extra properties on an industrial card: every value with its type and its own source link */
+function engXBlock(e){
+  const it={kind:'eng',id:e.id,E:e.E}, pn=t3('pn');
+  const rows=XROWS.filter(([f])=>!['dens','uts','ys','z','E','elong','hdt'].includes(f)).concat([['hdt18','C']]).map(([f,q])=>{
+    const x=xv(it,f); if(!x) return '';
+    const val=x.v==null?'':(f==='nu'?String(+nf(x.v,3)):x.t==='est'?fuu(q,x.v):fz(q,x.v)+(uu(q)?' '+uu(q):''));
+    const rg=x.r?(x.v==null?'<span class="ltr">'+esc(rngTxt(q,x.r))+' '+uu(q)+'</span>':' <small class="rg ltr">('+esc(rngTxt(q,x.r))+')</small>'):'';
+    const src=x.s!=null&&XSRC[x.s]?(XSRC[x.s].u?'<a href="'+esc(XSRC[x.s].u)+'" target="_blank" rel="noopener">'+esc(XSRC[x.s].l)+'</a>':esc(XSRC[x.s].l)):esc(x.why||'');
+    return '<div class="sr"><span class="sk">'+esc(pn[f])+'</span><span class="sv"><span class="ltr">'+(x.t==='est'?'≈':'')+val+'</span>'+rg+vtb(x.t)+'</span><span class="sn ltr">'+src+'</span></div>';
+  }).join('');
+  return rows?'<div class="blk"><div class="lab">'+t3('engX')+'</div><div class="spec">'+rows+'</div>'+(xv(it,'fat')?'<p class="note">'+t3('fatNote')+'</p>':'')+'</div>':'';
 }
 
 /* ================= your results: from the Bench (embed) or a backup file (public page) ================= */
@@ -3094,7 +3197,7 @@ function seriesFromBackup(data){
   return [...groups.values()].map(({r,v})=>{
     const n=v.length, mean=v.reduce((a,b)=>a+b,0)/n, sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):null, d=libDensity(r.materialType);
     return {label:[r.brand,r.materialType,r.color].filter(Boolean).join(' ')+(r.orientation?' · '+r.orientation:''),material:r.materialType,
-      orientation:r.orientation,mean,sd,n,rho:d?.rho??null,rhoSource:d?.source??null};
+      orientation:r.orientation,mean,sd,n,values:v,rho:d?.rho??null,rhoSource:d?.source??null};
   });
 }
 function setUser(list,from){
@@ -3142,9 +3245,541 @@ document.addEventListener('pointermove',e=>{
   tip.style.left=Math.min(Math.max(8,x+14),r.width-w-8)+'px'; tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'; tip.style.right='auto';
 });
 
+/* ================= v2.2: units, value provenance, more charts, selection, calculators ================= */
+/* values are stored in SI; the unit switch converts only what is shown */
+S.units=(()=>{try{return localStorage.getItem('tb-units')==='imp'?'imp':'si';}catch(e){return 'si';}})();
+Object.assign(S,{mchart:['sd','ed','es','kd','ck','hu','ts'].includes(QS.get('chart'))?QS.get('chart'):'sd',
+  sel:{req:{ds:null,uts:null,E:null,el:null,T:null,rho:null},fams:[],proc:'any',idx:'s:beam',basis:'typ',orient:'xy',fail:false},
+  calc:{mat:'e:al6061',kind:'beam',ov:{},in:{F:1000,L:500,shape:'rect',b:20,h:40,d:20,D:30,t:3,T:50,dT:50,K:1,bc:'cpt'}}});
+const UQ={MPa:[['MPa',1],['ksi',0.1450377]],GPa:[['GPa',1],['Msi',0.1450377]],rho:[['g/cm³',1],['lb/in³',0.0361273]],
+  C:[['°C',0],['°F',0]],dT:[['K',1],['°F',1.8]],cte:[['µm/m·K',1],['µin/in·°F',0.5555556]],k:[['W/m·K',1],['BTU/h·ft·°F',0.5777893]],
+  kic:[['MPa·√m',1],['ksi·√in',0.9100477]],cp:[['J/kg·K',1],['BTU/lb·°F',0.000238846]],sr:[['kN·m/kg',1],['10³ in',4.014630]],
+  er:[['MN·m/kg',1],['10⁶ in',4.014630]],mm:[['mm',1],['in',1/25.4]],mm2:[['mm²',1],['in²',1/645.16]],mm4:[['mm⁴',1],['in⁴',1/416231.4]],
+  N:[['N',1],['lbf',0.2248089]],Nm:[['N·m',1],['lbf·ft',0.7375621]],Nmm:[['N·mm',1],['lbf·in',0.008850746]],kg:[['kg',1],['lb',2.2046226]],
+  km:[['km',1],['mi',0.6213712]],deg:[['°',1],['°',1]],pct:[['%',1],['%',1]],HB:[['HB',1],['HB',1]],HRC:[['HRC',1],['HRC',1]],'-':[['',1],['',1]],x:[['',1],['',1]]};
+const uI=()=>S.units==='imp'?1:0;
+function uc(q,v){ if(v==null||!isFinite(v)) return null; if(q==='C') return uI()?v*9/5+32:v; return v*UQ[q][uI()][1]; }
+function ui(q,v){ if(v==null||!isFinite(v)) return null; if(q==='C') return uI()?(v-32)*5/9:v; return v/UQ[q][uI()][1]; }
+const uu=q=>UQ[q][uI()][0];
+/* three significant figures, no exponent between 0.001 and 10⁷ */
+function g3(v){ if(v==null||!isFinite(v)) return '—'; const a=Math.abs(v); if(a===0) return '0';
+  if(a<1e-3||a>=1e7) return v.toExponential(2); const d=Math.max(0,2-Math.floor(Math.log10(a))); return (+v.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d}); }
+const fu=(q,v)=>v==null||!isFinite(v)?'—':nv(uc(q,v));
+const fz=(q,v)=>{const x=fu(q,v); return x==='—'?x:String(+x);};
+const fuu=(q,v)=>v==null||!isFinite(v)?'—':nv(uc(q,v))+(uu(q)?' '+uu(q):'');
+const axU=(lab,q)=>lab+(uu(q)?(L==='ar'?' \u2066('+uu(q)+')\u2069':' ('+uu(q)+')'):'');
+
+const T3={
+en:{units:'Units',si:'SI',imp:'Imperial (US)',
+  vt:{min:'min',typ:'typ',meas:'test',est:'est',user:'yours'},
+  vtHelp:{min:'Specification minimum: every certified product meets it',typ:'Typical value from a handbook or datasheet',meas:'Your measured result',est:'Estimate: derived or assumed, not published for this material',user:'Value you entered'},
+  chart:'Chart',ch:{sd:'Strength vs density',ed:'Stiffness vs density',es:'Stiffness vs strength',kd:'Toughness vs density',ck:'Expansion vs conductivity',hu:'Hardness vs strength',ts:'Strength vs temperature'},
+  ax:{rho:'Density ρ',s:'Strength σ',E:'Young’s modulus E',kic:'Fracture toughness K_IC',cte:'Thermal expansion α',k:'Thermal conductivity k',hb:'Brinell hardness',uts:'Tensile strength (UTS)',T:'Temperature limit'},
+  chNote:{es:'Stiffness against strength. The dashed guides are constant σ/E, the elastic strain at yield: toward the upper left, stiff but little strain before yield; toward the lower right, more stored elastic energy (springs, snap-fits).',
+    kd:'Fracture toughness K_IC against density: how well a material tolerates a crack before it breaks suddenly. Only materials with a published K_IC appear; plastics and printed filaments rarely publish it.',
+    ck:'Thermal expansion against thermal conductivity. High conductivity with low expansion resists thermal distortion; low conductivity insulates. Bars show a published range; the marker is its midpoint.',
+    hu:'Brinell hardness against tensile strength. The curve is the approximate steel conversion table (stainless steels excluded): hardness is a useful check on steel strength, but the curve does not hold for aluminium, cast iron or plastics.',
+    ts:'Design strength (room temperature) against the temperature limit: maximum mechanical service temperature for metals, ceramics and moulded plastics (filled); HDT for printed filaments and some plastics (hollow), a short-term deflection limit under load, not a continuous rating.'},
+  count:(n,N)=>n+' of '+N+' materials in the shown groups have both values.',
+  hollow:'Hollow markers are estimates (printed Z strength) or HDT used as a temperature limit. Bars show a published range.',
+  hbSrc:'Steel curve: approximate hardness conversion numbers for steel, Chicago Tube & Iron (stainless steels excluded).',hbLbl:'steel conversion (approx.)',
+  pn:{dens:'Density',uts:'Tensile strength (UTS)',ys:'Yield strength',E:'Young’s modulus',G:'Shear modulus G',nu:'Poisson’s ratio ν',elong:'Elongation at break',hb:'Brinell hardness',hrc:'Rockwell C hardness',
+    kic:'Fracture toughness K_IC',fat:'Fatigue strength',cte:'Thermal expansion α',k:'Thermal conductivity k',cp:'Specific heat cp',tmax:'Max mechanical service temperature',hdt:'HDT (datasheet)',hdt18:'HDT at 1.8 MPa',
+    tg:'Glass transition Tg',sol:'Melting onset (solidus or Tm)',comp:'Compressive strength',z:'Across layers (Z)'},
+  xT:'More properties',xLegend:'Plain values are typical (handbook or datasheet). Tags mark specification minimums (min), your tests (test) and estimates (est). Small figures are the published range; superscripts point to the sources below.',
+  fatNote:'Fatigue strength as published (usually about 10⁷ cycles, fully reversed): a comparison value, not a design allowable.',
+  srcTds:'Filament datasheets (TDS): see each filament card for brands and test standards.',derived:'derived: G = E / 2(1+ν)',
+  engX:'More properties',
+  radarT:'Profile',radarN:'Each axis is scaled to the best material in this comparison (outer ring). Heat is the temperature limit above 20 °C. A hollow dot at the centre means no published value.',
+  radarAx:['Strength','Stiffness','Strength / weight','Stiffness / weight','Elongation','Heat limit'],
+  boxT:'Your repeat tests',boxN:'Each dot is one specimen. With 5 or more specimens a box spans the middle half with the median line, and whiskers reach the lowest and highest results. The solid tick marked TDS is the datasheet XY value of the matching filament; the dotted tick is its Z estimate (a derate, not a measurement).',
+  meanSd:'mean ± SD',spec:'specimens',
+  tabs:{select:'Selection',calc:'Calculators'},
+  selLede:'Set the requirements, then rank what passes by the lightest design for your part type. Leave a field empty to skip it. Every value shows its margin and whether it is a specification minimum, a typical value or an estimate.',
+  req:'Requirements',rq:{ds:'Min design strength',uts:'Min tensile strength',E:'Min Young’s modulus',el:'Min elongation',T:'Min temperature limit',rho:'Max density'},
+  rqHelp:{ds:'yield, or tensile where there is no yield',T:'service temperature, or HDT'},
+  proc:'Process',procO:{any:'Any',print:'Printable (FDM)',noprint:'Machined, cast or moulded'},
+  basis:'Metal strength',basisO:{typ:'Typical',min:'Spec minimum where published'},orient:'Printed parts loaded',
+  rankBy:'Rank by (part type)',idxO:{'s:tie':'Tie · strength','s:beam':'Beam · strength','s:panel':'Panel · strength','e:tie':'Tie · stiffness','e:beam':'Beam · stiffness','e:panel':'Panel · stiffness'},
+  groups:'Groups',all:'All',
+  sum:(p,u,f)=>p+' pass · '+u+' need data · '+f+' fail',noReq:'No requirements set: every material passes and is ranked by the index.',
+  pass:'Pass',unk:'Need data',fail:'Fail',massBest:'Mass vs best',missing:'missing',short:'short by',showFail:'Show failures',hideFail:'Hide failures',
+  cmpTop:'Compare the top 4',tempNote:'Temperature check: maximum mechanical service temperature where published, otherwise HDT (printed filaments, some plastics), which is a short-term limit under load.',
+  calcLede:'Quick hand calculations with the library’s values: linear elastic, small deflections, no stress concentrations. Pick a material, check the properties used (you can overwrite any of them), then enter the load case.',
+  kinds:{axial:'Axial member',beam:'Beam',torsion:'Torsion',thermal:'Thermal expansion',specific:'Specific strength',combined:'Tension + torsion'},
+  material:'Material',propsUsed:'Properties used',reset:'Reset to library values',section:'Section',shapes:{rect:'Rectangle',round:'Round bar',tube:'Round tube'},
+  inp:{F:'Force F',Fa:'Axial force F (negative = compression)',L:'Length L',b:'Width b',h:'Height h (bending direction)',d:'Diameter d',D:'Outer diameter D',t:'Wall thickness t',T:'Torque T',dT:'Temperature change ΔT',K:'End conditions (buckling, compression only)',bc:'Load case'},
+  Ko:{1:'Pinned–pinned (K = 1)',2:'Fixed–free (K = 2)',0.7:'Fixed–pinned (K = 0.7)',0.5:'Fixed–fixed (K = 0.5)'},
+  bcO:{cpt:'Cantilever, end load',cudl:'Cantilever, uniform load (total F)',spt:'Simply supported, centre load',sudl:'Simply supported, uniform load (total F)'},
+  out:{A:'Area A',sig:'Stress σ',eps:'Strain ε',dl:'Length change ΔL',m:'Mass',sf:'Safety factor vs yield',Pcr:'Euler buckling load',sfb:'Safety factor vs buckling',slender:'Slenderness KL/r',
+    I:'Second moment I',M:'Max bending moment',dmax:'Max deflection',J:'Polar moment J',tau:'Shear stress τ',theta:'Twist angle θ',ty:'Shear yield τy',
+    s1:'Stress, fully restrained bar',s2:'Stress, plate restrained in-plane',sf1:'Safety factor (bar)',sf2:'Safety factor (plate)',sr:'Specific strength σy/ρ',su:'Specific tensile strength σu/ρ',er:'Specific stiffness E/ρ',bl:'Breaking length (yield)',
+    vm:'von Mises stress',tr:'Tresca stress',sft:'Safety factor (Tresca)'},
+  pv:{E:'Young’s modulus E',nu:'Poisson’s ratio ν',G:'Shear modulus G',ys:'Yield strength σy',uts:'Tensile strength σu',cte:'Thermal expansion α',rho:'Density ρ'},
+  err:{pos:'Must be greater than zero.',tube:'Wall must be thinner than half the outer diameter.',nu:'Poisson’s ratio must be between 0 and 0.5.',round:'Torsion formulas here are for round bars and tubes only.',need:'Missing property: '},
+  lim:{axial:'Uniform stress away from holes, threads and fillets (apply a stress-concentration factor there). In compression the Euler load assumes a straight, slender, elastic column; short columns yield, or follow Johnson’s formula, first.',
+    beam:'Euler–Bernoulli beam: slender (span at least about 10 × depth), small deflection, bending stress only. Transverse shear, local buckling of thin walls and lateral–torsional buckling are not checked.',
+    torsion:'Circular sections only (other sections warp). Shear yield from von Mises, σy/√3; Tresca gives the more conservative σy/2. G is derived from E and ν when no published value exists.',
+    thermal:'α is a mean value near room temperature and changes with temperature. Full restraint is the worst case: real joints and supports give way, so the actual stress is lower. Plastics also creep and relax.',
+    specific:'Breaking length is how long a hanging bar of constant section can be before it yields under its own weight (σy / ρg). It compares materials; it is not a design value.',
+    combined:'Solid or hollow round shaft under axial force and torque, checked at the outer surface. No bending, no stress concentrations, static load only: fatigue needs its own check.'},
+  fml:'Formula',res:'Result',lims:'Limits of this calculation',printWarn:r=>'Printed part: E and strength are XY datasheet values. Across layers (Z) strength is about ×'+r+' (estimate). Test your own coupons before relying on these results.',
+  noYield:'no yield published: tensile strength used',nuAss:'assumed typical value',
+  footY:'<b>More properties</b> (thermal expansion, conductivity, specific heat, Poisson’s ratio, shear modulus, hardness, fracture toughness, fatigue strength, temperature limits) come from MakeItFrom, Engineering ToolBox, Eurocode 3, AISC and supplier datasheets; each value links to its source, and a value published as a range is shown as its midpoint with the range. The build checks every value: yield ≤ tensile, typical ≥ minimum, G against E and ν (±20%), and physical limits.'},
+ar:{units:'الوحدات',si:'النظام الدولي SI',imp:'الإمبراطوري (الأمريكي)',
+  vt:{min:'حد أدنى',typ:'نموذجي',meas:'مقيس',est:'تقديري',user:'مُدخَل'},
+  vtHelp:{min:'الحد الأدنى للمواصفة: يحققه كل منتج معتمد',typ:'قيمة نموذجية من مرجع هندسي أو نشرة فنية',meas:'نتيجة قستها بنفسك',est:'قيمة تقديرية: مشتقة أو مفترضة وغير منشورة لهذه المادة',user:'قيمة أدخلتها أنت'},
+  chart:'المخطط',ch:{sd:'المقاومة والكثافة',ed:'الصلابة والكثافة',es:'الصلابة والمقاومة',kd:'متانة الكسر والكثافة',ck:'التمدد والتوصيل الحراري',hu:'الصلادة والمقاومة',ts:'المقاومة وحد الحرارة'},
+  ax:{rho:'الكثافة ρ',s:'المقاومة σ',E:'معامل المرونة E',kic:'متانة الكسر K_IC',cte:'معامل التمدد الحراري α',k:'الموصلية الحرارية k',hb:'صلادة برينل',uts:'مقاومة الشد القصوى',T:'حد درجة الحرارة'},
+  chNote:{es:'الصلابة مقابل المقاومة. الخطوط المتقطعة قيم ثابتة لـ σ/E، أي الانفعال المرن عند الخضوع: في الأعلى يساراً مواد صلبة لا تتحمل إلا انفعالاً صغيراً قبل الخضوع، وفي الأسفل يميناً مواد تخزن طاقة مرنة أكبر (النوابض والأقفال الانضغاطية).',
+    kd:'متانة الكسر K_IC مقابل الكثافة: قدرة المادة على تحمّل شق قبل أن تنكسر فجأة. تظهر فقط المواد التي لها قيمة K_IC منشورة، ونادراً ما تنشرها اللدائن والفتائل المطبوعة.',
+    ck:'التمدد الحراري مقابل الموصلية الحرارية. التوصيل العالي مع التمدد المنخفض يقاوم التشوه الحراري، والتوصيل المنخفض يعزل. الخطوط تبيّن المدى المنشور، والعلامة في منتصفه.',
+    hu:'صلادة برينل مقابل مقاومة الشد. المنحنى هو جدول التحويل التقريبي للفولاذ (لا يشمل الفولاذ المقاوم للصدأ): الصلادة فحص مفيد لمقاومة الفولاذ، لكن المنحنى لا ينطبق على الألومنيوم أو حديد الزهر أو اللدائن.',
+    ts:'المقاومة التصميمية (عند درجة حرارة الغرفة) مقابل حد درجة الحرارة: أقصى حرارة تشغيل ميكانيكية للمعادن والسيراميك واللدائن المقولبة (علامة مصمتة)، ودرجة HDT للفتائل المطبوعة وبعض اللدائن (علامة مفرغة)، وهي حد انحراف قصير المدى تحت الحِمل وليست حداً للتشغيل المستمر.'},
+  count:(n,N)=>toAr(n)+' من '+toAr(N)+' مادة في المجموعات المعروضة لها القيمتان.',
+  hollow:'العلامات المفرغة قيم تقديرية (مقاومة Z للقطع المطبوعة) أو درجة HDT مستخدمة كحد للحرارة. الخطوط تبيّن المدى المنشور.',
+  hbSrc:'منحنى الفولاذ: أرقام تحويل الصلادة التقريبية للفولاذ من Chicago Tube & Iron (لا يشمل الفولاذ المقاوم للصدأ).',hbLbl:'تحويل الفولاذ (تقريبي)',
+  pn:{dens:'الكثافة',uts:'مقاومة الشد القصوى',ys:'مقاومة الخضوع',E:'معامل المرونة',G:'معامل القص G',nu:'نسبة بواسون ν',elong:'الاستطالة عند الكسر',hb:'صلادة برينل',hrc:'صلادة روكويل C',
+    kic:'متانة الكسر K_IC',fat:'مقاومة الكلل',cte:'معامل التمدد الحراري α',k:'الموصلية الحرارية k',cp:'السعة الحرارية النوعية cp',tmax:'أقصى حرارة تشغيل ميكانيكية',hdt:'HDT (من النشرة الفنية)',hdt18:'HDT عند 1.8 ميجاباسكال',
+    tg:'درجة التحول الزجاجي Tg',sol:'بداية الانصهار (Solidus أو Tm)',comp:'مقاومة الضغط',z:'عبر الطبقات (Z)'},
+  xT:'خواص إضافية',xLegend:'القيم دون وسم نموذجية (من مرجع هندسي أو نشرة فنية). الوسوم تميّز الحد الأدنى للمواصفة، ونتائج اختبارك، والقيم التقديرية. الأرقام الصغيرة هي المدى المنشور، والأرقام العلوية تشير إلى المصادر أدناه.',
+  fatNote:'مقاومة الكلل كما نُشرت (عادةً نحو ١٠⁷ دورة بإجهاد متناوب كامل): قيمة للمقارنة وليست إجهاداً تصميمياً مسموحاً.',
+  srcTds:'النشرات الفنية للفتائل (TDS): انظر بطاقة كل فتيلة لمعرفة العلامات التجارية ومعايير الاختبار.',derived:'مشتقة: G = E / 2(1+ν)',
+  engX:'خواص إضافية',
+  radarT:'الملف المقارن',radarN:'كل محور منسوب إلى أفضل مادة في هذه المقارنة (الحلقة الخارجية). محور الحرارة هو حد الحرارة فوق <span class="ltr">20 °C</span>. النقطة المفرغة في المركز تعني عدم وجود قيمة منشورة.',
+  radarAx:['المقاومة','الصلابة','المقاومة لكل وزن','الصلابة لكل وزن','الاستطالة','حد الحرارة'],
+  boxT:'اختباراتك المتكررة',boxN:'كل نقطة عينة واحدة. عند خمس عينات أو أكثر يغطي الصندوق النصف الأوسط مع خط الوسيط، وتمتد الشعيرات إلى أدنى وأعلى نتيجة. العلامة المصمتة TDS هي قيمة XY من النشرة الفنية للفتيلة المطابقة، والعلامة المنقطة تقديرها في الاتجاه Z (تخفيض تقديري وليس قياساً).',
+  meanSd:'المتوسط ± الانحراف المعياري',spec:'عينة',
+  tabs:{select:'اختيار المادة',calc:'الحاسبات الهندسية'},
+  selLede:'حدّد المتطلبات، ثم رتّب المواد التي تحققها حسب أخف تصميم لنوع قطعتك. اترك الحقل فارغاً لتجاوزه. تظهر لكل قيمة هامشها، وما إذا كانت حداً أدنى للمواصفة أو قيمة نموذجية أو تقديرية.',
+  req:'المتطلبات',rq:{ds:'أدنى مقاومة تصميمية',uts:'أدنى مقاومة شد',E:'أدنى معامل مرونة',el:'أدنى استطالة',T:'أدنى حد لدرجة الحرارة',rho:'أقصى كثافة'},
+  rqHelp:{ds:'الخضوع، أو مقاومة الشد إن لم يوجد خضوع',T:'حرارة التشغيل، أو HDT'},
+  proc:'طريقة التصنيع',procO:{any:'الكل',print:'قابلة للطباعة (FDM)',noprint:'مشغّلة أو مصبوبة أو مقولبة'},
+  basis:'أساس مقاومة المعادن',basisO:{typ:'القيمة النموذجية',min:'الحد الأدنى للمواصفة حيث يُنشر'},orient:'اتجاه تحميل القطع المطبوعة',
+  rankBy:'الترتيب حسب (نوع القطعة)',idxO:{'s:tie':'قضيب شد · مقاومة','s:beam':'عارضة · مقاومة','s:panel':'لوح · مقاومة','e:tie':'قضيب شد · صلابة','e:beam':'عارضة · صلابة','e:panel':'لوح · صلابة'},
+  groups:'المجموعات',all:'الكل',
+  sum:(p,u,f)=>toAr(p)+' تحقق المتطلبات · '+toAr(u)+' تنقصها بيانات · '+toAr(f)+' لا تحقق',noReq:'لم تُحدَّد متطلبات: كل المواد ناجحة ومرتبة حسب المؤشر.',
+  pass:'تحقق المتطلبات',unk:'تنقصها بيانات',fail:'لا تحقق',massBest:'الكتلة نسبةً إلى الأفضل',missing:'ينقص',short:'ينقص بمقدار',showFail:'عرض المواد غير المحققة',hideFail:'إخفاء المواد غير المحققة',
+  cmpTop:'قارن أفضل ٤',tempNote:'فحص الحرارة: أقصى حرارة تشغيل ميكانيكية حيث تُنشر، وإلا فدرجة HDT (للفتائل المطبوعة وبعض اللدائن)، وهي حد قصير المدى تحت الحِمل.',
+  calcLede:'حسابات يدوية سريعة بقيم المكتبة: سلوك مرن خطي، وانحرافات صغيرة، ودون تركيز إجهاد. اختر مادة، وراجع الخواص المستخدمة (يمكنك تعديل أي منها)، ثم أدخل حالة التحميل.',
+  kinds:{axial:'عضو محوري',beam:'عارضة',torsion:'اللَّيّ',thermal:'التمدد الحراري',specific:'المقاومة النوعية',combined:'شد مع لَيّ'},
+  material:'المادة',propsUsed:'الخواص المستخدمة',reset:'إعادة قيم المكتبة',section:'المقطع',shapes:{rect:'مستطيل',round:'قضيب دائري',tube:'أنبوب دائري'},
+  inp:{F:'القوة F',Fa:'القوة المحورية F (السالب = ضغط)',L:'الطول L',b:'العرض b',h:'الارتفاع h (اتجاه الانحناء)',d:'القطر d',D:'القطر الخارجي D',t:'سماكة الجدار t',T:'عزم اللي T',dT:'تغير درجة الحرارة ΔT',K:'شروط الأطراف (الانبعاج، للضغط فقط)',bc:'حالة التحميل'},
+  Ko:{1:'مفصلي–مفصلي (K = 1)',2:'مثبت–حر (K = 2)',0.7:'مثبت–مفصلي (K = 0.7)',0.5:'مثبت–مثبت (K = 0.5)'},
+  bcO:{cpt:'كابولي، حِمل عند الطرف',cudl:'كابولي، حِمل موزع (إجمالي F)',spt:'بسيط الارتكاز، حِمل في المنتصف',sudl:'بسيط الارتكاز، حِمل موزع (إجمالي F)'},
+  out:{A:'المساحة A',sig:'الإجهاد σ',eps:'الانفعال ε',dl:'التغير في الطول ΔL',m:'الكتلة',sf:'معامل الأمان نسبةً إلى الخضوع',Pcr:'حِمل الانبعاج (أويلر)',sfb:'معامل الأمان ضد الانبعاج',slender:'نسبة النحافة KL/r',
+    I:'عزم القصور الذاتي I',M:'أقصى عزم انحناء',dmax:'أقصى انحراف',J:'عزم القصور القطبي J',tau:'إجهاد القص τ',theta:'زاوية اللي θ',ty:'خضوع القص τy',
+    s1:'الإجهاد عند التقييد الكامل (قضيب)',s2:'الإجهاد عند التقييد في المستوى (لوح)',sf1:'معامل الأمان (قضيب)',sf2:'معامل الأمان (لوح)',sr:'المقاومة النوعية σy/ρ',su:'مقاومة الشد النوعية σu/ρ',er:'الصلابة النوعية E/ρ',bl:'طول الانقطاع (عند الخضوع)',
+    vm:'إجهاد فون ميزس',tr:'إجهاد تريسكا',sft:'معامل الأمان (تريسكا)'},
+  pv:{E:'معامل المرونة E',nu:'نسبة بواسون ν',G:'معامل القص G',ys:'مقاومة الخضوع σy',uts:'مقاومة الشد σu',cte:'معامل التمدد الحراري α',rho:'الكثافة ρ'},
+  err:{pos:'يجب أن تكون القيمة أكبر من الصفر.',tube:'يجب أن تكون سماكة الجدار أقل من نصف القطر الخارجي.',nu:'يجب أن تكون نسبة بواسون بين 0 و0.5.',round:'معادلات اللي هنا للقضبان والأنابيب الدائرية فقط.',need:'خاصية ناقصة: '},
+  lim:{axial:'إجهاد منتظم بعيداً عن الثقوب والأسنان والزوايا الداخلية (طبّق معامل تركيز الإجهاد هناك). في الضغط يفترض حِمل أويلر عموداً مستقيماً ونحيفاً ومرناً؛ الأعمدة القصيرة تخضع، أو تتبع معادلة جونسون، قبل ذلك.',
+    beam:'عارضة أويلر–برنولي: نحيفة (البحر نحو ١٠ أضعاف العمق على الأقل)، وانحراف صغير، وإجهاد انحناء فقط. لا يُفحص القص العرضي ولا الانبعاج الموضعي للجدران الرقيقة ولا الانبعاج الجانبي الالتوائي.',
+    torsion:'للمقاطع الدائرية فقط (المقاطع الأخرى تتشوه بالالتواء). خضوع القص من معيار فون ميزس σy/√3، ومعيار تريسكا أكثر تحفظاً σy/2. يُشتق G من E وν عند عدم وجود قيمة منشورة.',
+    thermal:'α قيمة متوسطة قرب درجة حرارة الغرفة وتتغير مع الحرارة. التقييد الكامل أسوأ حالة؛ الوصلات والدعامات الحقيقية تتنازل جزئياً فيكون الإجهاد الفعلي أقل. واللدائن أيضاً تزحف وترتخي.',
+    specific:'طول الانقطاع هو أقصى طول لقضيب معلّق بمقطع ثابت قبل أن يخضع تحت وزنه (σy / ρg). يقارن بين المواد وليس قيمة تصميم.',
+    combined:'عمود دائري مصمت أو مجوف تحت قوة محورية وعزم لي، والفحص عند السطح الخارجي. دون انحناء ودون تركيز إجهاد، وتحميل ساكن فقط: الكلل يحتاج فحصاً مستقلاً.'},
+  fml:'المعادلة',res:'النتيجة',lims:'حدود هذا الحساب',printWarn:r=>'قطعة مطبوعة: معامل المرونة والمقاومة قيم XY من النشرة الفنية. عبر الطبقات (Z) تكون المقاومة نحو ×'+r+' (تقدير). اختبر عيناتك قبل الاعتماد على هذه النتائج.',
+  noYield:'لا يوجد خضوع منشور: استُخدمت مقاومة الشد',nuAss:'قيمة نموذجية مفترضة',
+  footY:'<b>الخواص الإضافية</b> (التمدد الحراري، والموصلية، والسعة الحرارية النوعية، ونسبة بواسون، ومعامل القص، والصلادة، ومتانة الكسر، ومقاومة الكلل، وحدود الحرارة) مأخوذة من MakeItFrom وEngineering ToolBox والكود الأوروبي 3 وAISC والنشرات الفنية للموردين؛ لكل قيمة رابط إلى مصدرها، والقيمة المنشورة كمدى تُعرض بمنتصفه مع المدى. يفحص البناء كل قيمة: الخضوع ≤ الشد، والنموذجي ≥ الحد الأدنى، وG مقابل E وν (±٢٠٪)، والحدود الفيزيائية.'}
+};
+const t3=k=>T3[L][k];
+['en','ar'].forEach(l=>Object.assign(T2[l].tabs,T3[l].tabs));
+const vtb=t=>t&&t!=='typ'?'<span class="vt vt-'+t+'" title="'+esc(t3('vtHelp')[t])+'">'+t3('vt')[t]+'</span>':'';
+function ubar(){
+  return '<div class="ubar"><span class="lab">'+t3('units')+'</span><div class="chips">'+
+    [['si',t3('si')],['imp',t3('imp')]].map(([id,l])=>'<button class="chip" aria-pressed="'+(S.units===id)+'" data-act="units" data-v="'+id+'">'+l+'</button>').join('')+'</div></div>';
+}
+
+/* ---------- provenance: one accessor for every extra property ---------- */
+const XQ={cte:'cte',k:'k',cp:'cp',nu:'-',G:'GPa',hb:'HB',hrc:'HRC',kic:'kic',fat:'MPa',tmax:'C',sol:'C',hdt:'C',hdt18:'C',tg:'C',comp:'MPa'};
+const FIL_BY_ID=id=>M.find(m=>m.id===id);
+function xv(it,f){
+  if(it.kind==='eng'){
+    const r=(ENGX[it.id]||{})[f];
+    if(r) return {v:r[0],t:'typ',s:r[1],r:r[2]||null};
+    if(f==='G'){const n=xv(it,'nu'); if(n&&n.v&&it.E>0) return {v:it.E/(2*(1+n.v)),t:'est',why:t3('derived')};}
+    return null;
+  }
+  if(it.kind==='fil'){
+    const m=FIL_BY_ID(it.id); if(!m) return null;
+    if(f==='hdt'&&m.hdt) return {v:m.hdt,t:'typ',s:'tds'};
+    if(f==='tg'&&m.tg!=null) return {v:m.tg,t:'typ',s:'tds'};
+    if(f==='sol'&&m.tm) return {v:m.tm,t:'typ',s:'tds'};
+  }
+  return null;
+}
+function svc(it){
+  if(it.kind==='eng'){const a=xv(it,'tmax'); if(a&&a.v!=null) return {...a,b:'tmax'}; const h=xv(it,'hdt18'); if(h&&h.v!=null) return {...h,b:'hdt',hollow:true};}
+  if(it.kind==='fil'){const h=xv(it,'hdt'); if(h) return {...h,b:'hdt',hollow:true};}
+  return null;
+}
+/* a published range keeps its own digits in SI and is converted in imperial */
+const rngTxt=(q,r)=>uI()&&UQ[q]&&q!=='-'?r.split('–').map(v=>fu(q,+v)).join('–'):r;
+const rng=s=>{if(!s) return null; const p=String(s).split('–').map(Number); return p.length===2&&p.every(isFinite)?p:null;};
+
+/* ---------- charts ---------- */
+const CHD={sd:{x:'rho',y:'s',xq:'rho',yq:'MPa',idx:'s'},ed:{x:'rho',y:'E',xq:'rho',yq:'GPa',idx:'e'},es:{x:'s',y:'E',xq:'MPa',yq:'GPa',g:'strain'},
+  kd:{x:'rho',y:'kic',xq:'rho',yq:'kic'},ck:{x:'k',y:'cte',xq:'k',yq:'cte'},hu:{x:'hb',y:'uts',xq:'HB',yq:'MPa',xl:1,yl:1,g:'hb'},ts:{x:'T',y:'s',xq:'C',yq:'MPa',xl:1}};
+/* approximate hardness conversion numbers for steel (Brinell, standard ball : tensile, ksi), Chicago Tube & Iron */
+const HBC=[[111,56],[121,60],[131,65],[143,71],[156,80],[170,84],[183,89],[197,94],[212,100],[229,111],[248,120],[269,130],[293,141],[311,149],[331,159],[352,171],[375,184],[401,202],[429,219],[461,242],[495,264],[534,288],[578,313],[627,347]];
+const HBC_URL='https://www.chicagotube.com/information/technical-data/hardness-conversion-chart/';
+function axv(it,a){
+  switch(a){
+    case 'rho': return it.rho>0?{v:it.rho,t:it.kind==='you'?'est':'typ'}:null;
+    case 's': {const s=sVal(it); return s.v>0?{v:s.v,lo:s.lo,t:s.t}:null;}
+    case 'E': return it.E>0?{v:it.E,t:'typ'}:null;
+    case 'uts': return it.uts>0?{v:it.uts,t:it.kind==='you'?'meas':(it.kind==='eng'&&it.utsTyp==null?'min':'typ')}:null;
+    case 'T': return svc(it);
+    default: {const x=xv(it,a); return x&&x.v!=null?x:null;}
+  }
+}
+function chartPts(all,c,ignoreHidden){
+  const d=CHD[c];
+  return all.filter(it=>ignoreHidden||!S.mhide.includes(it.fam)).map(it=>{
+    const X=axv(it,d.x), Y=axv(it,d.y);
+    if(!X||!Y||!isFinite(X.v)||!isFinite(Y.v)) return null;
+    if((!d.xl&&!(X.v>0))||(!d.yl&&!(Y.v>0))) return null;
+    const xr=rng(X.r), yr=rng(Y.r);
+    return {...it,x:uc(d.xq,X.v),y:uc(d.yq,Y.v),lo:Y.lo!=null?uc(d.yq,Y.lo):null,xr:xr?xr.map(v=>uc(d.xq,v)):null,yr:yr?yr.map(v=>uc(d.yq,v)):null,
+      tx:X.t,ty:Y.t,hollow:X.t==='est'||Y.t==='est'||!!X.hollow||!!Y.hollow};
+  }).filter(Boolean);
+}
+const niceStep=x=>{const p=Math.pow(10,Math.floor(Math.log10(x))),m=x/p; return (m<1.5?1:m<3?2:m<7?5:10)*p;};
+function axisOf(vals,log,pad){
+  if(log){const r=logRange(vals,pad); return {r,f:Math.log10,t:logTicks(r)};}
+  let lo=Math.min(...vals), hi=Math.max(...vals); const span=(hi-lo)||Math.abs(hi)||1; lo-=span*pad; hi+=span*pad;
+  if(lo>0&&lo<span*.6) lo=0;
+  const st=niceStep((hi-lo)/6), t=[]; for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st) t.push(+v.toPrecision(10));
+  return {r:[lo,hi],f:v=>v,t};
+}
+function chartTitles(c){const d=CHD[c], A=t3('ax'); return {xt:axU(A[d.x],d.xq),yt:axU(A[d.y],d.yq)};}
+
+/* ---------- compare: more properties with provenance, and a radar profile ---------- */
+function provOf(it,f){
+  const main=(v,t,src)=>v!=null&&isFinite(v)?{v,t,src}:null;
+  const esrc=it.kind==='eng'?ENG.find(e=>e.id===it.id).src.map(s=>'e:'+s):it.kind==='fil'?['tds']:[];
+  switch(f){
+    case 'dens': return main(it.rho,it.kind==='you'?'est':'typ',it.kind==='you'?['tds']:esrc);
+    case 'uts': return it.uts>0?{...main(it.uts,it.kind==='you'?'meas':it.kind==='eng'&&it.utsTyp==null?'min':'typ',esrc),mor:it.sb==='flex'}:null;
+    case 'ys': return it.kind==='eng'&&it.ys!=null?main(it.ys,it.ysTyp==null?'min':'typ',esrc):null;
+    case 'z': return it.kind==='fil'?main(it.z,'est',['tds']):null;
+    case 'E': return it.E>0?main(it.E,'typ',esrc):null;
+    case 'elong': return it.elong!=null?main(it.elong,'typ',esrc):null;
+    case 'hdt': {const h=it.kind==='fil'?xv(it,'hdt'):xv(it,'hdt18'); return h?{...h,src:[h.s==='tds'?'tds':'x'+h.s]}:null;}
+    default: {const x=xv(it,f); if(!x) return null; return {...x,src:x.s==null?[]:[x.s==='tds'?'tds':'x'+x.s]};}
+  }
+}
+const XROWS=[['dens','rho'],['uts','MPa'],['ys','MPa'],['z','MPa'],['E','GPa'],['G','GPa'],['nu','-'],['elong','pct'],['hb','HB'],['hrc','HRC'],['kic','kic'],['fat','MPa'],['comp','MPa'],
+  ['cte','cte'],['k','k'],['cp','cp'],['tmax','C'],['hdt','C'],['tg','C'],['sol','C']];
+function srcLabel(k){
+  if(k==='tds') return {l:t3('srcTds'),u:null};
+  if(k.startsWith('x')){const s=XSRC[+k.slice(1)]; return {l:s.l,u:s.u};}
+  const s=k.slice(2); return {l:SRC[s]||s,u:SRC_URL[s]||null};
+}
+function cmpProps(sel){
+  const notes=[], ni=k=>{let i=notes.indexOf(k); if(i<0){notes.push(k); i=notes.length-1;} return i+1;};
+  const pn=t3('pn');
+  let rows='';
+  XROWS.forEach(([f,q])=>{
+    const cells=sel.map(it=>provOf(it,f));
+    if(cells.every(c=>!c)) return;
+    rows+='<tr><th scope="row">'+esc(pn[f])+(uu(q)?' <small><span class="ltr">'+uu(q)+'</span></small>':'')+'</th>'+cells.map(c=>{
+      if(!c) return '<td class="num">—</td>';
+      const val=c.v==null?'':(f==='nu'?String(+nf(c.v,3)):c.t==='est'?fu(q,c.v):fz(q,c.v));
+      const r=c.r?(c.v==null?'<span class="ltr">'+esc(rngTxt(q,c.r))+'</span>':'<small class="rg ltr">'+esc(rngTxt(q,c.r))+'</small>'):'';
+      const sup=(c.src||[]).map(k=>ni(k)).filter((v,i,a)=>a.indexOf(v)===i).map(n=>'<sup>'+n+'</sup>').join('');
+      return '<td class="num'+(c.t==='est'?' est':'')+'"'+(c.why?' title="'+esc(c.why)+'"':'')+'><span class="ltr">'+(c.t==='est'?'≈':'')+val+'</span>'+(c.mor?'<span class="vt vt-mor" title="'+esc(t2('flexB'))+'">MOR</span>':'')+vtb(c.t)+sup+r+'</td>';}).join('')+'</tr>';
+  });
+  const head='<tr><th></th>'+sel.map(it=>'<th class="num"><span class="sw" style="background:'+famCol(it.fam)+'"></span><bdi>'+esc(it.name)+'</bdi></th>').join('')+'</tr>';
+  const src='<ol class="srcl">'+notes.map(k=>{const s=srcLabel(k); return '<li class="ltr">'+(s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.l)+'</a>':esc(s.l))+'</li>';}).join('')+'</ol>';
+  return '<section class="rank"><h4>'+t3('xT')+'</h4><div class="tscroll"><table class="xtable"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
+    '<p class="note">'+t3('xLegend')+' '+t3('fatNote')+'</p>'+src+'</section>';
+}
+const SERIES=['#7CC0FF','#FBBF24','#34D399','#F472B6','#A78BFA','#FB7185','#67E8F9','#E5E7EB'];
+function cmpRadar(sel){
+  const f=[it=>dStr(it),it=>it.E,it=>dStr(it)/it.rho,it=>it.E?it.E/it.rho:null,it=>it.elong,it=>{const s=svc(it); return s&&s.v!=null?s.v-20:null;}];
+  const V=sel.map(it=>f.map(g=>{const v=g(it); return v!=null&&isFinite(v)&&v>0?v:null;}));
+  const mx=f.map((_,j)=>Math.max(0,...V.map(r=>r[j]||0)));
+  const fc=sel.map(it=>famCol(it.fam)), COL=new Set(fc).size===fc.length&&!sel.some(it=>it.kind==='you')?fc:SERIES;
+  const W=560,H=440,cx=W/2,cy=H/2+4,R=150,n=f.length,ang=j=>-Math.PI/2+j*2*Math.PI/n, P=(j,r)=>[cx+r*Math.cos(ang(j)),cy+r*Math.sin(ang(j))];
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="radar" role="img" aria-label="'+esc(t3('radarT'))+'">';
+  [.25,.5,.75,1].forEach(q=>{s+='<polygon class="rg" points="'+f.map((_,j)=>P(j,R*q).map(v=>v.toFixed(1)).join(',')).join(' ')+'"/>';});
+  const AX=t3('radarAx'), rtl=L==='ar'?' style="direction:rtl;unicode-bidi:embed"':'';
+  f.forEach((_,j)=>{const [x,y]=P(j,R), [lx,ly]=P(j,R+22), an=Math.abs(Math.cos(ang(j)))<.2?'middle':Math.cos(ang(j))>0?'start':'end';
+    s+='<line class="rax" x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><text class="axt" x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+an+'"'+rtl+'>'+esc(AX[j])+'</text>';});
+  V.forEach((row,i)=>{const col=COL[i%COL.length], pts=row.map((v,j)=>P(j,v&&mx[j]?R*v/mx[j]:0));
+    s+='<polygon class="rp" points="'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')+'" style="stroke:'+col+';fill:'+col+'"/>';
+    pts.forEach((p,j)=>{s+=row[j]?'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.2" fill="'+col+'"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="none" stroke="'+col+'" stroke-width="1.4"/>';});});
+  s+='</svg>';
+  const leg='<div class="rleg">'+sel.map((it,i)=>'<span><i style="background:'+COL[i%COL.length]+'"></i><bdi>'+esc(it.name)+'</bdi></span>').join('')+'</div>';
+  return '<section class="chart"><h4>'+t3('radarT')+'</h4><div class="radarbox">'+s+'</div>'+leg+'<p class="note">'+t3('radarN')+'</p></section>';
+}
+
+/* ---------- your repeat tests: every specimen, against the datasheet ---------- */
+const qtl=(a,p)=>{const s=a.slice().sort((x,y)=>x-y), i=(s.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return s[lo]+(s[hi]-s[lo])*(i-lo);};
+function youBox(){
+  const list=USER.filter(u=>Array.isArray(u.values)&&u.values.length);
+  if(!list.length) return '';
+  const tds=u=>{const m=u.rhoSource?M.find(x=>x.name===u.rhoSource):null; return m?{xy:m.tensile,z:m.tensile*m.zRatio}:null;};
+  const all=[].concat(...list.map(u=>u.values.concat((()=>{const d=tds(u); return d?[d.xy,d.z]:[];})())));
+  const hi=uc('MPa',Math.max(...all))*1.08, st=niceStep(hi/5), top=Math.ceil(hi/st)*st, W=600, l=10, r=12, X=v=>l+uc('MPa',v)/top*(W-l-r);
+  let h='<section class="chart boxp"><h4>'+t3('boxT')+' <em>'+uu('MPa')+'</em></h4>';
+  list.forEach(u=>{
+    const v=u.values, n=v.length, med=qtl(v,.5), d=tds(u);
+    let s='<svg viewBox="0 0 '+W+' 34" class="bx" role="img" aria-label="'+esc(u.label)+'"><line class="bxa" x1="'+l+'" y1="17" x2="'+(W-r)+'" y2="17"/>';
+    if(d){s+='<line class="tds" x1="'+X(d.xy)+'" y1="3" x2="'+X(d.xy)+'" y2="31"/><text class="tdsl" x="'+(X(d.xy)+3)+'" y="9">TDS</text>'+
+      '<line class="tdsz" x1="'+X(d.z)+'" y1="6" x2="'+X(d.z)+'" y2="28"/>';}
+    if(n>=5){const q1=qtl(v,.25),q3=qtl(v,.75);
+      s+='<line class="bw" x1="'+X(Math.min(...v))+'" y1="17" x2="'+X(Math.max(...v))+'" y2="17"/>'+
+        '<rect class="bb" x="'+X(q1)+'" y="8" width="'+Math.max(1,X(q3)-X(q1))+'" height="18"/>';}
+    s+='<line class="bm" x1="'+X(med)+'" y1="6" x2="'+X(med)+'" y2="28"/>';
+    v.forEach((x,i)=>{s+='<circle class="bd" cx="'+X(x).toFixed(1)+'" cy="'+(17+((i%5)-2)*2.6).toFixed(1)+'" r="2.6"/>';});
+    s+='</svg>';
+    h+='<div class="bxr"><div class="bxh"><bdi>'+esc(u.label)+'</bdi><span>'+t3('meanSd')+': <span class="ltr">'+fu('MPa',u.mean)+(u.sd!=null?' ± '+fu('MPa',u.sd):'')+' · n='+n+'</span></span></div>'+s+'</div>';
+  });
+  let ax='<svg viewBox="0 0 '+W+' 20" class="bx"><line class="bxa" x1="'+l+'" y1="2" x2="'+(W-r)+'" y2="2"/>';
+  for(let v=0;v<=top+1e-9;v+=st) ax+='<text class="ax" x="'+(l+v/top*(W-l-r))+'" y="16" text-anchor="middle">'+tickTxt(v)+'</text>';
+  return h+ax+'</svg><p class="note">'+t3('boxN')+'</p></section>';
+}
+
+/* ================= view: selection ================= */
+const SREQ=[{id:'ds',q:'MPa'},{id:'uts',q:'MPa'},{id:'E',q:'GPa'},{id:'el',q:'pct'},{id:'T',q:'C',diff:1},{id:'rho',q:'rho',max:1}];
+function selStr(it){
+  if(it.kind==='fil') return S.sel.orient==='z'?{v:it.z,t:'est'}:{v:it.uts,t:'typ'};
+  const useMin=S.sel.basis==='min';
+  if(it.ys!=null){const v=useMin?(it.ysMin??it.ysTyp):(it.ysTyp??it.ysMin); return {v,t:it.ysMin!=null&&v===it.ysMin&&(useMin||it.ysTyp==null)?'min':'typ'};}
+  const v=useMin?(it.utsMin??it.utsTyp):(it.utsTyp??it.utsMin); return {v,t:it.utsMin!=null&&v===it.utsMin&&(useMin||it.utsTyp==null)?'min':'typ'};
+}
+function selGet(it,id){
+  switch(id){
+    case 'ds': return selStr(it);
+    case 'uts': {if(it.kind==='fil') return {v:it.uts,t:'typ'}; const useMin=S.sel.basis==='min', v=useMin?(it.utsMin??it.utsTyp):(it.utsTyp??it.utsMin);
+      return v!=null?{v,t:it.utsMin!=null&&v===it.utsMin&&(useMin||it.utsTyp==null)?'min':'typ'}:null;}
+    case 'E': return it.E>0?{v:it.E,t:'typ'}:null;
+    case 'el': return it.elong!=null?{v:it.elong,t:'typ'}:null;
+    case 'T': return svc(it);
+    case 'rho': return {v:it.rho,t:'typ'};
+  }
+}
+function selEval(){
+  const all=allItems().filter(it=>it.kind!=='you'&&(!S.sel.fams.length||S.sel.fams.includes(it.fam))&&
+    (S.sel.proc==='any'||(S.sel.proc==='print')===(it.kind==='fil')));
+  const [P,part]=S.sel.idx.split(':'), k=K[P][part], req=S.sel.req;
+  const rows=all.map(it=>{
+    const checks=SREQ.filter(r=>req[r.id]!=null).map(r=>{const g=selGet(it,r.id), q=req[r.id];
+      if(!g||g.v==null||!isFinite(g.v)) return {r,st:'unk'};
+      const m=r.diff?g.v-q:r.max?(q-g.v)/q:(g.v-q)/q; return {r,g,m,st:m>=0?'ok':'fail'};});
+    const pv=P==='s'?selStr(it).v:it.E, ix=pv>0?idxOf(pv,it.rho,k):null;
+    const st=checks.some(c=>c.st==='fail')?'fail':(checks.some(c=>c.st==='unk')||ix==null)?'unk':'pass';
+    return {it,checks,ix,st};
+  });
+  const by=s=>rows.filter(r=>r.st===s).sort((a,b)=>(b.ix??-1)-(a.ix??-1));
+  return {pass:by('pass'),unk:by('unk'),fail:by('fail'),P,part,k};
+}
+function vSel(){
+  const opt=o=>Object.entries(o).map(([id,label])=>({id,label}));
+  let h='<div class="view"><p class="lede">'+t3('selLede')+'</p><div class="selform"><div class="lab">'+t3('req')+'</div><div class="rqgrid">'+
+    SREQ.map(r=>'<label class="rq"><span>'+esc(t3('rq')[r.id])+(t3('rqHelp')[r.id]?'<small>'+esc(t3('rqHelp')[r.id])+'</small>':'')+'</span>'+
+      '<span class="rqi"><input type="number" inputmode="decimal" step="any" data-sel="'+r.id+'" value="'+(S.sel.req[r.id]==null?'':+uc(r.q,S.sel.req[r.id]).toPrecision(4))+'"><em class="ltr">'+uu(r.q)+'</em></span></label>').join('')+'</div>'+
+    '<div class="mctl"><div><div class="lab">'+t3('rankBy')+'</div>'+chips2(opt(t3('idxO')),S.sel.idx,'sel:idx')+'</div></div>'+
+    '<div class="mctl"><div><div class="lab">'+t3('proc')+'</div>'+chips2(opt(t3('procO')),S.sel.proc,'sel:proc')+'</div>'+
+    '<div><div class="lab">'+t3('basis')+'</div>'+chips2(opt(t3('basisO')),S.sel.basis,'sel:basis')+'</div>'+
+    '<div><div class="lab">'+t3('orient')+'</div>'+chips2([{id:'xy',label:t2('xy')},{id:'z',label:t2('z')}],S.sel.orient,'sel:orient')+'</div></div>'+
+    '<div class="lab" style="margin-top:12px">'+t3('groups')+'</div>'+
+    chips2([{id:'',label:t3('all')}].concat(ENG_FAMS.map(f=>({id:f.id,label:f[L==='ar'?'ar':'en'],c:f.c}))),S.sel.fams.length?S.sel.fams:[''],'sel:fams',true)+'</div>';
+  return h+'<div id="selres">'+selRes()+'</div></div>';
+}
+function selRes(){
+  const E=selEval(), act=SREQ.filter(r=>S.sel.req[r.id]!=null);
+  const hP=E.P==='s'?t2('idxHelp'):t2('idxHelpE');
+  let h='<p class="selsum"><b>'+t3('sum')(E.pass.length,E.unk.length,E.fail.length)+'</b> · '+esc(hP[E.part])+'</p>';
+  if(!act.length) h+='<p class="note">'+t3('noReq')+'</p>';
+  if(act.some(r=>r.id==='T')) h+='<p class="note">'+t3('tempNote')+'</p>';
+  const best=E.pass[0]?.ix;
+  const cell=(c,it)=>{ if(!c) return '<td class="num">—</td>'; if(c.st==='unk') return '<td class="num unk">?</td>';
+    const tag=c.r.id==='T'&&c.g.b==='hdt'?'<span class="vt vt-mor" title="'+esc(t3('tempNote'))+'">HDT</span>':(c.r.id==='ds'||c.r.id==='uts')&&it.sb==='flex'?'<span class="vt vt-mor" title="'+esc(t2('flexB'))+'">MOR</span>':'';
+    const q=c.r.q, mv=c.r.diff?(c.m>=0?'+':'−')+Math.round(Math.abs(uc('dT',c.m)))+' '+uu('dT'):(c.m>=0?'+':'')+nf(c.m*100)+'%';
+    return '<td class="num '+(c.st==='ok'?'ok':'bad')+'"><span class="ltr">'+(c.g.t==='est'?'≈'+fu(q,c.g.v):fz(q,c.g.v))+'</span>'+tag+vtb(c.g.t)+'<small class="mg ltr">'+mv+'</small></td>';};
+  const table=(rows,showMass)=>'<div class="tscroll"><table class="seltab"><thead><tr><th class="num">#</th><th>'+t2('mat')+'</th><th>'+t2('grp')+'</th>'+
+    (showMass?'<th class="num">'+t3('massBest')+'</th>':'')+act.map(r=>'<th class="num">'+esc(t3('rq')[r.id])+' <small><span class="ltr">'+uu(r.q)+'</span></small></th>').join('')+'</tr></thead><tbody>'+
+    rows.map((r,i)=>'<tr><td class="num">'+(i+1)+'</td><td><span class="sw" style="background:'+famCol(r.it.fam)+'"></span>'+nameBtn(r.it)+'</td><td class="grp">'+esc(famName(r.it.fam))+'</td>'+
+      (showMass?'<td class="num">'+(r.ix&&best?nf(best/r.ix*100)+'%':'—')+'</td>':'')+act.map(a=>cell(r.checks.find(c=>c.r.id===a.id),r.it)).join('')+'</tr>').join('')+'</tbody></table></div>';
+  h+='<section class="rank"><div class="rank-h"><h4>'+t3('pass')+' <em>'+toArIf(E.pass.length)+'</em></h4>'+
+    (E.pass.length?'<button class="chip" data-act="sel:cmp">'+t3('cmpTop')+'</button>':'')+'</div>'+(E.pass.length?table(E.pass.slice(0,40),true):'<p class="empty">'+t2('none')+'</p>')+'</section>';
+  if(E.unk.length) h+='<section class="rank"><h4>'+t3('unk')+' <em>'+toArIf(E.unk.length)+'</em></h4>'+table(E.unk,false)+'</section>';
+  if(E.fail.length) h+='<section class="rank"><div class="rank-h"><h4>'+t3('fail')+' <em>'+toArIf(E.fail.length)+'</em></h4><button class="chip" data-act="sel:fail">'+(S.sel.fail?t3('hideFail'):t3('showFail'))+'</button></div>'+
+    (S.sel.fail?table(E.fail,false):'')+'</section>';
+  return h;
+}
+const toArIf=n=>L==='ar'?toAr(n):String(n);
+
+/* ================= view: calculators ================= */
+const CALC={
+  sec(s){
+    if(s.shape==='rect'){const A=s.b*s.h; return {A,I:s.b*s.h**3/12,Imin:Math.min(s.b*s.h**3,s.h*s.b**3)/12,c:s.h/2,J:null};}
+    if(s.shape==='round'){const A=Math.PI*s.d**2/4, I=Math.PI*s.d**4/64; return {A,I,Imin:I,c:s.d/2,J:2*I};}
+    const di=s.D-2*s.t, A=Math.PI*(s.D**2-di**2)/4, I=Math.PI*(s.D**4-di**4)/64; return {A,I,Imin:I,c:s.D/2,J:2*I};
+  },
+  axial(p,i){const x=CALC.sec(i), E=p.E*1000, sig=i.F/x.A, o={A:x.A,sig,eps:sig/E,dl:i.F*i.L/(x.A*E),m:p.rho*1e-6*x.A*i.L,sf:p.ys/Math.abs(sig)};
+    if(i.F<0){const Pcr=Math.PI**2*E*x.Imin/((i.K*i.L)**2); Object.assign(o,{Pcr,sfb:Pcr/Math.abs(i.F),slender:i.K*i.L/Math.sqrt(x.Imin/x.A)});}
+    return o;},
+  beam(p,i){const x=CALC.sec(i), E=p.E*1000, F=i.F, L=i.L, EI=E*x.I;
+    const c={cpt:[F*L,F*L**3/(3*EI)],cudl:[F*L/2,F*L**3/(8*EI)],spt:[F*L/4,F*L**3/(48*EI)],sudl:[F*L/8,5*F*L**3/(384*EI)]}[i.bc];
+    const sig=c[0]*x.c/x.I; return {I:x.I,M:c[0],sig,dmax:c[1],sf:p.ys/Math.abs(sig),m:p.rho*1e-6*x.A*L};},
+  torsion(p,i){const x=CALC.sec(i), T=i.T*1000, tau=T*x.c/x.J, ty=p.ys/Math.sqrt(3);
+    return {J:x.J,tau,theta:T*i.L/(p.G*1000*x.J)*180/Math.PI,ty,sf:ty/Math.abs(tau)};},
+  thermal(p,i){const a=p.cte*1e-6, E=p.E*1000, eps=a*i.dT, s1=E*eps, s2=E*eps/(1-p.nu);
+    return {eps,dl:eps*i.L,s1,s2,sf1:p.ys/Math.abs(s1),sf2:p.ys/Math.abs(s2)};},
+  specific(p){return {sr:p.ys/p.rho,su:p.uts/p.rho,er:p.E/p.rho,bl:p.ys*1e6/(p.rho*1000*9.80665)/1000};},
+  combined(p,i){const x=CALC.sec(i), sig=i.F/x.A, tau=i.T*1000*x.c/x.J, vm=Math.sqrt(sig**2+3*tau**2), tr=Math.sqrt(sig**2+4*tau**2);
+    return {sig,tau,vm,tr,sf:p.ys/vm,sft:p.ys/tr};}
+};
+const CK={axial:{inp:['Fa','L'],sec:['rect','round','tube'],need:['E','ys','rho'],
+    out:[['A','mm2'],['sig','MPa'],['eps','x'],['dl','mm'],['m','kg'],['sf','x'],['Pcr','N'],['sfb','x'],['slender','x']],
+    fml:'σ = F / A · ε = σ / E · ΔL = F L / (A E) · m = ρ A L · P_cr = π² E I_min / (K L)²'},
+  beam:{inp:['bc','F','L'],sec:['rect','round','tube'],need:['E','ys','rho'],out:[['I','mm4'],['M','Nmm'],['sig','MPa'],['dmax','mm'],['sf','x'],['m','kg']],
+    fml:{cpt:'M = F L · δ = F L³ / (3 E I)',cudl:'M = F L / 2 · δ = F L³ / (8 E I)',spt:'M = F L / 4 · δ = F L³ / (48 E I)',sudl:'M = F L / 8 · δ = 5 F L³ / (384 E I)'},fml2:'σ = M c / I'},
+  torsion:{inp:['T','L'],sec:['round','tube'],need:['G','ys'],out:[['J','mm4'],['tau','MPa'],['theta','deg'],['ty','MPa'],['sf','x']],fml:'τ = T c / J · θ = T L / (G J) · τy = σy / √3'},
+  thermal:{inp:['dT','L'],sec:[],need:['E','cte','ys','nu'],out:[['eps','x'],['dl','mm'],['s1','MPa'],['sf1','x'],['s2','MPa'],['sf2','x']],fml:'ε = α ΔT · ΔL = α L ΔT · σ = E α ΔT · σ_plate = E α ΔT / (1 − ν)'},
+  specific:{inp:[],sec:[],need:['ys','uts','E','rho'],out:[['sr','sr'],['su','sr'],['er','er'],['bl','km']],fml:'σy / ρ · σu / ρ · E / ρ · L_break = σy / (ρ g)'},
+  combined:{inp:['F','T'],sec:['round','tube'],need:['ys'],out:[['sig','MPa'],['tau','MPa'],['vm','MPa'],['sf','x'],['tr','MPa'],['sft','x']],fml:'σ = F / A · τ = T c / J · σ_vm = √(σ² + 3τ²) · σ_Tresca = √(σ² + 4τ²)'}};
+const CIQ={F:'N',Fa:'N',L:'mm',b:'mm',h:'mm',d:'mm',D:'mm',t:'mm',T:'Nm',dT:'dT'};
+const CPQ={E:'GPa',nu:'-',G:'GPa',ys:'MPa',uts:'MPa',cte:'cte',rho:'rho'};
+function calcMat(){
+  const all=allItems().filter(i=>i.kind!=='you'), it=all.find(i=>i.key===S.calc.mat)||all.find(i=>i.key==='e:al6061');
+  const P={}, set=(k,v,t,why)=>{P[k]=v!=null&&isFinite(v)?{v,t,why:why||null}:null;};
+  set('E',it.E,'typ'); set('rho',it.rho,'typ');
+  if(it.kind==='fil'){set('ys',it.uts,'typ',t3('noYield')); set('uts',it.uts,'typ');}
+  else {const s=it.ysTyp??it.ysMin, u=it.utsTyp??it.utsMin;
+    if(s!=null) set('ys',s,it.ysTyp==null?'min':'typ'); else set('ys',u,it.utsTyp==null?'min':'typ',t3('noYield'));
+    set('uts',u,it.utsTyp==null?'min':'typ');}
+  const n=xv(it,'nu'); if(n&&n.v) set('nu',n.v,'typ'); else set('nu',it.kind==='fil'||it.fam==='pl'?0.35:it.fam==='el'?0.49:0.3,'est',t3('nuAss'));
+  const a=xv(it,'cte'); set('cte',a?a.v:null,'typ');
+  const ov=S.calc.ov; Object.keys(ov).forEach(k=>{if(ov[k]!=null&&isFinite(ov[k])) P[k]={v:ov[k],t:'user',why:null};});
+  const g=xv(it,'G');
+  if(ov.G!=null) {}
+  else if(g&&g.t==='typ'&&ov.E==null&&ov.nu==null) set('G',g.v,'typ');
+  else if(P.E&&P.nu) set('G',P.E.v/(2*(1+P.nu.v)),'est',t3('derived'));
+  return {it,P};
+}
+function calcRun(){
+  const c=S.calc, k=CK[c.kind], {it,P}=calcMat(), i=c.in, errs={};
+  const dims=k.sec.length?(i.shape==='rect'?['b','h']:i.shape==='round'?['d']:['D','t']):[];
+  k.inp.concat(dims).forEach(f=>{ if(['bc','K'].includes(f)) return; const v=f==='Fa'?i.F:i[f];
+    if(v==null||!isFinite(v)) errs[f]=t3('err').pos; else if(['L','b','h','d','D','t'].includes(f)&&!(v>0)) errs[f]=t3('err').pos;});
+  if(dims.includes('t')&&i.t>0&&i.D>0&&!(i.t<i.D/2)) errs.t=t3('err').tube;
+  if(P.nu&&!(P.nu.v>0&&P.nu.v<0.5)) errs.nu=t3('err').nu;
+  const miss=k.need.filter(n=>!P[n]||!(P[n].v>0));
+  if(k.sec.length&&!k.sec.includes(i.shape)) errs.shape=t3('err').round;
+  let out=null;
+  if(!Object.keys(errs).length&&!miss.length){
+    const p={}; Object.keys(P).forEach(n=>{if(P[n]) p[n]=P[n].v;});
+    out=CALC[c.kind](p,{...i,shape:k.sec.length&&!k.sec.includes(i.shape)?k.sec[0]:i.shape});
+  }
+  return {it,P,errs,miss,out,k};
+}
+function numIn(attr,key,q,val,err){
+  const shown=val==null?'':+(+uc(q,val)).toPrecision(5);
+  return '<span class="rqi"><input type="number" inputmode="decimal" step="any" '+attr+'="'+key+'" value="'+shown+'"'+(err?' aria-invalid="true"':'')+'><em class="ltr">'+uu(q)+'</em></span>'+(err?'<small class="err">'+esc(err)+'</small>':'');
+}
+function vCalc(){
+  const c=S.calc, opt=o=>Object.entries(o).map(([id,label])=>({id,label}));
+  const all=allItems().filter(i=>i.kind!=='you');
+  const groups=ENG_FAMS.map(f=>({f,items:all.filter(i=>i.fam===f.id).sort((a,b)=>a.name.localeCompare(b.name))})).filter(g=>g.items.length);
+  let h='<div class="view"><p class="lede">'+t3('calcLede')+'</p>'+chips2(opt(t3('kinds')),c.kind,'calc:kind')+
+    '<div class="calcg"><div class="cpanel"><label class="lab" for="cmat">'+t3('material')+'</label><select id="cmat" class="csel2">'+
+    groups.map(g=>'<optgroup label="'+esc(g.f[L==='ar'?'ar':'en'])+'">'+g.items.map(i=>'<option value="'+i.key+'"'+(i.key===c.mat?' selected':'')+'>'+esc(i.name)+'</option>').join('')+'</optgroup>').join('')+'</select>'+
+    '<div id="cprops"></div></div><div class="cpanel" id="cinputs"></div></div><div id="cout"></div></div>';
+  return h;
+}
+function calcProps(r){
+  const k=r.k, keys=['E','nu','G','ys','uts','cte','rho'].filter(n=>k.need.includes(n)||((n==='E'||n==='nu')&&k.need.includes('G')));
+  let h='<div class="lab" style="margin-top:12px">'+t3('propsUsed')+'</div><div class="cprops">';
+  keys.forEach(n=>{const p=r.P[n];
+    h+='<label class="rq"><span>'+esc(t3('pv')[n])+(p&&p.t!=='typ'?' '+vtb(p.t):'')+(p&&p.why?'<small>'+esc(p.why)+'</small>':'')+'</span>'+numIn('data-cov',n,CPQ[n],p?p.v:null,r.errs[n])+'</label>';});
+  h+='</div>';
+  if(Object.keys(S.calc.ov).length) h+='<button class="chip" data-act="calc:reset">'+t3('reset')+'</button>';
+  if(r.it.kind==='fil'){const m=FIL_BY_ID(r.it.id); if(m) h+='<p class="warnt">'+esc(t3('printWarn')(m.zRatio))+'</p>';}
+  return h;
+}
+function calcInputs(r){
+  const c=S.calc, k=r.k, i=c.in, opt=o=>Object.entries(o).map(([id,label])=>({id,label}));
+  let h='';
+  if(k.sec.length){h+='<div class="lab">'+t3('section')+'</div>'+chips2(k.sec.map(s=>({id:s,label:t3('shapes')[s]})),k.sec.includes(i.shape)?i.shape:k.sec[0],'calc:shape');}
+  if(k.inp.includes('bc')) h+='<div class="lab" style="margin-top:10px">'+t3('inp').bc+'</div>'+chips2(opt(t3('bcO')),i.bc,'calc:bc');
+  h+='<div class="rqgrid">';
+  const sh=k.sec.includes(i.shape)?i.shape:k.sec[0];
+  const dims=k.sec.length?(sh==='rect'?['b','h']:sh==='round'?['d']:['D','t']):[];
+  k.inp.filter(f=>f!=='bc').concat(dims).forEach(f=>{const key=f==='Fa'?'F':f;
+    h+='<label class="rq"><span>'+esc(t3('inp')[f])+'</span>'+numIn('data-calc',key,CIQ[f],i[key],r.errs[f]||r.errs[key])+'</label>';});
+  h+='</div>';
+  if(c.kind==='axial') h+='<div class="lab" style="margin-top:10px">'+t3('inp').K+'</div>'+chips2([1,2,0.7,0.5].map(v=>({id:String(v),label:t3('Ko')[v]})),String(i.K),'calc:K');
+  if(r.errs.shape) h+='<p class="err">'+esc(r.errs.shape)+'</p>';
+  return h;
+}
+function calcOut(r){
+  const c=S.calc, k=r.k;
+  let h='<section class="rank"><h4>'+t3('res')+' · <em>'+esc(r.it.name)+'</em></h4>';
+  if(r.miss.length) return h+'<p class="err">'+esc(t3('err').need+r.miss.map(n=>t3('pv')[n]).join(', '))+'</p></section>';
+  if(!r.out) return h+'<p class="err">'+esc(Object.values(r.errs)[0]||'')+'</p></section>';
+  const o=r.out, fmt=(q,v)=>q==='x'?g3(v):g3(uc(q,v))+(uu(q)?' '+uu(q):'');
+  h+='<div class="tscroll"><table class="ctab"><tbody>'+k.out.filter(([n])=>o[n]!=null&&isFinite(o[n])).map(([n,q])=>{
+    const sfc=/^sf/.test(n)?(o[n]<1?' bad':o[n]<1.5?' warnc':' ok'):'';
+    return '<tr><th scope="row">'+esc(t3('out')[n])+'</th><td class="num'+sfc+'"><span class="ltr">'+(n==='eps'?g3(o[n]*100)+' %':fmt(q,o[n]))+'</span></td></tr>';}).join('')+'</tbody></table></div>';
+  const f=typeof k.fml==='string'?k.fml:k.fml[c.in.bc]+' · '+k.fml2;
+  h+='<p class="fml"><span class="lab">'+t3('fml')+'</span><code class="ltr">'+esc(f)+'</code></p>';
+  h+='<p class="note"><b>'+t3('lims')+'.</b> '+t3('lim')[c.kind]+'</p>';
+  return h+'</section>';
+}
+function updCalc(part){
+  const r=calcRun();
+  const set=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};
+  if(part!=='inputs') set('cprops',calcProps(r));
+  if(part!=='props') set('cinputs',calcInputs(r));
+  set('cout',calcOut(r));
+}
+/* the calculator panels are filled after the view is drawn; inputs keep focus while typing */
+function tabIntoView(){
+  const t=document.querySelector('.tab[aria-selected="true"]'), c=t&&t.closest('.tabs-in'); if(!c||c.scrollWidth<=c.clientWidth) return;
+  const a=c.getBoundingClientRect(), r=t.getBoundingClientRect();
+  if(r.left<a.left) c.scrollLeft-=a.left-r.left+12; else if(r.right>a.right) c.scrollLeft+=r.right-a.right+12;
+}
+const afterRender=()=>{ if(S.tab==='calc') updCalc(); tabIntoView(); };
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.sel){const r=SREQ.find(x=>x.id===el.dataset.sel), v=parseFloat(el.value);
+    S.sel.req[r.id]=el.value===''||!isFinite(v)?null:ui(r.q,v); document.getElementById('selres').innerHTML=selRes();}
+  else if(el.dataset.calc){const f=el.dataset.calc, v=parseFloat(el.value), q=CIQ[f]||'mm';
+    S.calc.in[f]=el.value===''||!isFinite(v)?null:ui(q,v);
+    document.getElementById('cout').innerHTML=calcOut(calcRun());}
+  else if(el.dataset.cov){const n=el.dataset.cov, v=parseFloat(el.value);
+    if(el.value===''||!isFinite(v)) delete S.calc.ov[n]; else S.calc.ov[n]=ui(CPQ[n],v);
+    const r=calcRun(); document.getElementById('cout').innerHTML=calcOut(r);}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='cmat'){S.calc.mat=e.target.value; S.calc.ov={}; updCalc();}
+  if(e.target.dataset&&(e.target.dataset.cov||e.target.dataset.calc)) updCalc(e.target.dataset.cov?'props':'inputs');
+});
+function libAct(a,v){
+  if(a==='units'){S.units=v; try{localStorage.setItem('tb-units',v);}catch(e){} return;}
+  const [ns,key]=a.split(':');
+  if(ns==='sel'){
+    if(key==='fams'){S.sel.fams=v===''?[]:S.sel.fams.includes(v)?S.sel.fams.filter(x=>x!==v):S.sel.fams.concat(v);}
+    else if(key==='cmp'){S.ck=selEval().pass.slice(0,4).map(r=>r.it.key); S.tab='compare'; window.scrollTo({top:0,behavior:'smooth'});}
+    else if(key==='fail') S.sel.fail=!S.sel.fail;
+    else S.sel[key]=v;
+  } else if(ns==='calc'){
+    if(key==='reset') S.calc.ov={};
+    else if(key==='kind') S.calc.kind=v;
+    else if(key==='K') S.calc.in.K=+v;
+    else S.calc.in[key]=v;
+  }
+}
+
 /* ================= render + events ================= */
-const TABS=[['map'],['compare'],['finder'],['data'],['eng']];
-['en','ar'].forEach(l=>{T[l].eyebrow=T2[l].eyebrow;T[l].title=T2[l].title;T[l].sub=T2[l].sub({f:M.length,e:ENG.length});T[l].foot=T[l].foot.concat([T2[l].footX]);});
+const TABS=[['map'],['compare'],['select'],['calc'],['finder'],['data'],['eng']];
+['en','ar'].forEach(l=>{T[l].eyebrow=T2[l].eyebrow;T[l].title=T2[l].title;T[l].sub=T2[l].sub({f:M.length,e:ENG.length});T[l].foot=T[l].foot.concat([T2[l].footX,T3[l].footY]);});
 function applyChrome(){
   const h=document.querySelector('.hd');
   h.querySelector('.eyebrow').textContent=t('eyebrow');
@@ -3165,7 +3800,7 @@ function render(){
   document.getElementById('tabs').innerHTML=TABS.map(([id],i)=>
     '<button class="tab" role="tab" aria-selected="'+(S.tab===id)+'" data-act="tab" data-v="'+id+'">'+t2('tabs')[id]+'</button>').join('');
   document.getElementById('app').innerHTML=
-    S.tab==='map'?vMap():S.tab==='compare'?vCmp():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():vFil();
+    (S.tab==='finder'?'':ubar())+(S.tab==='map'?vMap():S.tab==='compare'?vCmp():S.tab==='select'?vSel():S.tab==='calc'?vCalc():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():vFil()),afterRender();
 }
 document.body.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b) return;
@@ -3188,6 +3823,7 @@ document.body.addEventListener('click',e=>{
   else if(a==='eopen'){const was=S.eopen===v; S.eopen=was?null:v; if(S.tab!=='eng'){S.tab='eng'; S.eopen=v; S.efam='all'; S.eq='';}}
   else if(a==='youload'){const f=document.getElementById('youFile'); if(f) f.click(); return;}
   else if(a==='youclear') setUser([],'');
+  else if(a==='units'||a.startsWith('sel:')||a.startsWith('calc:')) libAct(a,v);
   else if(a==='lang'){setLang(v); return;}
   else S[a]=v;
   render();

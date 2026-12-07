@@ -1,8 +1,8 @@
-/* ================= v2.1 library: property map, universal compare, industrial materials ================= */
+/* ================= v2.2 library: property maps, universal compare, industrial materials ================= */
 const QS=new URLSearchParams(location.search);
 const EMBED=QS.get('embed')==='1';
 if(EMBED) document.body.classList.add('embed');
-const TAB_IDS=['map','compare','finder','data','eng'];
+const TAB_IDS=['map','compare','select','calc','finder','data','eng'];
 Object.assign(S,{tab:TAB_IDS.includes(QS.get('tab'))?QS.get('tab'):'map',
   efam:'all',esort:'spec',eopen:null,eq:'',mprop:'s',mbasis:'yield',morient:'xy',midx:'tie',mhide:[],mq:'',rankAll:false,
   ck:['f:petcf','f:abs','f:pa6cf','e:al6061','e:s235','e:ti64'],cq:'',fq:'',fgroup:'struct'});
@@ -107,10 +107,10 @@ function allItems(){
 /* design strength: yield where a yield exists, else tensile (composites, ceramics, wood, brittle plastics, printed parts) */
 const dStr=it=>it.kind==='eng'?(it.ys??it.uts):it.uts;
 function sVal(it){
-  if(it.kind==='fil') return {v:S.morient==='z'?it.z:it.uts,lo:null};
-  if(it.kind==='you') return {v:it.uts,lo:null};
-  if(S.mbasis==='ult'||it.ys==null) return {v:it.uts,lo:it.utsTyp!=null&&it.utsMin!=null?it.utsMin:null};
-  return {v:it.ys,lo:it.ysTyp!=null&&it.ysMin!=null?it.ysMin:null};
+  if(it.kind==='fil') return S.morient==='z'?{v:it.z,lo:null,t:'est'}:{v:it.uts,lo:null,t:'typ'};
+  if(it.kind==='you') return {v:it.uts,lo:null,t:'meas'};
+  if(S.mbasis==='ult'||it.ys==null) return {v:it.uts,lo:it.utsTyp!=null&&it.utsMin!=null?it.utsMin:null,t:it.utsTyp==null?'min':'typ'};
+  return {v:it.ys,lo:it.ysTyp!=null&&it.ysMin!=null?it.ysMin:null,t:it.ysTyp==null?'min':'typ'};
 }
 const K={s:{tie:1,beam:1.5,panel:2},e:{tie:1,beam:2,panel:3}};
 const idxOf=(v,rho,k)=>Math.pow(v,1/k)/rho;
@@ -120,17 +120,10 @@ function matchQ(it,q){
   return [it.name,it.full,f.en,f.ar].some(x=>sq(x).includes(s));
 }
 const PRESETS={all:[],pvm:['ni','cu','el','cx','ce','wd'],fil:ENG_FAMS.map(f=>f.id).filter(id=>id!=='fil')};
-function plotItems(all,prop,ignoreHidden){
-  return all.filter(it=>ignoreHidden||!S.mhide.includes(it.fam)).map(it=>{
-    if(prop==='e') return it.E>0?{...it,v:it.E,lo:null}:null;
-    const s=sVal(it); return s.v>0?{...it,v:s.v,lo:s.lo}:null;
-  }).filter(Boolean);
-}
-function refFor(items,all,k,prop){
-  const mine=items.filter(i=>i.kind==='you').sort((a,b)=>idxOf(b.v,b.rho,k)-idxOf(a.v,a.rho,k))[0];
-  if(mine) return mine;
-  const al=all.find(i=>i.key==='e:al6061');
-  return {...al,v:prop==='e'?al.E:sVal(al).v};
+/* reference for the index line: your best series, else 6061-T6 (points carry display-unit x and y) */
+function refFor(items,all,k,c){
+  const mine=items.filter(i=>i.kind==='you').sort((a,b)=>idxOf(b.y,b.x,k)-idxOf(a.y,a.x,k))[0];
+  return mine||chartPts(all,c,true).find(i=>i.key==='e:al6061');
 }
 
 /* ---------- log-log chart ---------- */
@@ -146,56 +139,76 @@ function logTicks(r){
   return out;
 }
 const tickTxt=v=>v>=1?String(Math.round(v)):String(+v.toPrecision(1));
-function mark(it,cx,cy,col,big){
-  const s=big?1.35:1, st=' stroke="#08111d" stroke-width=".9"';
+function mark(it,cx,cy,col,big,hollow){
+  const s=big?1.35:1, st=hollow?' fill="#08111d" stroke="'+col+'" stroke-width="1.7"':' fill="'+col+'" stroke="#08111d" stroke-width=".9"';
   if(it.kind==='you'){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=(i%2?3.6:8.5)*s;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}
     return '<path d="'+p+'Z" fill="#fff" stroke="#FFD166" stroke-width="1.8"/>';}
-  if(it.kind==='fil') return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(4.3*s)+'" fill="'+col+'"'+st+'/>';
-  if(METALS.includes(it.fam)){const d=4.4*s;return '<rect x="'+(cx-d)+'" y="'+(cy-d)+'" width="'+2*d+'" height="'+2*d+'" rx="1.5" fill="'+col+'"'+st+'/>';}
-  if(it.fam==='pl'||it.fam==='el'){const d=5.4*s;return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+(cy+d*.8)+' L'+(cx-d)+' '+(cy+d*.8)+' Z" fill="'+col+'"'+st+'/>';}
-  const d=5.6*s; return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+cy+' L'+cx+' '+(cy+d)+' L'+(cx-d)+' '+cy+' Z" fill="'+col+'"'+st+'/>';
+  if(it.kind==='fil') return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(4.3*s)+'"'+st+'/>';
+  if(METALS.includes(it.fam)){const d=4.4*s;return '<rect x="'+(cx-d)+'" y="'+(cy-d)+'" width="'+2*d+'" height="'+2*d+'" rx="1.5"'+st+'/>';}
+  if(it.fam==='pl'||it.fam==='el'){const d=5.4*s;return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+(cy+d*.8)+' L'+(cx-d)+' '+(cy+d*.8)+' Z"'+st+'/>';}
+  const d=5.6*s; return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+cy+' L'+cx+' '+(cy+d)+' L'+(cx-d)+' '+cy+' Z"'+st+'/>';
 }
+/* one chart for every pair of properties: points carry x and y in display units (see chartPts) */
 function mapSvg(items,opt){
   if(!items.length) return '<p class="empty">'+t2('none')+'</p>';
-  const P=opt.prop, k=opt.k, hl=opt.hl, W=760, H=opt.small?400:480, l=64, r=16, tp=18, b=48;
-  const xr=logRange(items.map(i=>i.rho),.07), yr=logRange(items.map(i=>i.v).concat(items.filter(i=>i.lo).map(i=>i.lo)),.1);
-  const X=v=>l+(Math.log10(v)-xr[0])/(xr[1]-xr[0])*(W-l-r), Y=v=>H-b-(Math.log10(v)-yr[0])/(yr[1]-yr[0])*(H-b-tp);
+  const c=opt.c||'sd', d=CHD[c], k=opt.k, hl=opt.hl, W=760, H=opt.small?400:480, l=64, r=16, tp=18, b=48, T=chartTitles(c);
+  const xa=axisOf(items.map(i=>i.x).concat(...items.filter(i=>i.xr).map(i=>i.xr)),!d.xl,.07);
+  const ya=axisOf(items.map(i=>i.y).concat(items.filter(i=>i.lo!=null).map(i=>i.lo)).concat(...items.filter(i=>i.yr).map(i=>i.yr)),!d.yl,.1);
+  const X=v=>l+(xa.f(v)-xa.r[0])/(xa.r[1]-xa.r[0])*(W-l-r), Y=v=>H-b-(ya.f(v)-ya.r[0])/(ya.r[1]-ya.r[0])*(H-b-tp);
+  const inX=v=>v>0||d.xl, inY=v=>v>0||d.yl;
   const rtl=L==='ar'?' style="direction:rtl;unicode-bidi:embed"':'';
-  let s='<svg viewBox="0 0 '+W+' '+H+'" class="amap" role="img" aria-label="'+esc((P==='s'?t2('yS'):t2('yE'))+' · '+t2('xAx'))+'">'+
-    '<defs><clipPath id="pc'+(opt.small?'s':'m')+'"><rect x="'+l+'" y="'+tp+'" width="'+(W-l-r)+'" height="'+(H-b-tp)+'"/></clipPath></defs>';
-  logTicks(xr).forEach(v=>{s+='<line class="gl" x1="'+X(v)+'" y1="'+tp+'" x2="'+X(v)+'" y2="'+(H-b)+'"/><text class="ax" x="'+X(v)+'" y="'+(H-b+15)+'" text-anchor="middle">'+tickTxt(v)+'</text>';});
-  logTicks(yr).forEach(v=>{s+='<line class="gl" x1="'+l+'" y1="'+Y(v)+'" x2="'+(W-r)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(l-7)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+tickTxt(v)+'</text>';});
+  const cid='pc'+(opt.small?'s':'m');
+  let s='<svg viewBox="0 0 '+W+' '+H+'" class="amap" role="img" aria-label="'+esc(T.yt+' · '+T.xt)+'">'+
+    '<defs><clipPath id="'+cid+'"><rect x="'+l+'" y="'+tp+'" width="'+(W-l-r)+'" height="'+(H-b-tp)+'"/></clipPath></defs>';
+  xa.t.forEach(v=>{s+='<line class="gl" x1="'+X(v)+'" y1="'+tp+'" x2="'+X(v)+'" y2="'+(H-b)+'"/><text class="ax" x="'+X(v)+'" y="'+(H-b+15)+'" text-anchor="middle">'+tickTxt(v)+'</text>';});
+  ya.t.forEach(v=>{s+='<line class="gl" x1="'+l+'" y1="'+Y(v)+'" x2="'+(W-r)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(l-7)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+tickTxt(v)+'</text>';});
   /* axes with arrowheads: values grow to the right and upward in both languages */
   s+='<path class="axl" d="M'+l+' '+(H-b)+' H'+(W-r)+' M'+l+' '+(H-b)+' V'+tp+'"/>'+
     '<path class="axh" d="M'+(W-r)+' '+(H-b)+' l-7 -3.5 v7 Z M'+l+' '+tp+' l-3.5 7 h7 Z"/>';
-  s+='<text class="axt" x="'+((l+W-r)/2)+'" y="'+(H-10)+'" text-anchor="middle"'+rtl+'>'+esc(t2('xAx'))+'</text>';
-  s+='<text class="axt" transform="translate(16 '+((tp+H-b)/2)+') rotate(-90)" text-anchor="middle"'+rtl+'>'+esc(P==='s'?t2('yS'):t2('yE'))+'</text>';
-  s+='<g clip-path="url(#pc'+(opt.small?'s':'m')+')">';
-  if(opt.ref){
-    const C=Math.pow(opt.ref.v,1/k)/opt.ref.rho, xs=[Math.pow(10,xr[0]),Math.pow(10,xr[1])], ln=xs.map(rho=>[X(rho),Y(Math.pow(C*rho,k))]);
+  s+='<text class="axt" x="'+((l+W-r)/2)+'" y="'+(H-10)+'" text-anchor="middle"'+rtl+'>'+esc(T.xt)+'</text>';
+  s+='<text class="axt" transform="translate(16 '+((tp+H-b)/2)+') rotate(-90)" text-anchor="middle"'+rtl+'>'+esc(T.yt)+'</text>';
+  s+='<g clip-path="url(#'+cid+')">';
+  if(opt.ref&&d.idx){
+    const C=Math.pow(opt.ref.y,1/k)/opt.ref.x, xs=[Math.pow(10,xa.r[0]),Math.pow(10,xa.r[1])], ln=xs.map(x=>[X(x),Y(Math.pow(C*x,k))]);
     s+='<path class="better" d="M'+ln[0][0]+' '+ln[0][1]+' L'+ln[1][0]+' '+ln[1][1]+' L'+(W-r)+' '+tp+' L'+l+' '+tp+' Z"/>'+
       '<line class="refl" x1="'+ln[0][0]+'" y1="'+ln[0][1]+'" x2="'+ln[1][0]+'" y2="'+ln[1][1]+'"/>';
   }
+  if(d.g==='strain'){ /* constant σ/E: E = σ / (ε·1000) holds in MPa/GPa and in ksi/Msi */
+    [0.001,0.01,0.1].forEach(e=>{const x0=Math.pow(10,xa.r[0]), x1=Math.pow(10,xa.r[1]);
+      s+='<line class="guide" x1="'+X(x0)+'" y1="'+Y(x0/(e*1000))+'" x2="'+X(x1)+'" y2="'+Y(x1/(e*1000))+'"/>';
+      const xl=Math.min(x1,Math.pow(10,ya.r[1])*e*1000)/1.6; if(inX(xl)&&xl>x0) s+='<text class="gtx" x="'+X(xl)+'" y="'+(Y(xl/(e*1000))-5)+'" text-anchor="middle">σ/E = '+(e*100)+'%</text>';});
+  }
+  if(d.g==='hb'){
+    const pts=HBC.map(([hb,ksi])=>[X(hb),Y(uc('MPa',ksi*6.894757))]);
+    s+='<polyline class="guide hbg" points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>';
+    const lp=HBC.find(([hb])=>X(hb)>W*.62)||HBC[HBC.length-1];
+    s+='<text class="gtx" x="'+(X(lp[0])+6)+'" y="'+(Y(uc('MPa',lp[1]*6.894757))+14)+'"'+rtl+'>'+esc(t3('hbLbl'))+'</text>';
+  }
   const rank=it=>it.kind==='you'?4:hl.has(it.key)?3:it.kind==='eng'?2:1;
   const dim=it=>hl.size&&!hl.has(it.key)&&it.kind!=='you';
+  const ytxt=(v,t)=>nv(v)+' '+uu(d.yq)+(t&&t!=='typ'?' ('+t3('vt')[t]+')':'');
   items.slice().sort((a,b)=>(dim(b)-dim(a))||(rank(a)-rank(b))).forEach(it=>{
-    const cx=X(it.rho), cy=Y(it.v), col=famCol(it.fam), big=hl.has(it.key);
-    const sv=it.v, tip=esc(it.name)+'|'+esc(famName(it.fam))+'|'+nv(sv)+(P==='s'?' MPa':' GPa')+(it.lo!=null?' · min '+nv(it.lo):'')+
-      (it.sd!=null?' ± '+nf(it.sd,1)+' · n='+it.n:'')+(it.sb==='flex'&&P==='s'?' · MOR':'')+'|ρ '+nv(it.rho)+' g/cm³'+(it.src?' ('+esc(it.src)+')':'')+'|'+esc(t2('index'))+' '+nv(idxOf(sv,it.rho,k));
+    const cx=X(it.x), cy=Y(it.y), col=famCol(it.fam), big=hl.has(it.key);
+    const tip=esc(it.name)+'|'+esc(famName(it.fam))+'|'+ytxt(it.y,it.ty)+(it.lo!=null?' · min '+nv(it.lo):'')+(it.yr?' · '+nv(it.yr[0])+'–'+nv(it.yr[1]):'')+
+      (it.sd!=null?' ± '+nf(uc('MPa',it.sd),1)+' · n='+it.n:'')+(it.sb==='flex'&&d.y==='s'?' · MOR':'')+
+      '|'+esc(t3('ax')[d.x])+' '+nv(it.x)+' '+uu(d.xq)+(it.tx&&it.tx!=='typ'?' ('+t3('vt')[it.tx]+')':'')+(it.xr?' · '+nv(it.xr[0])+'–'+nv(it.xr[1]):'')+(it.src?' ('+esc(it.src)+')':'')+
+      (d.idx?'|'+esc(t2('index'))+' '+nv(idxOf(it.y,it.x,k)):'');
     const act=it.kind==='fil'?' data-act="open" data-v="'+it.id+'"':it.kind==='eng'?' data-act="eopen" data-v="'+it.id+'"':'';
     s+='<g class="pt'+(dim(it)?' dim':'')+'" data-tip="'+tip+'"'+act+'>';
     if(it.lo!=null) s+='<line class="wh" x1="'+cx+'" y1="'+Y(it.lo)+'" x2="'+cx+'" y2="'+cy+'" stroke="'+col+'"/><line class="wh" x1="'+(cx-3)+'" y1="'+Y(it.lo)+'" x2="'+(cx+3)+'" y2="'+Y(it.lo)+'" stroke="'+col+'"/>';
-    s+=mark(it,cx,cy,col,big)+'<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="transparent"/></g>';
+    if(it.xr&&inX(it.xr[0])) s+='<line class="rgw" x1="'+X(it.xr[0])+'" y1="'+cy+'" x2="'+X(it.xr[1])+'" y2="'+cy+'" stroke="'+col+'"/>';
+    if(it.yr&&inY(it.yr[0])) s+='<line class="rgw" x1="'+cx+'" y1="'+Y(it.yr[0])+'" x2="'+cx+'" y2="'+Y(it.yr[1])+'" stroke="'+col+'"/>';
+    s+=mark(it,cx,cy,col,big,it.hollow)+'<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="transparent"/></g>';
   });
   /* direct labels, most important first; a label that would collide is skipped (hover shows every point) */
   const placed=[], cands=items.filter(it=>opt.hlOnly?(hl.has(it.key)||it.kind==='you'):!dim(it)).sort((a,b)=>rank(b)-rank(a));
   cands.forEach(it=>{
-    const cx=X(it.rho), cy=Y(it.v), w=it.name.length*5.5+4, y=cy+3.5, big=hl.has(it.key)||it.kind==='you';
+    const cx=X(it.x), cy=Y(it.y), w=it.name.length*5.5+4, y=cy+3.5, big=hl.has(it.key)||it.kind==='you';
     for(const side of [1,-1]){
       const x0=side>0?cx+9:cx-9-w, x1=x0+w;
       if(x0<l+2||x1>W-r-2) continue;
       if(placed.some(p=>Math.abs(p.y-y)<11&&x0<p.x1&&p.x0<x1)) continue;
-      if(!big&&items.some(o=>o!==it&&Math.abs(Y(o.v)-cy)<6&&X(o.rho)>x0&&X(o.rho)<x1)) continue;
+      if(!big&&items.some(o=>o!==it&&Math.abs(Y(o.y)-cy)<6&&X(o.x)>x0&&X(o.x)<x1)) continue;
       placed.push({x0,x1,y});
       s+='<text class="'+(it.kind==='you'?'lbl-you':big?'lbl-hl':'lbl')+'" x="'+(side>0?x0:x1)+'" y="'+y+'" text-anchor="'+(side>0?'start':'end')+'">'+esc(it.name)+'</text>';
       break;
@@ -206,38 +219,43 @@ function mapSvg(items,opt){
 
 /* ================= view: property map ================= */
 function mapState(){
-  const all=allItems(), P=S.mprop, items=plotItems(all,P,false), k=K[P][S.midx], q=S.mq.trim();
+  const c=S.mchart, d=CHD[c], all=allItems(), items=chartPts(all,c,false), P=d.idx||null, k=P?K[P][S.midx]:null, q=S.mq.trim();
   const hl=new Set(q?items.filter(i=>matchQ(i,q)).map(i=>i.key):[]);
-  return {all,items,k,hl,ref:refFor(items,all,k,P),P};
+  const shown=all.filter(it=>!S.mhide.includes(it.fam)).length;
+  return {all,items,k,hl,ref:P?refFor(items,all,k,c):null,P,c,d,shown};
+}
+function mapNote(st){
+  if(st.P) return (st.P==='s'?t2('idxHelp'):t2('idxHelpE'))[S.midx]+(st.ref?' '+t2('refLine')(esc(st.ref.name)):'');
+  return t3('chNote')[st.c]+' '+t3('count')(st.items.length,st.shown)+(st.c==='hu'?' <a href="'+HBC_URL+'" target="_blank" rel="noopener">'+t3('hbSrc')+'</a>':'');
 }
 function vMap(){
-  const st=mapState(), P=st.P, opt=arr=>arr.map(([id,label])=>({id,label}));
+  const st=mapState(), d=st.d, opt=arr=>arr.map(([id,label])=>({id,label})), usesS=d.x==='s'||d.y==='s';
   const presetOn=Object.keys(PRESETS).find(p=>PRESETS[p].slice().sort().join()===S.mhide.slice().sort().join());
-  let h='<div class="view"><p class="lede">'+t2('mapLede')+'</p><div class="mctl">'+
-    '<div><div class="lab">'+t2('prop')+'</div>'+chips2(opt([['s',t2('strength')],['e',t2('stiff')]]),P,'mprop')+'</div>'+
-    '<div><div class="lab">'+t2('idx')+'</div>'+chips2(opt([['tie',t2('tie')],['beam',t2('beam')],['panel',t2('panel')]]),S.midx,'midx')+'</div>'+
-    (P==='s'?'<div><div class="lab">'+t2('orient')+'</div>'+chips2(opt([['xy',t2('xy')],['z',t2('z')]]),S.morient,'morient')+'</div>'+
+  let h='<div class="view"><p class="lede">'+t2('mapLede')+'</p>'+
+    '<div class="lab">'+t3('chart')+'</div>'+chips2(Object.keys(CHD).map(id=>({id,label:t3('ch')[id]})),st.c,'mchart')+'<div class="mctl">'+
+    (st.P?'<div><div class="lab">'+t2('idx')+'</div>'+chips2(opt([['tie',t2('tie')],['beam',t2('beam')],['panel',t2('panel')]]),S.midx,'midx')+'</div>':'')+
+    (usesS?'<div><div class="lab">'+t2('orient')+'</div>'+chips2(opt([['xy',t2('xy')],['z',t2('z')]]),S.morient,'morient')+'</div>'+
       '<div><div class="lab">'+t2('basis')+'</div>'+chips2(opt([['yield',t2('yieldB')],['ult',t2('ultB')]]),S.mbasis,'mbasis')+'</div>':'')+
     '</div><div class="lab" style="margin-top:14px">'+t2('show')+'</div>'+
     chips2(Object.keys(PRESETS).map(p=>({id:p,label:t2('presets')[p]})),presetOn||'','preset')+
-    chips2(ENG_FAMS.map(f=>({id:f.id,label:f[L==='ar'?'ar':'en'],c:f.c})).concat(P==='s'?[{id:'you',label:t2('you'),c:'#FFFFFF'}]:[]),
+    chips2(ENG_FAMS.map(f=>({id:f.id,label:f[L==='ar'?'ar':'en'],c:f.c})).concat(st.c==='sd'?[{id:'you',label:t2('you'),c:'#FFFFFF'}]:[]),
       ENG_FAMS.map(f=>f.id).concat(['you']).filter(id=>!S.mhide.includes(id)),'mhide',true)+
     '<div class="sbox"><label class="lab" for="mq">'+t2('find')+'</label><div class="sfield"><input id="mq" type="search" autocomplete="off" value="'+esc(S.mq)+
     '" placeholder="'+esc(t2('findPh'))+'"><span class="scount" id="mqn">'+(S.mq.trim()?t2('matches')(st.hl.size):'')+'</span></div></div>'+
-    '<p class="idxhelp" id="idxhelp">'+(P==='s'?t2('idxHelp'):t2('idxHelpE'))[S.midx]+' '+t2('refLine')(esc(st.ref.name))+'</p>';
-  h+='<div class="mapbox"><div id="mapsvg">'+mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,prop:P})+'</div><div class="mtip" hidden></div></div>';
-  h+=youBlock();
-  h+='<div id="rankbox">'+rankTable(st)+'</div>';
+    '<p class="idxhelp" id="idxhelp">'+mapNote(st)+'</p>';
+  h+='<div class="mapbox"><div id="mapsvg">'+mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,c:st.c})+'</div><div class="mtip" hidden></div></div>'+
+    '<p class="note">'+t3('hollow')+'</p>';
+  if(st.c==='sd') h+=youBlock();
+  if(st.P) h+='<div id="rankbox">'+rankTable(st)+'</div>';
   return h+'</div>';
 }
 function updMap(){
   const st=mapState();
-  document.getElementById('mapsvg').innerHTML=mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,prop:st.P});
-  document.getElementById('rankbox').innerHTML=rankTable(st);
+  document.getElementById('mapsvg').innerHTML=mapSvg(st.items,{hl:st.hl,k:st.k,ref:st.ref,c:st.c});
+  const rb=document.getElementById('rankbox'); if(rb) rb.innerHTML=rankTable(st);
   document.getElementById('mqn').textContent=S.mq.trim()?t2('matches')(st.hl.size):'';
 }
 function youBlock(){
-  if(S.mprop!=='s') return '';
   let h='<div class="youbox"><div class="lab">'+t2('you')+'</div>';
   if(EMBED) h+='<p>'+t2('youEmbed')(USER.filter(u=>u.rho>0).length)+'</p>';
   else h+='<p>'+(USER.length?t2('loaded')(USER.length,USER_FROM):t2('youPublic'))+'</p>'+
@@ -245,7 +263,7 @@ function youBlock(){
     (USER.length?'<button class="chip" data-act="youclear">'+t2('clearMine')+'</button>':'')+
     '<input type="file" id="youFile" accept=".json,application/json" hidden></div>';
   if(USER_NOTE) h+='<p class="warnt">'+USER_NOTE+'</p>';
-  return h+'</div>';
+  return h+'</div>'+youBox();
 }
 function nameBtn(it){
   const n='<bdi>'+esc(it.name)+'</bdi>';
@@ -253,16 +271,17 @@ function nameBtn(it){
     it.kind==='eng'?'<button class="lnk" data-act="eopen" data-v="'+it.id+'">'+n+'</button>':'<b>'+n+'</b>';
 }
 function rankTable(st){
-  const k=st.k, refI=idxOf(st.ref.v,st.ref.rho,k), P=st.P;
-  const rows=st.items.map(i=>({...i,ix:idxOf(i.v,i.rho,k)})).sort((a,b)=>b.ix-a.ix);
+  if(!st.ref) return '';
+  const k=st.k, refI=idxOf(st.ref.y,st.ref.x,k), P=st.P, d=st.d;
+  const rows=st.items.map(i=>({...i,ix:idxOf(i.y,i.x,k)})).sort((a,b)=>b.ix-a.ix);
   const top=S.rankAll?rows:rows.slice(0,20), extra=S.rankAll?[]:rows.slice(20).filter(r=>r.kind==='you'||st.hl.has(r.key));
   const tr=r=>'<tr class="'+(r.kind==='you'?'me':'')+(r.key===st.ref.key?' ref':'')+(st.hl.has(r.key)?' hit':'')+'"><td class="num">'+(rows.indexOf(r)+1)+'</td>'+
     '<td><span class="sw" style="background:'+famCol(r.fam)+'"></span>'+nameBtn(r)+'</td><td class="grp">'+esc(famName(r.fam))+'</td>'+
-    '<td class="num">'+nv(r.v)+'</td><td class="num">'+nv(r.rho)+'</td><td class="num">'+nv(r.ix)+'</td><td class="num">'+nf(r.ix/refI*100)+'%</td></tr>';
+    '<td class="num">'+nv(r.y)+vtb(r.ty)+'</td><td class="num">'+nv(r.x)+'</td><td class="num">'+nv(r.ix)+'</td><td class="num">'+nf(r.ix/refI*100)+'%</td></tr>';
   return '<section class="rank"><div class="rank-h"><h4>'+t2('rankT')+' · <em>'+(P==='s'?{tie:'σ/ρ',beam:'σ^(2/3)/ρ',panel:'σ^(1/2)/ρ'}:{tie:'E/ρ',beam:'E^(1/2)/ρ',panel:'E^(1/3)/ρ'})[S.midx]+'</em></h4>'+
     '<button class="chip" data-act="rankall">'+(S.rankAll?t2('showTop'):t2('showAll')(rows.length))+'</button></div>'+
-    '<div class="tscroll"><table><thead><tr><th class="num">#</th><th>'+t2('mat')+'</th><th>'+t2('grp')+'</th><th class="num">'+(P==='s'?'σ MPa':'E GPa')+
-    '</th><th class="num">ρ</th><th class="num">'+t2('index')+'</th><th class="num">'+t2('vsRef')+'</th></tr></thead><tbody>'+
+    '<div class="tscroll"><table><thead><tr><th class="num">#</th><th>'+t2('mat')+'</th><th>'+t2('grp')+'</th><th class="num">'+(P==='s'?'σ ':'E ')+uu(d.yq)+
+    '</th><th class="num">ρ '+uu('rho')+'</th><th class="num">'+t2('index')+'</th><th class="num">'+t2('vsRef')+'</th></tr></thead><tbody>'+
     top.map(tr).join('')+(extra.length?'<tr class="gap"><td colspan="7">…</td></tr>'+extra.map(tr).join(''):'')+'</tbody></table></div></section>';
 }
 
@@ -287,9 +306,9 @@ function vCmp(){
     '<button class="pbtn" data-act="cmprm" data-v="'+it.key+'" title="'+esc(t2('rm'))+'" aria-label="'+esc(t2('rm'))+'">×</button></span>').join('')+
     (sel.length?'<button class="chip" data-act="cmpclear">'+t2('clearAll')+'</button>':'')+'</div>';
   if(!sel.length) return h+'<div class="empty">'+t2('cmpEmpty')+'</div></div>';
-  h+=cmpTable(sel)+cmpBars(sel);
-  const pts=plotItems(all,'s',true), ref=pts.find(p=>p.key===sel[0].key);
-  h+='<section class="chart"><h4>'+t2('mapT')+' <em>σ/ρ</em></h4><div class="mapbox">'+mapSvg(pts,{hl:new Set(S.ck),k:1,ref,prop:'s',small:true,hlOnly:true})+'<div class="mtip" hidden></div></div></section>';
+  h+=cmpTable(sel)+cmpProps(sel)+(sel.length>=2?cmpRadar(sel):'')+cmpBars(sel);
+  const pts=chartPts(all,'sd',true), ref=pts.find(p=>p.key===sel[0].key);
+  h+='<section class="chart"><h4>'+t2('mapT')+' <em>σ/ρ</em></h4><div class="mapbox">'+mapSvg(pts,{hl:new Set(S.ck),k:1,ref,c:'sd',small:true,hlOnly:true})+'<div class="mtip" hidden></div></div></section>';
   return h+'</div>';
 }
 function cmpTable(sel){
@@ -297,31 +316,32 @@ function cmpTable(sel){
   const mass=(it,k)=>{const s=dStr(it); return s>0&&rS>0?idxOf(rS,ref.rho,k)/idxOf(s,it.rho,k)*100:null;};
   const massE=it=>it.E>0&&ref.E>0?(Math.cbrt(ref.E)/ref.rho)/(Math.cbrt(it.E)/it.rho)*100:null;
   const pc=v=>v==null?'<td class="num">—</td>':'<td class="num '+(v<97?'good':v>103?'bad':'')+'">'+nf(v)+'%</td>';
-  let h='<section class="rank"><h4>'+t2('cTable')+'</h4><div class="tscroll"><table class="ctable"><thead><tr><th colspan="9"></th><th class="mh mg" colspan="4">'+t2('cMass')+'</th></tr><tr><th>'+t2('mat')+'</th><th class="num">ρ<small>g/cm³</small></th>'+
-    '<th class="num">'+t2('colTensile')+'<small>MPa</small></th><th class="num">Z<small>'+t2('colZ')+'</small></th><th class="num">'+t2('colYield')+'<small>MPa</small></th>'+
-    '<th class="num">E<small>GPa</small></th><th class="num">'+t2('colElong')+'<small>%</small></th><th class="num">σ/ρ<small>kN·m/kg</small></th><th class="num">E/ρ<small>MN·m/kg</small></th>'+
+  let h='<section class="rank"><h4>'+t2('cTable')+'</h4><div class="tscroll"><table class="ctable"><thead><tr><th colspan="9"></th><th class="mh mg" colspan="4">'+t2('cMass')+'</th></tr><tr><th>'+t2('mat')+'</th><th class="num">ρ<small>'+uu('rho')+'</small></th>'+
+    '<th class="num">'+t2('colTensile')+'<small class="ltr">'+uu('MPa')+'</small></th><th class="num">Z<small>'+(S.units==='imp'?uu('MPa'):t2('colZ'))+'</small></th><th class="num">'+t2('colYield')+'<small>'+uu('MPa')+'</small></th>'+
+    '<th class="num">E<small>'+uu('GPa')+'</small></th><th class="num">'+t2('colElong')+'<small>%</small></th><th class="num">σ/ρ<small>'+uu('sr')+'</small></th><th class="num">E/ρ<small>'+uu('er')+'</small></th>'+
     '<th class="num mh">'+t2('mTie')+'</th><th class="num mh">'+t2('mBeam')+'</th><th class="num mh">'+t2('mPanel')+'</th><th class="num mh">'+t2('mPanelE')+'</th></tr></thead><tbody>';
   sel.forEach((it,i)=>{const s=dStr(it);
     h+='<tr'+(i?'':' class="ref"')+'><td><span class="sw" style="background:'+famCol(it.fam)+'"></span>'+nameBtn(it)+'<small class="grp">'+esc(famName(it.fam))+'</small></td>'+
-      '<td class="num">'+nv(it.rho)+'</td><td class="num">'+nv(it.uts)+(it.sb==='flex'?'<sup>MOR</sup>':'')+'</td><td class="num">'+(it.z?nv(it.z):'—')+'</td>'+
-      '<td class="num">'+(it.kind==='eng'&&it.ys!=null?nv(it.ys):'—')+'</td><td class="num">'+nv(it.E)+'</td><td class="num">'+(it.elong!=null?nf(it.elong,it.elong<10?1:0):'—')+'</td>'+
-      '<td class="num">'+nv(s/it.rho)+'</td><td class="num">'+(it.E?nv(it.E/it.rho):'—')+'</td>'+pc(mass(it,1))+pc(mass(it,1.5))+pc(mass(it,2))+pc(massE(it))+'</tr>';});
+      '<td class="num">'+fu('rho',it.rho)+(it.kind==='you'?vtb('est'):'')+'</td><td class="num">'+fu('MPa',it.uts)+(it.sb==='flex'?'<sup>MOR</sup>':'')+(it.kind==='you'?vtb('meas'):it.kind==='eng'&&it.utsTyp==null?vtb('min'):'')+'</td>'+
+      '<td class="num">'+(it.z?'≈'+fu('MPa',it.z):'—')+'</td>'+
+      '<td class="num">'+(it.kind==='eng'&&it.ys!=null?fu('MPa',it.ys)+(it.ysTyp==null?vtb('min'):''):'—')+'</td><td class="num">'+fu('GPa',it.E)+'</td><td class="num">'+(it.elong!=null?nf(it.elong,it.elong<10?1:0):'—')+'</td>'+
+      '<td class="num">'+fu('sr',s/it.rho)+'</td><td class="num">'+(it.E?fu('er',it.E/it.rho):'—')+'</td>'+pc(mass(it,1))+pc(mass(it,1.5))+pc(mass(it,2))+pc(massE(it))+'</tr>';});
   return h+'</tbody></table></div><p class="note"><b>'+t2('cMass')+'.</b> '+t2('massNote')+'</p></section>';
 }
 function cmpBars(sel){
-  const sec=(title,unit,f,ghost)=>{
+  const sec=(title,q,f,ghost,note)=>{
     const vals=sel.map(it=>({it,v:f(it),g:ghost?ghost(it):null})).filter(x=>x.v>0);
     if(!vals.length) return '';
     const max=Math.max(...vals.map(x=>Math.max(x.v,x.g||0)));
-    return '<section class="chart"><h4>'+title+' <em>'+unit+'</em></h4>'+vals.map(({it,v,g})=>{const col=famCol(it.fam);
-      return '<div class="cbar"><div class="cbar-h"><span class="cbar-l"><bdi>'+esc(it.name)+'</bdi></span><span class="cbar-v">'+nv(g||v)+(g?' <small>Z '+nv(v)+'</small>':'')+'</span></div>'+
+    return '<section class="chart"><h4>'+title+' <em>'+(note||uu(q))+'</em></h4>'+vals.map(({it,v,g})=>{const col=famCol(it.fam);
+      return '<div class="cbar"><div class="cbar-h"><span class="cbar-l"><bdi>'+esc(it.name)+'</bdi></span><span class="cbar-v">'+fu(q,g||v)+(g?' <small>Z '+fu(q,v)+'</small>':'')+'</span></div>'+
         '<div class="trk">'+(g?'<div class="cf ghost" style="width:'+(g/max*100)+'%;background:'+col+'"></div>':'')+'<div class="cf" style="width:'+Math.max(1,v/max*100)+'%;background:'+col+'"></div></div></div>';}).join('')+'</section>';
   };
-  return sec(t2('bDens'),'g/cm³',it=>it.rho)+
-    sec(t2('bStr'),t2('bStrN'),it=>it.kind==='fil'?it.z:dStr(it),it=>it.kind==='fil'?it.uts:null)+
+  return sec(t2('bDens'),'rho',it=>it.rho)+
+    sec(t2('bStr'),'MPa',it=>it.kind==='fil'?it.z:dStr(it),it=>it.kind==='fil'?it.uts:null,uu('MPa')+' · '+t2('bStrN').replace(/^MPa · |^ميجاباسكال · /,''))+
     sec(t2('bE'),'GPa',it=>it.E)+
-    sec(t2('bSR'),'kN·m/kg',it=>dStr(it)/it.rho)+
-    sec(t2('bER'),'MN·m/kg',it=>it.E?it.E/it.rho:0);
+    sec(t2('bSR'),'sr',it=>dStr(it)/it.rho)+
+    sec(t2('bER'),'er',it=>it.E?it.E/it.rho:0);
 }
 
 /* ================= view: filaments (data + structure classes, merged) ================= */
@@ -376,20 +396,21 @@ function engList(){
 function engCard(e){
   const f=famOf(e.fam), open=S.eopen===e.id, al=ENG.find(x=>x.id==='al6061'), sr=eS(e)/e.rho, alsr=eS(al)/al.rho;
   const R=(k,v,n)=>'<div class="sr"><span class="sk">'+k+'</span><span class="sv"><span class="ltr">'+v+'</span></span><span class="sn">'+n+'</span></div>';
-  const pair=(a,b)=>(a==null&&b==null)?'—':nv(a)+' / '+(b==null?(e.sb==='flex'||!e.ys?t2('noYield'):'—'):nv(b))+' MPa';
+  const pair=(a,b)=>(a==null&&b==null)?'—':fu('MPa',a)+' / '+(b==null?(e.sb==='flex'||!e.ys?t2('noYield'):'—'):fu('MPa',b))+' '+uu('MPa');
   let h='<div class="card" id="eng-'+e.id+'"><button class="card-t" data-act="eopen" data-v="'+e.id+'" aria-expanded="'+open+'"><div>'+
     '<div class="card-n" style="color:'+f.c+'"><span class="ltr">'+esc(e.name)+'</span></div>'+
     '<div class="card-f"><span class="ltr">'+esc(e.form)+'</span></div>'+
     '<div class="tgs"><span class="tg" style="color:'+f.c+';border-color:'+f.c+'">'+esc(famName(e.fam))+'</span>'+
-    '<span class="tg"><span class="ltr">σ/ρ '+nf(sr)+'</span></span><span class="tg"><span class="ltr">ρ '+nv(e.rho)+'</span></span></div></div><span class="crt">'+(open?'−':'+')+'</span></button>';
+    '<span class="tg"><span class="ltr">σ/ρ '+fu('sr',sr)+'</span></span><span class="tg"><span class="ltr">ρ '+fu('rho',e.rho)+'</span></span></div></div><span class="crt">'+(open?'−':'+')+'</span></button>';
   if(!open) return h+'</div>';
   h+='<div class="card-b"><div class="spec">'+
-    (e.sb==='flex'?R(t2('flexB'),nv(e.uts)+' MPa',t2('flexNote')):
+    (e.sb==='flex'?R(t2('flexB'),fuu('MPa',e.uts),t2('flexNote')):
      R(t2('specMin')+' · '+t2('uts')+' / '+t2('ys'),pair(e.utsMin,e.ysMin),'<span class="ltr">'+esc(e.std)+'</span>')+
      R(t2('typical')+' · '+t2('uts')+' / '+t2('ys'),pair(e.uts,e.ys),''))+
-    R(t2('E'),nv(e.E)+' GPa','')+R(t2('dens'),nv(e.rho)+' g/cm³','')+
+    R(t2('E'),fuu('GPa',e.E),'')+R(t2('dens'),fuu('rho',e.rho),'')+
     R(t2('elong'),e.elong==null?'—':e.elong+'%','')+
-    R(t2('sr'),nf(sr),t2('srN')+' · '+nf(sr/alsr*100)+'% '+t2('vs6061'))+'</div>';
+    R(t2('sr'),fuu('sr',sr),t2('srN')+' · '+nf(sr/alsr*100)+'% '+t2('vs6061'))+'</div>';
+  h+=engXBlock(e);
   h+='<div class="pc"><div><div class="lab lab-p">'+t('strengths')+'</div><ul>'+engAr(e,'p').map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>'+
     '<div><div class="lab lab-c">'+t('weaknesses')+'</div><ul>'+engAr(e,'c').map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div></div>';
   h+='<div class="tags"><div class="tl"><b>'+t2('goodFor')+'</b>'+engAr(e,'u').map(u=>'<em>'+esc(u)+'</em>').join('')+'</div></div>';
@@ -398,6 +419,18 @@ function engCard(e){
   h+='<div class="blk"><div class="lab">'+t2('sources')+'<span class="conf c-'+e.conf+'">'+arOpt(e.conf)+' '+t('conf')+'</span></div>'+
     e.src.map(s=>'<div class="br"><div class="br-v ltr">'+(SRC_URL[s]?'<a href="'+SRC_URL[s]+'" target="_blank" rel="noopener">'+esc(SRC[s])+'</a>':esc(SRC[s]))+'</div></div>').join('')+'</div>';
   return h+'</div></div>';
+}
+/* extra properties on an industrial card: every value with its type and its own source link */
+function engXBlock(e){
+  const it={kind:'eng',id:e.id,E:e.E}, pn=t3('pn');
+  const rows=XROWS.filter(([f])=>!['dens','uts','ys','z','E','elong','hdt'].includes(f)).concat([['hdt18','C']]).map(([f,q])=>{
+    const x=xv(it,f); if(!x) return '';
+    const val=x.v==null?'':(f==='nu'?String(+nf(x.v,3)):x.t==='est'?fuu(q,x.v):fz(q,x.v)+(uu(q)?' '+uu(q):''));
+    const rg=x.r?(x.v==null?'<span class="ltr">'+esc(rngTxt(q,x.r))+' '+uu(q)+'</span>':' <small class="rg ltr">('+esc(rngTxt(q,x.r))+')</small>'):'';
+    const src=x.s!=null&&XSRC[x.s]?(XSRC[x.s].u?'<a href="'+esc(XSRC[x.s].u)+'" target="_blank" rel="noopener">'+esc(XSRC[x.s].l)+'</a>':esc(XSRC[x.s].l)):esc(x.why||'');
+    return '<div class="sr"><span class="sk">'+esc(pn[f])+'</span><span class="sv"><span class="ltr">'+(x.t==='est'?'≈':'')+val+'</span>'+rg+vtb(x.t)+'</span><span class="sn ltr">'+src+'</span></div>';
+  }).join('');
+  return rows?'<div class="blk"><div class="lab">'+t3('engX')+'</div><div class="spec">'+rows+'</div>'+(xv(it,'fat')?'<p class="note">'+t3('fatNote')+'</p>':'')+'</div>':'';
 }
 
 /* ================= your results: from the Bench (embed) or a backup file (public page) ================= */
@@ -422,7 +455,7 @@ function seriesFromBackup(data){
   return [...groups.values()].map(({r,v})=>{
     const n=v.length, mean=v.reduce((a,b)=>a+b,0)/n, sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):null, d=libDensity(r.materialType);
     return {label:[r.brand,r.materialType,r.color].filter(Boolean).join(' ')+(r.orientation?' · '+r.orientation:''),material:r.materialType,
-      orientation:r.orientation,mean,sd,n,rho:d?.rho??null,rhoSource:d?.source??null};
+      orientation:r.orientation,mean,sd,n,values:v,rho:d?.rho??null,rhoSource:d?.source??null};
   });
 }
 function setUser(list,from){

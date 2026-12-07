@@ -81,3 +81,11 @@ References: Shimadzu Trapezium X (navy readout tiles, white graph), Instron Blue
 | `--rec-key` | (existing) | | End key, Recording tile |
 | `--plot-bg` | #fff | `--scope` | plot background on screen |
 Screen trace colors: dark scope starts with #5ab4ff then #ffc21a; light screen uses `lightScreenColors` (blue first). Paper colors are unchanged.
+
+## v1.9.2 library additions
+- **Value tags** after a number say what kind of value it is: `min` (specification minimum, #7CC0FF), `est` (estimate or derived, #FBBF24), `test` (your measurement, white), `yours` (a value typed into a calculator, #F472B6), `MOR`/`HDT` (basis notes, dim). Typical values carry no tag. Estimates are also prefixed with ≈ and set in italics in tables.
+- **Charts**: one renderer for every pair of properties (log or linear axes). Hollow markers are estimates (printed Z strength) or HDT used as a temperature limit; thin bars show a published range; whiskers on metals run from the specification minimum to the typical value. Guides are dashed grey; the steel hardness curve is amber.
+- **Radar**: family colours when every selected material is from a different group, otherwise the eight-colour series palette; always with a legend.
+- **Units switch**: an end-aligned row above every library view except the Finder; it is visible in the embedded library too. Units inside Arabic text are isolated (`.ltr`, or U+2066/U+2069 in SVG) so "(°C)" does not flip.
+- **Forms** (Selection, Calculators): number fields with the unit beside them, red border and message for invalid input; safety factors are green from 1.5, amber from 1 to 1.5 and red below 1.
+

@@ -1,11 +1,11 @@
 """Build library.html from the Filament Spec Index plus the v2 additions.
 Every patch asserts that its anchor exists exactly once, so a changed source fails loudly."""
-import re, base64, pathlib
+import re, base64, pathlib, xdata
 here = pathlib.Path(__file__).parent
 src = (here / 'spec.html').read_text(encoding='utf-8')
 new = (here / 'newfil.js').read_text(encoding='utf-8')
 eng = (here / 'eng.js').read_text(encoding='utf-8') + '\n' + (here / 'eng2.js').read_text(encoding='utf-8')
-ext = (here / 'libext.js').read_text(encoding='utf-8')
+ext = (here / 'libext.js').read_text(encoding='utf-8') + '\n' + (here / 'libext2.js').read_text(encoding='utf-8')
 css = (here / 'lib.css').read_text(encoding='utf-8')
 
 parts = dict(re.findall(r'//@@(\w+)\n(.*?)(?=//@@|\Z)', new, re.S))
@@ -53,6 +53,9 @@ h = once(h, 'const EXT = {\n', 'const EXT = {\n' + parts['EXT'])
 h = once(h, 'const SAFETY={\n', 'const SAFETY={\n' + parts['SAFETY'])
 h = once(h, 'const AR_M={\n', 'const AR_M={\n' + parts['AR_M'])
 h = once(h, 'const AR_X={\n', 'const AR_X={\n' + parts['AR_X'])
+# sourced extra properties, with build-time validation of all library data (stops the build on failure)
+xjs, xstats = xdata.build(h)
+print('data check passed:', xstats)
 # PAHT-CF and PA12-CF are now separate entries
 h = once(h, 'name: "PAHT-CF / PA12-CF"', 'name: "PAHT-CF"')
 h = once(h, '      { b: "Polymaker", p: "Fiberon PA12-CF10", v: "77.4 MPa · HDT 131 °C", m: "ISO 527, annealed" },\n', '')
@@ -72,19 +75,30 @@ h = once(h, "if(m.dry==='Required') warns.push(",
 h = once(h, "m.id==='tpu'?t('flexNote')", "m.fam==='Flexible'?t('flexNote')")
 h = once(h, "R(SP[3],m.impact+' kJ/m²',SN[3])", "R(SP[3],m.impact==null?'n/a':m.impact+' kJ/m²',SN[3])")
 h = once(h, "R(SP[0],m.tensile+' MPa',SN[0]+' '+m.tLo+'–'+m.tHi)", "R(SP[0],m.tensile+' MPa',m.tLo===m.tHi?'':SN[0]+' '+m.tLo+'–'+m.tHi)")
+# filament cards follow the unit switch (values stay SI in the data); Z is an estimate
+h = once(h, "R(SP[0],m.tensile+' MPa',m.tLo===m.tHi?'':SN[0]+' '+m.tLo+'–'+m.tHi)",
+         "R(SP[0],fuu('MPa',m.tensile),m.tLo===m.tHi?'':SN[0]+' '+fu('MPa',m.tLo)+'–'+fu('MPa',m.tHi))")
+h = once(h, "R(SP[1],'≈'+Math.round(m.tensile*m.zRatio)+' MPa',", "R(SP[1],'≈'+fuu('MPa',m.tensile*m.zRatio)+vtb('est'),")
+h = once(h, "R(SP[2],m.modulus+' MPa',", "R(SP[2],fuu('MPa',m.modulus),")
+h = once(h, "R(SP[5],m.tg+' °C',SN[5])", "R(SP[5],fuu('C',m.tg),SN[5])")
+h = once(h, "R(SP[6],m.tm?m.tm+' °C':t('noTm')", "R(SP[6],m.tm?fuu('C',m.tm):t('noTm')")
+h = once(h, "R(SP[7],m.hdt?m.hdt+' °C':'n/a',SN[7])", "R(SP[7],m.hdt?fuu('C',m.hdt):'n/a',SN[7])")
+h = once(h, "R(SP[8],m.density+' g/cm³',SN[8])", "R(SP[8],fuu('rho',m.density),SN[8])")
+h = once(h, "'<span><b>'+PR[0]+'</b>'+m.nozzle[0]+'–'+m.nozzle[1]+' °C</span>'", "'<span><b>'+PR[0]+'</b>'+fu('C',m.nozzle[0])+'–'+fu('C',m.nozzle[1])+' '+uu('C')+'</span>'")
+h = once(h, "'<span><b>'+PR[1]+'</b>'+m.bed[0]+'–'+m.bed[1]+' °C</span>'", "'<span><b>'+PR[1]+'</b>'+fu('C',m.bed[0])+'–'+fu('C',m.bed[1])+' '+uu('C')+'</span>'")
 # every filament card can be sent to the universal comparison
 h = once(h, "  h+='<p class=\"verdict\">'+esc(mf(m,'n'))+'</p>';",
          "  h+='<p class=\"verdict\">'+esc(mf(m,'n'))+'</p>';\n  h+='<div class=\"cardact\"><button class=\"chip\" data-act=\"cmpadd\" data-v=\"f:'+m.id+'\">'+t2('addCmp')+'</button></div>';")
 # --- engineering data + new views, before render ---
 h = once(h, '/* ================= render + events ================= */',
-         eng + '\n' + ext + '\n/* ================= render + events ================= */')
+         eng + '\n' + xjs + ext + '\n/* ================= render + events ================= */')
 h = once(h, "const TABS=[['finder','Finder'],['classes','Classes'],['compare','Compare'],['data','Data']];",
-         "const TABS=[['map'],['compare'],['finder'],['data'],['eng']];\n"
-         "['en','ar'].forEach(l=>{T[l].eyebrow=T2[l].eyebrow;T[l].title=T2[l].title;T[l].sub=T2[l].sub({f:M.length,e:ENG.length});T[l].foot=T[l].foot.concat([T2[l].footX]);});")
+         "const TABS=[['map'],['compare'],['select'],['calc'],['finder'],['data'],['eng']];\n"
+         "['en','ar'].forEach(l=>{T[l].eyebrow=T2[l].eyebrow;T[l].title=T2[l].title;T[l].sub=T2[l].sub({f:M.length,e:ENG.length});T[l].foot=T[l].foot.concat([T2[l].footX,T3[l].footY]);});")
 h = once(h, "'\">'+t('tabs')[i]+'</button>'", "'\">'+t2('tabs')[id]+'</button>'")
 h = once(h, "function render(){\n", "function render(){\n  document.body.dataset.tab=S.tab;\n")
 h = once(h, "S.tab==='finder'?vFinder():S.tab==='classes'?vClasses():S.tab==='compare'?vCompare():vData()",
-         "S.tab==='map'?vMap():S.tab==='compare'?vCmp():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():vFil()")
+         "(S.tab==='finder'?'':ubar())+(S.tab==='map'?vMap():S.tab==='compare'?vCmp():S.tab==='select'?vSel():S.tab==='calc'?vCalc():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():vFil()),afterRender()")
 h = once(h, "if(S.tab!=='data'){S.tab='data'; S.open=v; S.struct='All'; S.fiber='All';}",
          "if(S.tab!=='data'){S.tab='data'; S.open=v; S.struct='All'; S.fiber='All'; S.fq='';}")
 h = once(h, "  else if(a==='lang'){setLang(v); return;}",
@@ -98,6 +112,7 @@ h = once(h, "  else if(a==='lang'){setLang(v); return;}",
          "  else if(a==='eopen'){const was=S.eopen===v; S.eopen=was?null:v; if(S.tab!=='eng'){S.tab='eng'; S.eopen=v; S.efam='all'; S.eq='';}}\n"
          "  else if(a==='youload'){const f=document.getElementById('youFile'); if(f) f.click(); return;}\n"
          "  else if(a==='youclear') setUser([],'');\n"
+         "  else if(a==='units'||a.startsWith('sel:')||a.startsWith('calc:')) libAct(a,v);\n"
          "  else if(a==='lang'){setLang(v); return;}")
 h = once(h, "  if(a==='open'&&S.open){",
          "  if(a==='eopen'&&S.eopen){requestAnimationFrame(()=>{const el=document.getElementById('eng-'+S.eopen); if(el) el.scrollIntoView({block:'center',behavior:'smooth'});});}\n"
