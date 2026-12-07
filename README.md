@@ -81,6 +81,8 @@ Results stay in the browser and in `TensileBench_Data/` beside the launcher, wit
 | `tools/library/` | Builds the materials library: `python3 tools/library/build_lib.py`, then copy `tools/library/library.html` to `library.html` and `docs/library.html` |
 | `tools/bench/v2/` | Applies the v2.0 layer (palette, icons, equation cards, Arabic) to the v1.9.3 page: `git show 78942e1:TensileBench.html > base.html` then `python3 tools/bench/v2/build_bench.py base.html TensileBench.html` |
 | `tools/i18n/` | The language layer shared by the bench and the website |
+| `tools/library/FILAMENT_SPEC_INDEX.md` | The original Filament Spec Index notes; this repository was the Filament Spec Index before it became Tensile Bench |
+| `.github/ISSUE_TEMPLATE/` | Issue forms for data corrections and measured test data |
 | `DESIGN.md` | Design tokens and layout rules |
 
 ## Limits
