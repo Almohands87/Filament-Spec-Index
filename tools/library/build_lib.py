@@ -5,8 +5,8 @@ here = pathlib.Path(__file__).parent
 src = (here / 'spec.html').read_text(encoding='utf-8')
 new = (here / 'newfil.js').read_text(encoding='utf-8')
 eng = (here / 'eng.js').read_text(encoding='utf-8') + '\n' + (here / 'eng2.js').read_text(encoding='utf-8')
-ext = (here / 'libext.js').read_text(encoding='utf-8') + '\n' + (here / 'libext2.js').read_text(encoding='utf-8')
-css = (here / 'lib.css').read_text(encoding='utf-8')
+ext = (here / 'eqviz.js').read_text(encoding='utf-8') + '\n' + (here / 'libext.js').read_text(encoding='utf-8') + '\n' + (here / 'libext2.js').read_text(encoding='utf-8')
+css = (here / 'lib.css').read_text(encoding='utf-8') + '\n' + (here / 'eqviz.css').read_text(encoding='utf-8')
 
 parts = dict(re.findall(r'//@@(\w+)\n(.*?)(?=//@@|\Z)', new, re.S))
 assert set(parts) == {'M', 'EXT', 'SAFETY', 'AR_M', 'AR_X'}, parts.keys()

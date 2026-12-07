@@ -481,10 +481,22 @@ function calcOut(r){
     const sfc=/^sf/.test(n)?(o[n]<1?' bad':o[n]<1.5?' warnc':' ok'):'';
     return '<tr><th scope="row">'+esc(t3('out')[n])+'</th><td class="num'+sfc+'"><span class="ltr">'+(n==='eps'?g3(o[n]*100)+' %':fmt(q,o[n]))+'</span></td></tr>';}).join('')+'</tbody></table></div>';
   const f=typeof k.fml==='string'?k.fml:k.fml[c.in.bc]+' · '+k.fml2;
-  h+='<p class="fml"><span class="lab">'+t3('fml')+'</span><code class="ltr">'+esc(f)+'</code></p>';
+  h=h.replace('<div class="tscroll">',calcFig(r)+'<div class="tscroll">');
+  h+='<div class="fml"><span class="lab">'+t3('fml')+'</span><p class="fx ltr">'+fmlHtml(f)+'</p></div>';
   h+='<p class="note"><b>'+t3('lims')+'.</b> '+t3('lim')[c.kind]+'</p>';
   return h+'</section>';
 }
+/* the load case drawn as in the bench's equations tab (eqviz.js): green inputs, yellow results */
+function calcFig(r){
+  const c=S.calc, i=c.in, k=c.kind;
+  const lb=L==='ar'?{total:'F (الإجمالي)',free:'حر',restrained:'مقيد',comp:'ضغط',here:'σ = σ_y أعلى القضيب'}:null;
+  const f=k==='axial'?EV.axial(i.F<0)+(i.F<0?EV.buckling(+i.K):''):k==='beam'?EV.beam(i.bc,false,lb):k==='torsion'?EV.torsion():
+    k==='thermal'?EV.thermal(lb):k==='specific'?EV.hang(lb):EV.combined();
+  const sh=r.k.sec.length?(r.k.sec.includes(i.shape)?i.shape:r.k.sec[0]):null;
+  return '<div class="cfigs"><div class="cfig">'+f+'</div>'+(sh?'<div class="cfig">'+EV.sections(sh)+'</div>':'')+'</div>';
+}
+/* formulas as math: X_ab → subscript, one relation per line */
+const fmlHtml=f=>f.split(' · ').map(x=>esc(x).replace(/_([A-Za-z0-9]+)/g,'<sub>$1</sub>')).join('<br>');
 function updCalc(part){
   const r=calcRun();
   const set=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html;};

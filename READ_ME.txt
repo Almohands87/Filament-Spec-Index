@@ -1,5 +1,20 @@
-Tensile Bench v1.9.2
+Tensile Bench v1.9.3
 ====================
+
+What is new in v1.9.3
+- Calibration and equations tab redrawn: every equation has a diagram,
+  the formula, its symbols and a worked example from your own PETG-CF
+  pulls of 2 Dec 2026. It runs from the load cell to the report (tare,
+  counts to force, calibration factor, zero band, area and stress,
+  sampling rate, peak and pull clock, auto-stop, aligned time, average
+  curves), then a series (mean, SD, CV, XY against Z, strength per
+  weight), then the library calculators (sections, axial and buckling,
+  four beam cases, torsion, thermal, breaking length, tension + torsion).
+  The wiring and calibration steps are drawn as well.
+- Colours as on the landing page: navy panels, green for what you set or
+  measure, yellow for what is calculated, blue for recorded traces.
+- Library -> Calculators draws the active load case and cross-section
+  with the same diagrams and shows the formulas as maths.
 
 What is new in v1.9.2
 - Selection tab in the library: enter the minimum design strength,

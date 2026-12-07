@@ -9,6 +9,7 @@
 - `xdata.py` turns `props_src.json` into the `XSRC`/`ENGX` tables and checks all library data at build time: yield ≤ tensile, typical ≥ specification minimum, physical ranges, G against E/(2(1+ν)) within 20 %, melting onset above the service limit, a source for every value, and the filament ranges (tLo ≤ tensile ≤ tHi, Z ratio, density, modulus, HDT). Any failure stops the build.
 - `libext.js` adds the property charts, the universal comparison, the industrial-materials view, the bench bridge (`postMessage`) and the backup loader.
 - `libext2.js` adds the unit switch, value provenance, the extra charts (radar, box plots), the Selection tab and the Calculators tab.
+- `eqviz.js` and `eqviz.css` draw the equation diagrams (load cases, sections, the measurement chain). The library's calculators call them live; `tools/bench/eq_bench.py` renders them into the bench's *Calibration and equations* tab.
 - `lib.css` is the navy skin and embed mode; `fonts/` holds the IBM Plex subsets embedded by the build (SIL OFL 1.1).
 
 Every patch in `build_lib.py` asserts its anchor appears exactly once, so a changed source fails loudly instead of silently.

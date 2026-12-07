@@ -1,0 +1,25 @@
+/* ===== equation diagrams (eqviz.js): landing-page navy with green inputs and yellow results ===== */
+.ev{display:block;width:100%;height:auto;background:#0b1a29;border:1px solid rgba(124,192,255,.16);border-radius:10px;direction:ltr;font-family:"TB Sans","IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+.ev text{font-size:11.5px;fill:#d8e3ee;letter-spacing:0}
+.ev .t-s{font-size:10px}.ev .t-big{font-size:17px;font-weight:600}.ev .t-i{font-style:italic}
+.ev .t-m{font-family:"TB Mono","IBM Plex Mono",Consolas,monospace;font-size:12.5px}
+.ev .t-d,.ev .t-l{fill:#93a8bf}.ev .t-g{fill:#4cd18b}.ev .t-y{fill:#ffd166}.ev .t-b{fill:#5ab4ff}.ev .t-o{fill:#ffb86b}.ev .t-z{fill:#ffc21a}
+.ev .l{stroke:#93a8bf;stroke-width:1.4;fill:none}.ev .l2{stroke:#4a627b;stroke-width:1.1;fill:none}
+.ev .g{stroke:#4cd18b;stroke-width:1.8;fill:none}.ev .y{stroke:#ffd166;stroke-width:2;fill:none}.ev .b{stroke:#5ab4ff;stroke-width:2.2;fill:none}
+.ev .o{stroke:#ffb86b;stroke-width:1.6;fill:none}.ev .z{stroke:#ffc21a;stroke-width:2;fill:none}.ev .w{stroke:#fff;stroke-width:1.6;fill:none}
+.ev .d{stroke-dasharray:5 4}.ev .thin{stroke-width:1.2;opacity:.7}
+.ev .fl{fill:#93a8bf}.ev .fl2{fill:#4a627b}.ev .fg{fill:#4cd18b}.ev .fy{fill:#ffd166}.ev .fb{fill:#5ab4ff}.ev .fo{fill:#ffb86b}.ev .fz{fill:#ffc21a}.ev .fw{fill:#fff}
+.ev .body{fill:#17304a;stroke:#93a8bf;stroke-width:1.3}
+.ev .wall{fill:#10243a;stroke:none}.ev .hatch{stroke:#5d7690;stroke-width:1}
+.ev .pg{fill:rgba(76,209,139,.10);stroke:#4cd18b;stroke-width:1.3}.ev .py{fill:rgba(255,209,102,.12);stroke:#ffd166;stroke-width:1.5}
+.ev .pgm{fill:rgba(76,209,139,.16);stroke:#4cd18b;stroke-width:1.5}
+.ev .scr{fill:#06101b;stroke:#93a8bf;stroke-width:1.2}
+.ev .fg2{fill:#4cd18b;opacity:.85}.ev .fy2{fill:#ffd166;opacity:.9}
+.ev .fgl{fill:rgba(76,209,139,.12)}.ev .fyl{fill:rgba(255,209,102,.16)}.ev .fbl{fill:rgba(90,180,255,.07)}
+.ev .trk{fill:#152b42}
+.ev .ext{fill:rgba(255,209,102,.14);stroke:#ffd166;stroke-width:1.4;stroke-dasharray:4 3}
+.ev .hole{fill:#0b1a29;stroke:#93a8bf;stroke-width:1.3}
+.ev .el{fill:rgba(255,209,102,.10);stroke:#93a8bf;stroke-width:1.3}
+.ev .na{stroke:#93a8bf;stroke-width:1;stroke-dasharray:3 3;fill:none}
+.ev .act .body{stroke:#ffd166;stroke-width:2.2}.ev .off{opacity:.32}
+.ev .sb,.ev .sp{font-size:8.5px}

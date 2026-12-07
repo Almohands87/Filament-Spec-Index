@@ -6,6 +6,11 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
+## What's new in v1.9.3
+
+- **Visual equations.** The *Calibration and equations* tab now shows what each equation means: a diagram, the formula, the symbols and a worked example taken from your own pulls. It follows one pull from the load cell to the report (tare, counts to force, calibration factor, zero band, area and stress, sampling rate, peak and pull clock, auto-stop, aligned time, average curves), then a series (mean, SD, CV, XY against Z with Welch's t-test and Fieller's interval, strength per weight), then the library calculators (sections, axial, Euler buckling, four beam cases, torsion, thermal expansion, breaking length, tension plus torsion). Wiring and the calibration steps are drawn too. Colours follow the landing page: navy panels, green for what you set or measure, yellow for what is calculated.
+- **Calculator diagrams.** *Library → Calculators* draws the active load case and cross-section with the same diagrams and shows the formulas as maths.
+
 ## What's new in v1.9.2
 
 - **Selection.** Set the minimum design strength, tensile strength, modulus, elongation and temperature limit and the maximum density, pick groups and the process (printable, or machined, cast and moulded), and the library ranks what passes by the lightest tie, beam or panel. Every value shows its margin and whether it is a specification minimum, a typical value or an estimate; materials without the data are listed under *Need data* instead of being dropped.

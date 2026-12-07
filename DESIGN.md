@@ -89,3 +89,8 @@ Screen trace colors: dark scope starts with #5ab4ff then #ffc21a; light screen u
 - **Units switch**: an end-aligned row above every library view except the Finder; it is visible in the embedded library too. Units inside Arabic text are isolated (`.ltr`, or U+2066/U+2069 in SVG) so "(°C)" does not flip.
 - **Forms** (Selection, Calculators): number fields with the unit beside them, red border and message for invalid input; safety factors are green from 1.5, amber from 1 to 1.5 and red below 1.
 
+## v1.9.3 equations tab and calculator diagrams
+- **Palette** (the landing page's): page band `#08111d`, cards and figures `#0b1a29`, formula wells `#06101b`, lines `rgba(124,192,255,.16)`. In a diagram, green `#4cd18b` is what you set or measure, yellow `#ffd166` what is calculated, blue `#5ab4ff` a recorded trace, amber `#ffc21a` the upright (Z) series as on the landing chart, orange `#ffb86b` a limit. The tab stays navy in the light theme, like the landing page's chassis bands.
+- **Diagrams** live in `tools/library/eqviz.js` (one function per figure, symbols only, so English and Arabic share them; a few words are passed in per language). `tools/bench/eq_bench.py` renders them with Node and writes the tab into `TensileBench.html`; the library calls the same functions live.
+- **Cards**: diagram, title, formula well with a yellow edge, symbols in green, text, then a dashed rule and the worked example ("Your pull" for measured data, "Example" for textbook cases) with results in yellow.
+
