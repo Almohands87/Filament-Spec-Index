@@ -1,25 +1,77 @@
-/* ===== equation diagrams (eqviz.js): landing-page navy with green inputs and yellow results ===== */
-.ev{display:block;width:100%;height:auto;background:#0b1a29;border:1px solid rgba(124,192,255,.16);border-radius:10px;direction:ltr;font-family:"TB Sans","IBM Plex Sans","Segoe UI",system-ui,sans-serif}
-.ev text{font-size:11.5px;fill:#d8e3ee;letter-spacing:0}
+/* ===== equation diagrams (eqviz.js): template palette, dark by default, light with [data-theme=light] ===== */
+.ev{--ev-bg:#181818;--ev-edge:rgba(255,255,255,.07);--ev-ink:#ededed;--ev-dim:#9a9a9a;--ev-l:#a3a3a3;--ev-l2:#3c3c3c;
+  --ev-g:#4FD1E8;--ev-y:#CBFC01;--ev-b:#f2f2f2;--ev-o:#FF8A4C;--ev-z:#8a8a8a;
+  --ev-body:#262626;--ev-wall:#1f1f1f;--ev-hatch:#575757;--ev-gl:rgba(79,209,232,.11);--ev-yl:rgba(203,252,1,.14);--ev-bl:rgba(255,255,255,.04);
+  --ev-scr:#0d0d0d;--ev-scr-ink:#CBFC01;--ev-trk:#2a2a2a;--ev-fy2:#CBFC01;--ev-fy2-edge:#CBFC01;
+  display:block;width:100%;height:auto;background:var(--ev-bg);border:1px solid var(--ev-edge);border-radius:10px;direction:ltr;
+  font-family:"TB Sans","IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light] .ev{--ev-bg:#f7f7f3;--ev-edge:rgba(21,21,21,.10);--ev-ink:#1c1c1c;--ev-dim:#5c5c5c;--ev-l:#6b6b6b;--ev-l2:#cfcfc8;
+  --ev-g:#0E7490;--ev-y:#5F7D00;--ev-b:#151515;--ev-o:#C2410C;--ev-z:#8a8a84;
+  --ev-body:#ecece6;--ev-wall:#e2e2db;--ev-hatch:#a0a098;--ev-gl:rgba(14,116,144,.09);--ev-yl:rgba(203,252,1,.42);--ev-bl:rgba(21,21,21,.04);
+  --ev-scr:#151515;--ev-scr-ink:#CBFC01;--ev-trk:#e4e4de;--ev-fy2:#CBFC01;--ev-fy2-edge:#5F7D00}
+.ev text{font-size:11.5px;fill:var(--ev-ink);letter-spacing:0}
 .ev .t-s{font-size:10px}.ev .t-big{font-size:17px;font-weight:600}.ev .t-i{font-style:italic}
 .ev .t-m{font-family:"TB Mono","IBM Plex Mono",Consolas,monospace;font-size:12.5px}
-.ev .t-d,.ev .t-l{fill:#93a8bf}.ev .t-g{fill:#4cd18b}.ev .t-y{fill:#ffd166}.ev .t-b{fill:#5ab4ff}.ev .t-o{fill:#ffb86b}.ev .t-z{fill:#ffc21a}
-.ev .l{stroke:#93a8bf;stroke-width:1.4;fill:none}.ev .l2{stroke:#4a627b;stroke-width:1.1;fill:none}
-.ev .g{stroke:#4cd18b;stroke-width:1.8;fill:none}.ev .y{stroke:#ffd166;stroke-width:2;fill:none}.ev .b{stroke:#5ab4ff;stroke-width:2.2;fill:none}
-.ev .o{stroke:#ffb86b;stroke-width:1.6;fill:none}.ev .z{stroke:#ffc21a;stroke-width:2;fill:none}.ev .w{stroke:#fff;stroke-width:1.6;fill:none}
-.ev .d{stroke-dasharray:5 4}.ev .thin{stroke-width:1.2;opacity:.7}
-.ev .fl{fill:#93a8bf}.ev .fl2{fill:#4a627b}.ev .fg{fill:#4cd18b}.ev .fy{fill:#ffd166}.ev .fb{fill:#5ab4ff}.ev .fo{fill:#ffb86b}.ev .fz{fill:#ffc21a}.ev .fw{fill:#fff}
-.ev .body{fill:#17304a;stroke:#93a8bf;stroke-width:1.3}
-.ev .wall{fill:#10243a;stroke:none}.ev .hatch{stroke:#5d7690;stroke-width:1}
-.ev .pg{fill:rgba(76,209,139,.10);stroke:#4cd18b;stroke-width:1.3}.ev .py{fill:rgba(255,209,102,.12);stroke:#ffd166;stroke-width:1.5}
-.ev .pgm{fill:rgba(76,209,139,.16);stroke:#4cd18b;stroke-width:1.5}
-.ev .scr{fill:#06101b;stroke:#93a8bf;stroke-width:1.2}
-.ev .fg2{fill:#4cd18b;opacity:.85}.ev .fy2{fill:#ffd166;opacity:.9}
-.ev .fgl{fill:rgba(76,209,139,.12)}.ev .fyl{fill:rgba(255,209,102,.16)}.ev .fbl{fill:rgba(90,180,255,.07)}
-.ev .trk{fill:#152b42}
-.ev .ext{fill:rgba(255,209,102,.14);stroke:#ffd166;stroke-width:1.4;stroke-dasharray:4 3}
-.ev .hole{fill:#0b1a29;stroke:#93a8bf;stroke-width:1.3}
-.ev .el{fill:rgba(255,209,102,.10);stroke:#93a8bf;stroke-width:1.3}
-.ev .na{stroke:#93a8bf;stroke-width:1;stroke-dasharray:3 3;fill:none}
-.ev .act .body{stroke:#ffd166;stroke-width:2.2}.ev .off{opacity:.32}
 .ev .sb,.ev .sp{font-size:8.5px}
+.ev .t-d,.ev .t-l{fill:var(--ev-dim)}.ev .t-g{fill:var(--ev-g)}.ev .t-y{fill:var(--ev-y)}.ev .t-b{fill:var(--ev-b)}.ev .t-o{fill:var(--ev-o)}.ev .t-z{fill:var(--ev-dim)}
+.ev .t-scr{fill:var(--ev-scr-ink)}
+.ev .l{stroke:var(--ev-l);stroke-width:1.4;fill:none}.ev .l2{stroke:var(--ev-l2);stroke-width:1.1;fill:none}
+.ev .g{stroke:var(--ev-g);stroke-width:1.8;fill:none}.ev .y{stroke:var(--ev-y);stroke-width:2;fill:none}.ev .b{stroke:var(--ev-b);stroke-width:2.2;fill:none}
+.ev .o{stroke:var(--ev-o);stroke-width:1.6;fill:none}.ev .z{stroke:var(--ev-z);stroke-width:2;fill:none}.ev .w{stroke:var(--ev-ink);stroke-width:1.6;fill:none}
+.ev .d{stroke-dasharray:5 4}.ev .thin{stroke-width:1.2;opacity:.7}
+.ev .fl{fill:var(--ev-l)}.ev .fl2{fill:var(--ev-l2)}.ev .fg{fill:var(--ev-g)}.ev .fy{fill:var(--ev-y)}.ev .fb{fill:var(--ev-b)}.ev .fo{fill:var(--ev-o)}.ev .fz{fill:var(--ev-z)}.ev .fw{fill:var(--ev-ink)}
+.ev .body{fill:var(--ev-body);stroke:var(--ev-l);stroke-width:1.3}
+.ev .wall{fill:var(--ev-wall);stroke:none}.ev .hatch{stroke:var(--ev-hatch);stroke-width:1}
+.ev .pg{fill:var(--ev-gl);stroke:var(--ev-g);stroke-width:1.3}.ev .py{fill:var(--ev-yl);stroke:var(--ev-y);stroke-width:1.5}
+.ev .pgm{fill:var(--ev-gl);stroke:var(--ev-g);stroke-width:1.5}
+.ev .scr{fill:var(--ev-scr);stroke:var(--ev-l);stroke-width:1.2}
+.ev .fg2{fill:var(--ev-g);opacity:.85}.ev .fy2{fill:var(--ev-fy2);stroke:var(--ev-fy2-edge);stroke-width:1}
+.ev .fgl{fill:var(--ev-gl)}.ev .fyl{fill:var(--ev-yl)}.ev .fbl{fill:var(--ev-bl)}
+.ev .trk{fill:var(--ev-trk)}
+.ev .ext{fill:var(--ev-yl);stroke:var(--ev-y);stroke-width:1.4;stroke-dasharray:4 3}
+.ev .hole{fill:var(--ev-bg);stroke:var(--ev-l);stroke-width:1.3}
+.ev .el{fill:var(--ev-yl);stroke:var(--ev-l);stroke-width:1.3}
+.ev .na{stroke:var(--ev-l);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.ev .act .body{stroke:var(--ev-y);stroke-width:2.2}.ev .off{opacity:.32}
+.ev .rider{opacity:.9}
+/* ---- light animations: once on reveal (.in), loops only while on screen (.vis) ---- */
+@media (prefers-reduced-motion:no-preference){
+  .ev .draw{stroke-dasharray:1;stroke-dashoffset:1}
+  .ev.in .draw{animation:ev-draw 1.5s cubic-bezier(.4,0,.2,1) forwards}
+  .ev .pop{opacity:0}
+  .ev.in .pop{animation:ev-pop .55s ease-out forwards;animation-delay:var(--dl,1s)}
+  .ev .seq{opacity:0}
+  .ev.in .seq{animation:ev-pop .35s ease-out forwards;animation-delay:calc(var(--i,0) * 70ms + .15s)}
+  .ev .slide{transform-box:fill-box}
+  .ev.in .slide{animation:ev-slide 1.3s cubic-bezier(.2,.8,.2,1) .4s both}
+  .ev .bar-in{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+  .ev.in .bar-in{animation:ev-bar 1.3s cubic-bezier(.2,.8,.2,1) .3s forwards}
+  .ev .grow-c{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+  .ev.in .grow-c{animation:ev-bar 1s cubic-bezier(.2,.8,.2,1) 1s forwards}
+  .ev .flow{stroke-dasharray:5 4}
+  .ev .push,.ev .breathe,.ev .breathe-x,.ev .grow-x,.ev .sway,.ev .pulse,.ev .flowx,.ev .flowy{transform-box:fill-box}
+  .ev .breathe{transform-origin:50% 0}.ev .breathe-x{transform-origin:0 50%}.ev .grow-x{transform-origin:0 50%}.ev .sway,.ev .pulse{transform-origin:50% 50%}
+  .ev.vis .flow{animation:ev-flow 1s linear infinite}
+  .ev.vis .push{animation:ev-push 1.8s ease-in-out infinite alternate}
+  .ev.vis .breathe{animation:ev-breathe 2.8s ease-in-out infinite alternate}
+  .ev.vis .breathe-x{animation:ev-breathe-x 2.6s ease-in-out infinite alternate}
+  .ev.vis .grow-x{animation:ev-grow-x 2.6s ease-in-out infinite alternate}
+  .ev.vis .sway{animation:ev-sway 2.4s ease-in-out infinite alternate}
+  .ev.vis .pulse{animation:ev-pulse 2.2s ease-in-out infinite}
+  .ev.vis .flowx{animation:ev-flowx 2.2s ease-in-out infinite alternate}
+  .ev.vis .flowy{animation:ev-flowy 1.6s linear infinite}
+  .ev:not(.vis) *{animation-play-state:paused!important}
+}
+@keyframes ev-draw{to{stroke-dashoffset:0}}
+@keyframes ev-pop{from{opacity:0}to{opacity:1}}
+@keyframes ev-slide{from{transform:translateX(var(--sx,-40px));opacity:.2}to{transform:none;opacity:1}}
+@keyframes ev-bar{to{transform:scaleX(1)}}
+@keyframes ev-flow{to{stroke-dashoffset:-9}}
+@keyframes ev-push{from{transform:translate(0,0)}to{transform:translate(var(--dx,0),var(--dy,0))}}
+@keyframes ev-breathe{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes ev-breathe-x{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+@keyframes ev-grow-x{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+@keyframes ev-sway{from{transform:rotate(-12deg)}to{transform:rotate(9deg)}}
+@keyframes ev-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes ev-flowx{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes ev-flowy{from{transform:translateY(-4px);opacity:.4}50%{opacity:1}to{transform:translateY(4px);opacity:.4}}

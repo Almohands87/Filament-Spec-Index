@@ -1,0 +1,106 @@
+
+/* ===== v2.0 palette: the CriptoKit template's global colours (#151515, #202020, lime #CBFC01, greys #828282 / #D9D9D9)
+   applied to the bench's own tokens. Dark is the default; light keeps the same lime accent on warm white. ===== */
+@media screen{
+:root{
+  --chassis:#0f0f0f;--chassis-2:#1a1a1a;--chassis-line:#2c2c2c;--chassis-ink:#ffffff;--chassis-muted:#a3a3a3;--chassis-off:#5c5c5c;
+  --chassis-live:#CBFC01;--chassis-rec:#ff6b6b;
+  --signal:#CBFC01;--signal-hover:#d8ff3a;--signal-edge:#a9d400;--on-signal:#151515;
+  --scope:#ffffff;--scope-ink:#151515;--scope-muted:#666666;
+  --bg:#f4f4f1;--surface:#ffffff;--surface-alt:#f8f8f5;--surface-top:#ededE8;--line:#e2e2dc;--line-strong:#b8b8b0;
+  --ink:#151515;--muted:#5c5c5c;--accent-ink:#4F6500;--select:#151515;--on-select:#CBFC01;--highlight:#f2ffc4;
+  --live:#3a7d00;--rec:#c62828;--warn:#9a5b00;--bar:#151515;--bar-track:#e2e2dc;--focus:#151515;
+  --tile:#151515;--tile-edge:#000;--tile-ink:#ffffff;--tile-label:#a3a3a3;--held:#CBFC01;--run:#3a7d00;--plot-bg:#ffffff;
+  --glow:rgba(203,252,1,.35);--card-edge:#e2e2dc;--trace-1:#151515;--eq-in:#0E7490;--eq-out:#4F6500;
+  --shadow-float:0 18px 44px -18px rgb(21 21 21/.35),0 2px 6px rgb(21 21 21/.12)
+}
+:root[data-theme=dark]{
+  --chassis:#0f0f0f;--chassis-2:#1a1a1a;--chassis-line:#2c2c2c;
+  --scope:#101010;--scope-ink:#f2f2f2;--scope-muted:#8c8c8c;
+  --bg:#151515;--surface:#202020;--surface-alt:#1b1b1b;--surface-top:#262626;--line:#2e2e2e;--line-strong:#474747;
+  --ink:#ffffff;--muted:#a3a3a3;--accent-ink:#CBFC01;--select:#CBFC01;--on-select:#151515;--highlight:#2b3300;
+  --live:#CBFC01;--rec:#ff6b6b;--warn:#ffb020;--bar:#CBFC01;--bar-track:#2e2e2e;--focus:#CBFC01;
+  --tile:#1b1b1b;--tile-edge:#000;--tile-ink:#ffffff;--tile-label:#a3a3a3;--held:#CBFC01;--run:#CBFC01;--plot-bg:var(--scope);
+  --signal:#CBFC01;--signal-hover:#d8ff3a;--signal-edge:#a9d400;--on-signal:#151515;
+  --glow:rgba(203,252,1,.18);--card-edge:rgba(255,255,255,.07);--trace-1:#CBFC01;--eq-in:#4FD1E8;--eq-out:#CBFC01;
+  --shadow-float:0 24px 60px -20px rgb(0 0 0/.8),0 2px 8px rgb(0 0 0/.5)
+}
+}
+.o-badge{color:#151515;background:var(--signal)}
+.o-badge.zx{color:#062a30;background:#4FD1E8}
+.o-badge.xz{color:#2a0612;background:#FF6B9A}
+.pick-bar{border-color:rgba(203,252,1,.45);box-shadow:0 12px 30px -14px rgba(203,252,1,.5)}
+body>header{background:radial-gradient(45% 160% at 88% 0%,rgba(203,252,1,.10),transparent 70%),var(--chassis)}
+dialog::backdrop{background:rgb(0 0 0/.66)}
+:root[data-theme=light] .o-badge.zx,:root:not([data-theme=dark]) .o-badge.zx{color:#fff;background:#0E7490}
+.orient-table .xy{color:var(--trace-1)}
+#connection[data-on=no]+#connect,button.primary{box-shadow:0 10px 30px -12px rgba(203,252,1,.55)}
+.readouts .tile{border-color:rgba(255,255,255,.07)}
+#libFrame{background:var(--bg)}
+::selection{background:#CBFC01;color:#151515}
+
+/* ---- header: icon buttons for the channel, Instagram, theme and language ---- */
+.social{display:flex;align-items:center;gap:.35rem;margin:0;margin-inline-start:1.25rem;margin-inline-end:auto;padding:0;padding-inline-start:1.1rem;border:0;border-inline-start:1px solid var(--chassis-line)}
+@media(max-width:1180px){.social{display:flex}}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;min-width:2.25rem;padding:0;border-radius:999px;
+  border:1px solid var(--chassis-line);background:transparent;color:var(--chassis-ink);cursor:pointer;text-decoration:none;transition:color .15s,border-color .15s,background .15s}
+.ico:hover,.ico:focus-visible{color:#151515;background:var(--signal);border-color:var(--signal)}
+.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico svg .fc{fill:currentColor;stroke:none}
+#theme.ico{color:var(--chassis-ink);border-color:var(--chassis-line)}
+#theme.ico:hover:enabled,#theme.ico:focus-visible{color:#151515;background:var(--signal);border-color:var(--signal)}
+#theme .i-moon{display:none}
+:root:not([data-theme=dark]) #theme .i-sun{display:none}
+:root:not([data-theme=dark]) #theme .i-moon{display:block}
+#langBtn{font:600 .95rem/1 "TB Sans","IBM Plex Sans Arabic",var(--din);letter-spacing:0}
+html[lang=ar] #langBtn{font-family:var(--din)}
+
+/* ---- Arabic: right-to-left layout, Arabic face, charts stay left-to-right ---- */
+html[lang=ar] body{font-family:"TB Sans","IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+html[lang=ar] .chart,html[lang=ar] canvas,html[lang=ar] .plot-wrap,html[lang=ar] .scope,html[lang=ar] .readouts .tile .value{direction:ltr}
+html[lang=ar] input[type=number],html[lang=ar] .num,html[lang=ar] td.num{direction:ltr}
+html[lang=ar] [data-ltr],html[lang=ar] code{direction:ltr;unicode-bidi:isolate}
+html[lang=ar] *{letter-spacing:0!important}
+
+/* ---- Calibration and equations: follows the theme; inputs in cyan, results in lime (olive on light) ---- */
+#paneRef .eqx{padding:0 1.25rem 1.4rem}
+.eqx .lede{color:var(--muted);max-width:86ch;margin:.2rem 0 .8rem;line-height:1.6}
+.eqx .keyrow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--muted);margin:0 0 .7rem}
+.eqx .keyrow i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.eqx .k-in{background:var(--eq-in)}.eqx .k-out{background:#CBFC01;box-shadow:0 0 0 1px var(--eq-out) inset}.eqx .k-data{background:var(--ink)}.eqx .k-lim{background:#FF8A4C}
+.eqtoc{display:flex;flex-wrap:wrap;gap:6px;margin:.2rem 0 .4rem}
+.eqtoc a{font-size:.8rem;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none;background:var(--surface-alt)}
+.eqtoc a:hover,.eqtoc a:focus-visible{border-color:var(--signal);background:var(--signal);color:#151515}
+.eqx .eqch{display:flex;align-items:center;gap:10px;font:600 1.05rem var(--din);color:var(--ink);margin:1.5rem 0 .8rem;padding-top:1.1rem;border-top:1px solid var(--line);scroll-margin-top:7rem}
+.eqx .eqch span{font:700 .78rem var(--din);color:#151515;background:#CBFC01;border-radius:999px;min-width:1.5rem;text-align:center;padding:2px 7px}
+.eqgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.eqc{background:var(--surface-alt);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:.55rem;min-width:0;scroll-margin-top:7rem;transition:border-color .2s,transform .2s}
+.eqc:hover{border-color:color-mix(in srgb,#CBFC01 55%,var(--line))}
+.eqc h4{font:600 .98rem var(--din);color:var(--ink);margin:.1rem 0 0}
+.eqc .formula,.eqx .formula{background:var(--bg);border:0;border-inline-start:3px solid #CBFC01;color:var(--ink);margin:0;overflow-x:auto;direction:ltr;text-align:left}
+.eqc p{margin:0;font-size:.86rem;line-height:1.6;color:var(--muted)}
+.eqc p a{color:var(--eq-in)}
+.eqc .ex{color:var(--ink);border-top:1px dashed var(--line);padding-top:.5rem;margin-top:auto}
+.eqc .ex b{color:var(--eq-in);font-weight:600}
+.eqc .res{color:var(--eq-out);font-weight:700;white-space:nowrap}
+.eqc dl.sym{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:.82rem}
+.eqc dl.sym dt{font:italic 600 .9rem var(--math);color:var(--eq-in);direction:ltr}
+.eqc dl.sym dd{margin:0;color:var(--muted)}
+.eqc.wide{grid-column:1/-1}
+.beamcases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media (max-width:700px){.beamcases{grid-template-columns:1fr}}
+.beamcases figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.beamcases .eqfig{max-width:520px}
+.beamcases figcaption{font-size:.82rem;color:var(--muted)}
+.beamcases .formula{font-size:.92rem}
+#paneRef .calx code,#paneRef .eqx code{background:var(--bg);color:var(--accent-ink);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.calgrid{display:grid;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;padding-bottom:1rem}
+.calsteps{margin:.6rem 0 0;padding-inline-start:1.2rem;line-height:1.6}
+.calsteps li{margin:.3rem 0}.calsteps li::marker{color:var(--accent-ink);font-weight:700}
+.calgrid figure{margin:.8rem 0 0;max-width:430px;justify-self:end;width:100%}
+.calgrid figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+@media (max-width:760px){.calgrid{grid-template-columns:1fr}#paneRef .eqx{padding:0 .9rem 1rem}}
+@media (prefers-reduced-motion:no-preference){
+  .eqc{animation:eqc-in .6s ease-out both}
+  @keyframes eqc-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}

@@ -6,48 +6,25 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
-## What's new in v1.9.3
+<div dir="rtl" lang="ar">
 
-- **Visual equations.** The *Calibration and equations* tab now shows what each equation means: a diagram, the formula, the symbols and a worked example taken from your own pulls. It follows one pull from the load cell to the report (tare, counts to force, calibration factor, zero band, area and stress, sampling rate, peak and pull clock, auto-stop, aligned time, average curves), then a series (mean, SD, CV, XY against Z with Welch's t-test and Fieller's interval, strength per weight), then the library calculators (sections, axial, Euler buckling, four beam cases, torsion, thermal expansion, breaking length, tension plus torsion). Wiring and the calibration steps are drawn too. Colours follow the landing page: navy panels, green for what you set or measure, yellow for what is calculated.
-- **Calculator diagrams.** *Library → Calculators* draws the active load case and cross-section with the same diagrams and shows the formulas as maths.
+**بالعربية:** اختبر شدّ مطبوعاتك ثلاثية الأبعاد على منصتك الخاصة. يسجّل Tensile Bench القوة من خلية حِمل عبر مضخم HX711 و Arduino Nano مباشرةً في Chrome، ويحوّل كل سحبة إلى ذروة قوة وذروة إجهاد وإحصاءات للسلسلة وشهادة اختبار بحجم A4. يعمل دون اتصال بالإنترنت على حاسوب Windows. الواجهة بالإنجليزية افتراضيًا، ويمكن التبديل إلى العربية من زر **ع** في أعلى الصفحة.
 
-## What's new in v1.9.2
+</div>
 
-- **Selection.** Set the minimum design strength, tensile strength, modulus, elongation and temperature limit and the maximum density, pick groups and the process (printable, or machined, cast and moulded), and the library ranks what passes by the lightest tie, beam or panel. Every value shows its margin and whether it is a specification minimum, a typical value or an estimate; materials without the data are listed under *Need data* instead of being dropped.
-- **Calculators.** Axial member with Euler buckling, beam (cantilever or simply supported, point or uniform load; rectangle, round bar or round tube), torsion, thermal expansion and restraint stress, specific strength and breaking length, and tension plus torsion (von Mises and Tresca). The library fills in E, ν, G, yield, α and ρ, any of them can be overwritten, and each result shows its formula and limits. The maths is checked against textbook cases.
-- **Seven property charts.** Strength or stiffness against density, stiffness against strength (σ/E guides), fracture toughness against density, thermal expansion against conductivity, hardness against strength (with the approximate steel conversion curve) and strength against temperature limit. Estimates are drawn hollow and published ranges as bars. Compare adds a radar profile and a property table with numbered sources, and your repeat tests appear as box plots against the datasheet value.
-- **Sourced properties.** 359 values for 64 industrial materials from 53 sources (MakeItFrom, Engineering ToolBox, Eurocode 3, AISC and supplier datasheets): thermal expansion, conductivity, specific heat, Poisson's ratio, shear modulus, hardness, fracture toughness, fatigue strength and temperature limits, each linked to its source. The build checks every value (yield ≤ tensile, typical ≥ minimum, G against E and ν within 20 %, physical limits) and stops on a failure. Composites and the PMI foam core have no extra properties yet.
-- **SI or imperial.** One switch converts MPa/ksi, GPa/Msi, g/cm³ to lb/in³, °C/°F and the thermal units across the library; the data stay in SI.
+## What's new in v2.0.0
 
-## What's new in v1.9.1
+- **English and Arabic.** The bench, the materials library and the website switch between English (the default) and Arabic with the **ع / EN** button in the header. Arabic is right to left in clear Modern Standard Arabic. Unit symbols (N, MPa, mm, °C), material, brand and printer names stay in Latin script, and numbers with their units keep their reading order. Messages, tooltips, dialogs, chart labels and the printed reports are translated as well. Saved data, CSV exports and file names stay in English, so results stay comparable whichever language you use. The choice is remembered and shared by the bench, the library and the website.
+- **New palette.** The colours now follow the CriptoKit template's palette: near-black #151515 and #202020 panels, a lime accent #CBFC01 and #828282 / #D9D9D9 greys. Dark is the default, and the light theme keeps the same lime accent on warm white. Only the palette was taken from the template; the layout is Tensile Bench's own.
+- **Light mode on every tab.** *Library* and *Calibration and equations* now turn light with the rest of the page, including the diagrams. The embedded library follows the bench's theme and language as you switch them.
+- **Icons in the header.** The channel, Instagram, theme and language controls are icon buttons. They use original play, camera, sun/moon and ع / EN symbols rather than the brands' logos.
+- **Animated equations.** The diagrams in *Calibration and equations* draw themselves in when you scroll to them: lines trace out, labels and values pop in, force arrows push, signals flow along the wiring and markers pulse. Animations pause when a diagram is off screen and are off entirely when the system asks for reduced motion. Library calculator figures redraw only when the load case changes, so typing a value does not restart them.
 
-- **Ultimate materials library.** 45 printed filaments (now with ABS Pro) and 71 industrial materials: aluminium, steels and cast irons, stainless, titanium, nickel and copper alloys, magnesium and zinc, moulded engineering plastics, elastomers, composites, ceramics, glass, wood and foam cores. Search works on every tab. **Compare** puts any 8 materials side by side (printed, industrial or your own series) with specific strength, specific stiffness and the mass needed for the same tie, beam or panel. Filaments and Classes are merged. The Arabic text and layout have been corrected, and IBM Plex Sans, Sans Arabic and Mono are embedded for offline use.
+## What's new in v1.9.x
 
-## What's new in v1.9.0
-
-- **Materials library.** The [Filament Spec Index](https://github.com/Almohands87/Filament-Spec-Index) joins the bench as a *Library* tab and a [public page](https://almohands87.github.io/TensileBench/library.html). It holds 44 printed filaments plus 26 engineering benchmarks: aluminium, steels, stainless, titanium, magnesium, composites and machined plastics. Metals carry the specification minimum and the typical value with sources. A log–log property map plots strength or stiffness against density with tie, beam and panel index lines, and your saved series appear on it. The library is in English and Arabic.
-
-## What's new in v1.8.8
-
-- **Strength-to-weight.** Specific strength σ/ρ for every series, plus the beam (σ²ᐟ³/ρ) and panel (σ¹ᐟ²/ρ) indices for lightweight parts, using the typical filament density from the [Filament Spec Index](https://github.com/Almohands87/Filament-Spec-Index) (assumed, not measured).
-
-## What's new in v1.8.7
-
-- **Saved results as one table.** One row per filament series with mean force, mean stress, CV and the last date; search, filter chips and sortable columns. Tick series to compare averages, orientations or curves; click a series for its tests and actions. Deleting is only inside the series panel and always asks first.
-
-## What's new in v1.8.6
-
-- **XY against Z strength.** The Results tab pairs each flat (XY) series with upright (ZX) or on-edge (XZ) series printed the same way and shows the strength retention with a 95 % confidence interval (Fieller, Welch df) and a Welch t-test. It prints on the reports and can be plotted on the Property map.
-
-## What's new in v1.8.5
-
-- **New look** to match the website: navy header with a blue glow, rounded buttons and panels, dark mode by default. The printed report is unchanged.
-
-## What's new in v1.8.4
-
-- **Auto stop after the break.** Once force passes 20 N, recording ends when it stays below 10 % of the peak for 1 s. It only reads samples, so peak force, stress, peak time and the pull clock are exactly as measured. The motor keeps running on its own controller.
-- **Run control beside the plot.** Next specimen, Original area, Start pull clock, Tare and Record sit in a column next to the trace. The Test tab fits one 1440 × 900 screen.
-- **Live tiles stay in view.** Status, force, peak force, peak stress and test time stay pinned under the header while you scroll.
+- **v1.9.3:** a visual *Calibration and equations* tab (diagram, formula, symbols and a worked example from your own pulls for every equation) and calculator diagrams in the library.
+- **v1.9.2:** library Selection and Calculators tabs, seven property charts, 359 sourced properties with provenance, SI or imperial units.
+- **v1.9.1 / v1.9.0:** the materials library (45 filaments, 71 industrial materials, Compare, property map) as a bench tab and a public page.
 
 Full history: [READ_ME.txt](READ_ME.txt).
 
@@ -101,6 +78,9 @@ Results stay in the browser and in `TensileBench_Data/` beside the launcher, wit
 | `tests/` | Launcher tests: `python -m unittest discover tests` |
 | `docs/` | The website (GitHub Pages) and `ARCHITECTURE.md` |
 | `tools/site/` | Builds `docs/index.html` from a results file: `python3 tools/site/build.py TensileBench_Data/tests.json tools/site/template.html docs` |
+| `tools/library/` | Builds the materials library: `python3 tools/library/build_lib.py`, then copy `tools/library/library.html` to `library.html` and `docs/library.html` |
+| `tools/bench/v2/` | Applies the v2.0 layer (palette, icons, equation cards, Arabic) to the v1.9.3 page: `git show 78942e1:TensileBench.html > base.html` then `python3 tools/bench/v2/build_bench.py base.html TensileBench.html` |
+| `tools/i18n/` | The language layer shared by the bench and the website |
 | `DESIGN.md` | Design tokens and layout rules |
 
 ## Limits

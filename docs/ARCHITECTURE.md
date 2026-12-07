@@ -38,3 +38,10 @@ Motion is controlled separately on the ZK-SMC02; the bench only records force ag
 3. **Calibration record.** Store each calibration with the date and check mass; warn when a pull is recorded past the due date.
 4. **Automated checks.** The launcher now has `tests/`; add tests for the analysis functions once extracted (ADR-003) and a headless smoke test that restores `TINMORRY_255C.json`.
 5. **Firmware.** Add a protocol version to `# TENSILE_BENCH 1` replies and a per-line checksum so dropped bytes are detected rather than parsed.
+
+
+## v2.0: language and theme layer
+- `tools/i18n/i18n.js` is inlined in the bench and the website. It runs before first paint (Arabic pages start `dir=rtl`), walks the page once, then observes changes. The app keeps writing English; Arabic exists only in the DOM text, attributes and canvas output. `I18N.en(el)` returns the English source for the few places that read text back.
+- Dictionaries: `tools/bench/v2/ar_bench.js` (bench) and `tools/site/ar_site.js` (website). The library has its own bilingual tables (`T`, `T2`) from the Filament Spec Index.
+- Coverage was checked by driving the bench through its states in Arabic (recording with a simulated logger, restore, averages, orientations, comparison, reports, dialogs, validation and file errors) and collecting every string the layer could not translate: none left.
+- Theme and language persist in `localStorage` as `tensile-bench/theme` and `tensile-bench/lang`; the embedded library also receives them by URL and `postMessage`.

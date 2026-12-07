@@ -1,5 +1,30 @@
-Tensile Bench v1.9.3
+Tensile Bench v2.0.0
 ====================
+
+What is new in v2.0.0
+- English and Arabic. The bench, the materials library and the website
+  switch languages with the ع / EN button in the header; English is the
+  default. Arabic is right to left. Unit symbols, material, brand and
+  printer names stay in Latin script; numbers keep their units beside
+  them. Messages, tooltips, dialogs, chart labels and printed reports
+  are translated. Saved data, CSV files and file names stay in English.
+  The bench, library and website share one language setting.
+- New palette after the CriptoKit template: #151515 and #202020 panels,
+  lime #CBFC01 accent, #828282 and #D9D9D9 greys. Dark by default; the
+  light theme keeps the lime accent on warm white. Only the colours
+  were taken from the template.
+- Light mode now covers every tab, including Library and Calibration
+  and equations. The embedded library follows the bench's theme and
+  language.
+- Header controls are icons: channel (play), Instagram (camera), theme
+  (sun / moon) and language (ع / EN). They are original symbols, not
+  the YouTube or Instagram logos.
+- The equation diagrams animate when they scroll into view (lines draw
+  in, arrows push, signals flow, markers pulse). They pause off screen
+  and stay still when the system asks for reduced motion.
+- Library calculator figures redraw only when the load case changes.
+- Fixed: a comparison printed while the alignment force was invalid
+  labelled its time axis "Time from undefined N rising".
 
 What is new in v1.9.3
 - Calibration and equations tab redrawn: every equation has a diagram,

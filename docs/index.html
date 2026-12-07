@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tensile Bench — pull-test your 3D prints with an Arduino and a load cell</title>
 <meta name="description" content="Tensile Bench logs force from an HX711 load cell through an Arduino Nano into Chrome, then turns every pull into peak stress, series statistics and an A4 test certificate. Runs offline on a Windows PC.">
-<meta name="theme-color" content="#071222">
+<meta name="theme-color" content="#0f0f0f">
 <link rel="canonical" href="https://almohands87.github.io/TensileBench/">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>
 document.documentElement.classList.add('js');
-var s=null;try{s=localStorage.getItem('tb-theme');}catch(e){}document.documentElement.setAttribute('data-theme',s==='light'?'light':'dark');
+var s=null;try{s=localStorage.getItem('tensile-bench/theme');}catch(e){}document.documentElement.setAttribute('data-theme',s==='light'?'light':'dark');
 </script>
 <style>
 /* ---------- tokens (DESIGN.md, v1.8 lab-workstation skin) ---------- */
@@ -373,17 +373,376 @@ p{margin:0}
 .cert{max-width:none;container-type:normal}
 .tile dd{font-size:clamp(1.55rem,1.1rem + 1.2vw,2.15rem)}
 .tile dd small{font-size:.42em}
+
+/* ===== v2.0: the CriptoKit template palette (#151515, #202020, lime #CBFC01, greys #828282 / #D9D9D9); dark by default ===== */
+:root[data-theme="dark"]{
+  --chassis:#0f0f0f;--chassis-2:#1a1a1a;--chassis-line:#2c2c2c;--chassis-ink:#ffffff;--chassis-muted:#a3a3a3;
+  --chassis-live:#CBFC01;--chassis-signal:#CBFC01;--chassis-signal-hover:#d8ff3a;--on-chassis-signal:#151515;
+  --signal:#CBFC01;--signal-hover:#d8ff3a;--on-signal:#151515;--run:#CBFC01;--held:#CBFC01;
+  --scope:#101010;--scope-ink:#f2f2f2;--scope-muted:#8c8c8c;--scope-major:#262626;--scope-minor:#1b1b1b;--scope-trace:#CBFC01;
+  --tile:#1b1b1b;--tile-ink:#ffffff;--tile-label:#a3a3a3;
+  --bg:#151515;--surface:#202020;--surface-alt:#1b1b1b;--surface-top:#262626;
+  --line:#2e2e2e;--line-strong:#474747;--ink:#ffffff;--muted:#a3a3a3;
+  --accent-ink:#CBFC01;--warn:#FFB020;--live:#CBFC01;
+  --plot-bg:#101010;--plot-major:#262626;--plot-minor:#1b1b1b;--plot-ink:#f2f2f2;--plot-muted:#8c8c8c;
+  --trace-1:#CBFC01;--trace-2:#4FD1E8;
+  --glow:rgba(203,252,1,.16);--card-edge:rgba(255,255,255,.07);--focus:#CBFC01;color-scheme:dark}
+:root[data-theme="light"]{
+  --chassis:#0f0f0f;--chassis-2:#1a1a1a;--chassis-line:#2c2c2c;--chassis-ink:#ffffff;--chassis-muted:#a3a3a3;
+  --chassis-live:#CBFC01;--chassis-signal:#CBFC01;--chassis-signal-hover:#d8ff3a;--on-chassis-signal:#151515;
+  --signal:#151515;--signal-hover:#2a2a2a;--on-signal:#CBFC01;--run:#3a7d00;--held:#CBFC01;
+  --scope:#101010;--scope-ink:#f2f2f2;--scope-muted:#8c8c8c;--scope-major:#262626;--scope-minor:#1b1b1b;--scope-trace:#CBFC01;
+  --tile:#151515;--tile-ink:#ffffff;--tile-label:#a3a3a3;
+  --bg:#f4f4f1;--surface:#ffffff;--surface-alt:#f8f8f5;--surface-top:#ededE8;
+  --line:#e2e2dc;--line-strong:#b8b8b0;--ink:#151515;--muted:#5c5c5c;
+  --accent-ink:#4F6500;--warn:#9a5b00;--live:#3a7d00;
+  --plot-bg:#ffffff;--plot-major:#dcdcd5;--plot-minor:#efefea;--plot-ink:#151515;--plot-muted:#5c5c5c;
+  --trace-1:#151515;--trace-2:#0E7490;
+  --glow:rgba(203,252,1,.22);--card-edge:#e2e2dc;--focus:#151515;color-scheme:light}
+.hero{background:radial-gradient(55% 65% at 78% 40%,var(--glow),transparent 70%),var(--chassis)}
+.eyebrow{color:#CBFC01;background:rgba(203,252,1,.08);border-color:rgba(203,252,1,.35)}
+.eyebrow .dot{background:#CBFC01;box-shadow:0 0 10px rgba(203,252,1,.7)}
+.chassis .kicker{color:#CBFC01;background:rgba(203,252,1,.08);border-color:rgba(203,252,1,.35)}
+.trace{box-shadow:0 40px 90px -40px rgba(203,252,1,.35),0 2px 8px rgba(0,0,0,.3)}
+.key-primary,.chassis .key-primary{background:#CBFC01;border-color:#CBFC01;color:#151515;box-shadow:0 10px 30px -12px rgba(203,252,1,.7)}
+.key-primary:hover{background:#d8ff3a;border-color:#d8ff3a}
+.tag-new{background:#CBFC01;color:#151515}
+.stat.held dd{color:#CBFC01}
+::selection{background:#CBFC01;color:#151515}
+/* header icons: channel, Instagram, theme, language */
+.head-row .icons{display:flex;align-items:center;gap:6px}
+.icon-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--chassis-line);color:var(--chassis-ink);text-decoration:none;background:transparent;cursor:pointer;font:600 1rem/1 var(--din);padding:0}
+.icon-link:hover,.icon-link:focus-visible{background:#CBFC01;border-color:#CBFC01;color:#151515}
+.icon-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-link svg .fc{fill:currentColor;stroke:none}
+@media (max-width:959px){.head-row .icons .ch{display:none}}
+.menu .menu-icons{display:flex;gap:8px;padding:12px 0}
+/* Arabic: right to left, Arabic face, charts and numbers left to right */
+html[lang=ar] body{font-family:"TB Sans","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+html[dir=rtl] *{letter-spacing:0!important}
+html[dir=rtl] svg,html[dir=rtl] .readout dd,html[dir=rtl] table.series td,html[dir=rtl] .stat dd,html[dir=rtl] .c-curve,html[dir=rtl] code{direction:ltr}
+html[dir=rtl] .brand small{margin-left:0;margin-right:6px}
+html[dir=rtl] .stat{border-left:0;border-right:1px solid var(--chassis-line);padding:26px 22px 26px 16px}
+html[dir=rtl] .stat:nth-child(odd){border-right:0;padding-right:0}
+@media (min-width:900px){html[dir=rtl] .stat:nth-child(odd){border-right:1px solid var(--chassis-line);padding-right:22px}html[dir=rtl] .stat:first-child{border-right:0;padding-right:0}}
+html[dir=rtl] .stat dd small{margin-left:0;margin-right:5px}
+html[dir=rtl] .foot .who{margin-right:0;margin-left:auto}
+html[dir=rtl] .caution{border-radius:12px 0 0 12px}
+@font-face{font-family:'TB Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'TB Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
 </style>
+<script>
+/* ---------- v2.0 language layer ----------
+   The app keeps working in English. This layer swaps visible text nodes and a few attributes to Arabic at the edge,
+   keeps every English source in a WeakMap so the language can be switched live, and translates canvas text as it is drawn.
+   Lookup order: exact phrase → number template ('#' for each number) → pattern rules → ' · ' and ': ' segments. */
+const I18N=(()=>{
+  const KEY='tensile-bench/lang';
+  let lang='en';
+  try{const v=new URLSearchParams(location.search).get('lang')||localStorage.getItem(KEY);if(v==='ar'||v==='en')lang=v;}catch(e){}
+  const D=Object.create(null), T=Object.create(null), RX=[];
+  const SRC=new WeakMap(), OUT=new WeakMap(), ASRC=new WeakMap();
+  const ATTRS=['title','aria-label','placeholder','alt','label'];
+  const NUM=/(?:(?<![\w)\]])[−+-])?(?:\d+(?:[.,]\d+)*|\.\d+)/g;
+  const misses=new Set();
+  const LRI='⁦', PDI='⁩';
+  const iso=n=>/^[−+-]/.test(n)?LRI+n+PDI:n;
+  function add(dict){for(const k in dict){const v=dict[k];if(k.includes('#'))T[k]=v;else D[k]=v;}LC=null;cache.clear();}
+  function rule(re,fn){RX.push([re,fn]);}
+  /* strings that are only a number and an SI unit stay as they are */
+  const UNIT=/^[−+±-]?[\d.,\s±–×−+-]*\s*(?:N|kN|MPa|GPa|mm|mm²|mm\/s|µm|m|s|ms|h|°C|K|%|g\/cm³|kg|kN·m\/kg|kN·m|N·m|Hz)?$/;
+  let LC=null;
+  const cache=new Map();
+  function lookup(k){
+    if(cache.has(k))return cache.get(k);
+    const r=lookup0(k);
+    if(cache.size>4000)cache.clear();
+    cache.set(k,r);return r;
+  }
+  const fill=(r,nums)=>{let i=0;return r.replace(/#(\d)?/g,(m,d)=>iso(nums[d!=null?+d-1:i++]??''));};
+  function direct(k,exact){
+    let r=D[k];if(r!=null)return r;
+    const nums=[];const key=k.replace(NUM,m=>{nums.push(m);return '#';});
+    if(nums.length&&key!==k){r=T[key];if(r!=null)return fill(r,nums);}
+    if(exact)return null;
+    for(const [re,fn] of RX){const m=k.match(re);if(m){const x=fn(m);if(x!=null)return x;}}
+    return ci(k);
+  }
+  const SENT=/(?<=[.!?…])\s+(?=[A-Z0-9¹(“«])/;
+  function lookup0(k){
+    const r=direct(k);if(r!=null)return r;
+    if(/[^.]\.$/.test(k)){const r2=direct(k.slice(0,-1));if(r2!=null)return r2+'.';}
+    /* sentences: longest run of sentences that has a translation, else one sentence at a time */
+    const sen=k.split(SENT);
+    if(sen.length>1){
+      const out=[];let i=0,any=false;
+      while(i<sen.length){
+        let j=sen.length,hit=null;
+        for(;j>i+1;j--){hit=direct(sen.slice(i,j).join(' '),true);if(hit!=null)break;}
+        if(hit==null){j=i+1;hit=tr1(sen[i]);if(hit!==sen[i])any=true;}else any=true;
+        out.push(hit);i=j;
+      }
+      if(any)return out.join(' ');
+    }
+    /* ' · ' lists, then 'Label: value', then short comma lists */
+    if(k.includes(' · ')){const p=k.split(' · '),o=p.map(x=>tr1(x));if(o.some((x,i)=>x!==p[i]))return o.join(' · ');if(p.every(x=>direct(x)===x||UNIT.test(x)||!/[A-Za-z]/.test(x)))return k;}
+    const c=k.match(/^([^:]{2,60}):\s+([\s\S]+)$/);
+    if(c){const h=direct(c[1]);if(h!=null)return h+': '+tr1(c[2]);}
+    if(k.includes(', ')){const p=k.split(', ');if(p.every(x=>x.split(' ').length<=4)){const o=p.map(x=>tr1(x));if(o.some((x,i)=>x!==p[i]))return o.join('، ');}}
+    return null;
+  }
+  function ci(k){
+    if(!LC){LC=Object.create(null);for(const x in D)LC[x.toLowerCase()]=D[x];}
+    return LC[k.toLowerCase()]??null;
+  }
+  /* keep a number with its SI unit, and a bracketed unit, in left-to-right order inside Arabic text */
+  const UNITS='°C|mm²|mm\\/s|mm|µm|MPa|GPa|kN·m\\/kg|kN·m|N·m|kN|g\\/cm³|kg|ms|N|s|h|%|SD|CV|K|Hz';
+  const NUMU=new RegExp('(?<![\\w.\\u2066–-])((?:[−+±-]|±\\s)?\\d[\\d.,]*(?:\\s?[–-]\\s?\\d[\\d.,]*)?\\s?(?:'+UNITS+'))(?![\\w²³/·])','g');
+  const PARU=new RegExp('(?<!\\u2066)\\((?:'+UNITS+')\\)','g');
+  const NEQ=/(?<!\u2066)\(n = \d+\)|(?<![\w(\u2066])n = \d+/g;
+  const bidi=t=>/[\u0600-\u06FF]/.test(t)?t.replace(NUMU,LRI+'$1'+PDI).replace(PARU,m=>LRI+m+PDI).replace(NEQ,m=>LRI+m+PDI):t;
+  const DATE=/(?<![\d\u2066])\d{4}-\d{2}-\d{2}(?:[ T]\d{1,2}:\d{2})?/g;
+  function tr1(s){
+    const m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/);const core=m[2];
+    if(!core)return s;
+    let r;
+    if(!/[A-Za-z]/.test(core)||UNIT.test(core))r=core;
+    else{r=lookup(core);if(r==null){misses.add(core);r=core;}}
+    if(lang==='ar'&&!r.includes(LRI)){
+      /* Arabic text: numbers with units and dates read left to right; Latin-only text with digits is isolated whole */
+      if(/[\u0600-\u06FF]/.test(r))r=bidi(r).replace(DATE,x=>LRI+x+PDI);
+      else if((/\d/.test(r)&&/[^\d.,]/.test(r))||/[°²³/·]/.test(r))r=LRI+r+PDI;
+    }
+    return r===core?s:m[1]+r+m[3];
+  }
+  const tr=s=>lang!=='ar'||s==null?s:tr1(String(s));
+  /* ---- DOM ---- */
+  const SKIP='script,style,[data-i18n],svg.ev,.i18n-skip';
+  const skipped=el=>!el||!!el.closest(SKIP);
+  function doText(n){
+    const cur=n.data;
+    if(OUT.get(n)===cur)return;
+    SRC.set(n,cur);
+    if(lang==='ar'){const t=tr1(cur);if(t!==cur){OUT.set(n,t);n.data=t;return;}}
+    OUT.delete(n);
+  }
+  function doAttr(el,a){
+    const cur=el.getAttribute(a);if(cur==null)return;
+    let o=ASRC.get(el);if(!o){o={};ASRC.set(el,o);}
+    if(o['>'+a]===cur)return;
+    o[a]=cur;
+    if(lang==='ar'){const t=tr1(cur);if(t!==cur){o['>'+a]=t;el.setAttribute(a,t);return;}}
+    delete o['>'+a];
+  }
+  function walk(root){
+    if(root.nodeType===3){if(!skipped(root.parentElement))doText(root);return;}
+    if(root.nodeType!==1||skipped(root))return;
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType===1&&n.matches(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    for(let n=root;n;n=tw.nextNode()){
+      if(n.nodeType===3){if(n.data.trim())doText(n);}
+      else for(const a of ATTRS)if(n.hasAttribute(a))doAttr(n,a);
+    }
+  }
+  let mo=null,busy=false;
+  function observe(){
+    mo=new MutationObserver(list=>{
+      if(busy)return;busy=true;
+      try{for(const m of list){
+        if(m.type==='characterData'){const n=m.target;if(n.data.trim()&&!skipped(n.parentElement))doText(n);}
+        else if(m.type==='attributes'){if(!skipped(m.target))doAttr(m.target,m.attributeName);}
+        else for(const n of m.addedNodes)walk(n);
+      }}finally{busy=false;}
+    });
+    mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+  }
+  /* English source of an element's text, whatever language is showing */
+  function en(el){
+    if(!el)return '';
+    if(el.nodeType===3)return SRC.has(el)?SRC.get(el):el.data;
+    let s='';const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    for(let n=tw.nextNode();n;n=tw.nextNode())s+=SRC.has(n)?SRC.get(n):n.data;
+    return s;
+  }
+  function applyDoc(){
+    const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+    if(!document.__titleEn)document.__titleEn=document.title;
+    document.title=lang==='ar'?tr1(document.__titleEn):document.__titleEn;
+  }
+  function relang(){
+    busy=true;
+    try{
+      const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType===1&&n.matches(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+      for(let n=tw.nextNode();n;n=tw.nextNode()){
+        if(n.nodeType===3){
+          if(!n.data.trim())continue;
+          const src=SRC.has(n)?SRC.get(n):n.data;SRC.set(n,src);
+          const t=lang==='ar'?tr1(src):src;
+          if(t!==src)OUT.set(n,t);else OUT.delete(n);
+          if(n.data!==t)n.data=t;
+        }else for(const a of ATTRS){
+          if(!n.hasAttribute(a))continue;
+          const o=ASRC.get(n)||{};ASRC.set(n,o);
+          const cur=n.getAttribute(a);const src=(o['>'+a]===cur&&o[a]!=null)?o[a]:cur;o[a]=src;
+          const t=lang==='ar'?tr1(src):src;
+          if(t!==src)o['>'+a]=t;else delete o['>'+a];
+          if(cur!==t)n.setAttribute(a,t);
+        }
+      }
+    }finally{busy=false;}
+  }
+  function setLang(v){
+    v=v==='ar'?'ar':'en';if(v===lang)return;
+    lang=v;try{localStorage.setItem(KEY,v);}catch(e){}
+    applyDoc();relang();
+    document.dispatchEvent(new CustomEvent('tb-lang',{detail:{lang}}));
+  }
+  function start(){
+    applyDoc();
+    if(document.body){walk(document.body);observe();}
+    else document.addEventListener('DOMContentLoaded',()=>{walk(document.body);observe();},{once:true});
+  }
+  /* ---- canvas: translate strings as they are drawn or measured ---- */
+  const C2=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+  if(C2){
+    const fill=C2.fillText,stroke=C2.strokeText,meas=C2.measureText;
+    const prep=(ctx,s)=>{
+      if(lang!=='ar'||typeof s!=='string'||!/[A-Za-z]/.test(s))return null;
+      const t=tr1(s);if(t===s||!/[؀-ۿ]/.test(t))return null;
+      const st={d:ctx.direction,a:ctx.textAlign,f:ctx.font};
+      if(st.a==='start')ctx.textAlign='left';else if(st.a==='end')ctx.textAlign='right';
+      ctx.direction='rtl';
+      if(!/TB Sans/.test(st.f))ctx.font=st.f.replace(/(\d+(?:\.\d+)?px)\s+/,'$1 "TB Sans", ');
+      return [t,st];
+    };
+    const back=(ctx,st)=>{ctx.direction=st.d;ctx.textAlign=st.a;ctx.font=st.f;};
+    C2.fillText=function(s,...r){const p=prep(this,s);if(!p)return fill.call(this,s,...r);try{return fill.call(this,p[0],...r);}finally{back(this,p[1]);}};
+    C2.strokeText=function(s,...r){const p=prep(this,s);if(!p)return stroke.call(this,s,...r);try{return stroke.call(this,p[0],...r);}finally{back(this,p[1]);}};
+    C2.measureText=function(s){const p=prep(this,s);if(!p)return meas.call(this,s);try{return meas.call(this,p[0]);}finally{back(this,p[1]);}};
+  }
+  return {add,rule,tr,en,setLang,start,misses,iso,get lang(){return lang;},_force(v){lang=v;cache.clear();},_t:s=>tr1(s)};
+})();
+
+/* ---------- Arabic for the Tensile Bench site (Modern Standard Arabic; unit symbols, part numbers and names stay in Latin script) ---------- */
+(()=>{
+const add=I18N.add, rule=I18N.rule, tr=s=>I18N.tr(s);
+add({
+ 'Tensile Bench — pull-test your 3D prints with an Arduino and a load cell':'Tensile Bench — اختبر شدّ مطبوعاتك ثلاثية الأبعاد باستخدام Arduino وخلية حِمل',
+ 'Skip to content':'تخطَّ إلى المحتوى','Tensile Bench':'Tensile Bench','Sections':'الأقسام','Results':'النتائج','How it works':'كيف يعمل','Features':'المزايا','Hardware':'العتاد',
+ 'Questions':'أسئلة','Library':'المكتبة','YouTube channel: Ahmed Alsarraf':'قناة يوتيوب: أحمد الصراف','Instagram: @a_alsarraf80s':'إنستغرام: @a_alsarraf80s',
+ 'Switch to light theme':'التبديل إلى الوضع الفاتح','Switch to dark theme':'التبديل إلى الوضع الداكن','Light theme':'الوضع الفاتح','Dark theme':'الوضع الداكن',
+ 'Download':'تنزيل','Menu':'القائمة','New: visual equations and calculators':'جديد: معادلات مرسومة وحاسبات هندسية',
+ 'Pull-test your 3D prints on your own bench.':'اختبر شدّ مطبوعاتك ثلاثية الأبعاد على منصتك الخاصة.',
+ 'Tensile Bench logs force from an HX711 load cell through an Arduino Nano, straight into Chrome.':'يسجّل Tensile Bench القوة من خلية حِمل عبر مضخم HX711 و Arduino Nano مباشرةً في Chrome.',
+ 'Every pull becomes peak stress, series statistics and an A4 test certificate.':'تتحول كل سحبة إلى ذروة إجهاد وإحصاءات للسلسلة وشهادة اختبار بحجم A4.',
+ 'Runs offline on a Windows PC.':'يعمل دون اتصال بالإنترنت على حاسوب Windows.','Download Tensile Bench':'تنزيل Tensile Bench','See the source on GitHub':'الشيفرة المصدرية على GitHub',
+ 'Windows PC with Python 3':'حاسوب Windows مع Python 3','Chrome or Edge':'Chrome أو Edge','No account':'دون حساب','works offline':'يعمل دون إنترنت','No account, works offline':'دون حساب، ويعمل دون إنترنت',
+ 'Ready':'جاهز','REC':'تسجيل','Flat':'مسطّح','Upright':'عمودي','Force':'القوة','Peak force':'ذروة القوة','Peak stress':'ذروة الإجهاد','Test time':'زمن الاختبار',
+ 'Force against time for the replayed pull':'القوة مقابل الزمن للسحبة المُعادة','Replay of a recorded pull at 2× speed.':'إعادة تشغيل سحبة مسجّلة بسرعة 2×.',
+ 'Black TINMORRY PETG-CF':'PETG-CF من TINMORRY باللون الأسود','Pull to replay':'السحبة المُعادة','Pause replay':'إيقاف الإعادة مؤقتًا','Pause':'إيقاف مؤقت','Play':'تشغيل','Play replay':'تشغيل الإعادة',
+ 'Measured on this bench':'مقيس على هذه المنصة','Highest peak force':'أعلى ذروة قوة','flat test 1':'الاختبار المسطّح 1','Highest peak force, flat test 1':'أعلى ذروة قوة، الاختبار المسطّح 1',
+ 'Mean peak stress, flat series (n = 3)':'متوسط ذروة الإجهاد، السلسلة المسطّحة (n = 3)','Upright ÷ flat strength':'مقاومة العمودي ÷ المسطّح','same filament':'الفتيلة نفسها',
+ 'Upright ÷ flat strength, same filament':'مقاومة العمودي ÷ المسطّح، بالفتيلة نفسها','/s':'/s','Force readings a second over USB':'قراءة قوة في الثانية عبر USB',
+ 'Same filament, same settings: 22% weaker across the layers.':'الفتيلة نفسها والإعدادات نفسها: أضعف بنسبة 22% عبر الطبقات.',
+ 'Six pulls of black TINMORRY PETG-CF, printed on a Bambu Lab H2S at 265 °C with 0.20 mm layers, 4 walls and 100% infill.':'ست سحبات لفتيلة PETG-CF السوداء من TINMORRY، مطبوعة على Bambu Lab H2S عند 265 °C بطبقات 0.20 mm و4 جدران وحشو 100%.',
+ 'Printed flat, the coupons pull along their layers.':'عند الطباعة مسطّحةً، تُسحب العيّنات على امتداد طبقاتها.','Printed upright, they pull across them.':'وعند الطباعة عموديةً، تُسحب عبرها.',
+ 'along the layers':'على امتداد الطبقات','across the layers':'عبر الطبقات','Flat · along the layers':'مسطّح · على امتداد الطبقات','Upright · across the layers':'عمودي · عبر الطبقات',
+ '· along the layers':'· على امتداد الطبقات','· across the layers':'· عبر الطبقات','Aligned where force first rose past 2 N':'محاذاة عند أول تجاوز للقوة قيمة 2 N',
+ 'Stress against time for six pulls: three flat, three upright.':'الإجهاد مقابل الزمن لست سحبات: ثلاث مسطّحة وثلاث عمودية.','The table beside it lists every value.':'يسرد الجدول المجاور كل القيم.',
+ 'Engineering stress against time from the start of each pull.':'الإجهاد الهندسي مقابل الزمن من بداية كل سحبة.','Hover or tap a curve to read it.':'مرّر المؤشر أو المس منحنى لقراءته.',
+ 'Peak values per pull':'قيم الذروة لكل سحبة','Pull':'السحبة','Force, N':'القوة، N','Stress':'الإجهاد','Stress, MPa':'الإجهاد، MPa','To peak':'حتى الذروة','To peak, s':'حتى الذروة، s',
+ 'Mean':'المتوسط','SD':'SD','CV':'CV','Upright held 78% of flat strength: 42.48 ÷ 54.18 MPa.':'احتفظ العمودي بنسبة 78% من مقاومة المسطّح: 42.48 ÷ 54.18 MPa.',
+ 'n = 3 per orientation.':'n = 3 لكل اتجاه.','Engineering stress = force ÷ original section, 5.2 mm².':'الإجهاد الهندسي = القوة ÷ المقطع الأصلي، 5.2 mm².',
+ 'Pulled on 2 Dec 2026 with a 100 kg cell at about 10 readings a second.':'سُحبت في 2 ديسمبر 2026 بخلية حِمل سعتها 100 kg وبنحو 10 قراءات في الثانية.',
+ 'Four steps':'أربع خطوات','The Nano reads the load cell and streams force over USB.':'يقرأ Nano خلية الحِمل ويبث القوة عبر USB.',
+ 'The bench page records it, holds the peak, and files the test with its print settings.':'تسجّلها صفحة المنصة، وتحتفظ بالذروة، وتحفظ الاختبار مع إعدادات طباعته.',
+ 'Load':'خلية','cell':'الحِمل','USB to PC':'USB إلى الحاسوب','Wire the load cell':'وصّل خلية الحِمل',
+ 'Connect the HX711 to the Nano: DOUT to D5 and SCK to D4.':'وصّل HX711 بلوحة Nano: الطرف DOUT إلى D5 والطرف SCK إلى D4.',
+ 'Upload TensileLogger with the HX711 library by Bogdan Necula.':'ارفع برنامج TensileLogger مع مكتبة HX711 من Bogdan Necula.',
+ 'Connected':'متصل','Load cell':'خلية الحِمل','Needs tare':'يحتاج إلى تصفير','Tare unloaded':'تصفير دون حِمل','Start the bench':'شغّل المنصة',
+ 'Double-click Open_TensileBench.cmd and Chrome opens the bench.':'انقر نقرًا مزدوجًا على Open_TensileBench.cmd فيفتح Chrome المنصة.',
+ 'Choose Connect device, unload the grips, then Tare unloaded.':'اختر «توصيل الجهاز»، وأزل الحِمل عن الفكّين، ثم «تصفير دون حِمل».',
+ 'Material':'المادة','Orientation':'الاتجاه','Nozzle':'الفوهة','layer':'الطبقة','Nozzle · layer':'الفوهة · الطبقة','Area':'المساحة','Load from 3MF':'تحميل من ملف 3MF',
+ 'Describe the coupon':'صِف العيّنة','Pick the material, brand, colour, printer and orientation, then enter the section area.':'اختر المادة والعلامة التجارية واللون والطابعة والاتجاه، ثم أدخل مساحة المقطع.',
+ 'Print settings can come from a Bambu Studio, OrcaSlicer or PrusaSlicer 3MF.':'يمكن أن تأتي إعدادات الطباعة من ملف 3MF من Bambu Studio أو OrcaSlicer أو PrusaSlicer.',
+ 'Status':'الحالة','Recording':'جارٍ التسجيل','Record test':'تسجيل اختبار','Auto stop':'إيقاف تلقائي','Record and auto stop':'التسجيل والإيقاف التلقائي',
+ 'Choose Record test, then start the motor on its own controller.':'اختر «تسجيل اختبار»، ثم شغّل المحرك من وحدة التحكم الخاصة به.',
+ 'When the coupon breaks, auto stop ends the recording and saves the test.':'عندما تنكسر العيّنة، ينهي الإيقاف التلقائي التسجيل ويحفظ الاختبار.','Stop the motor.':'أوقف المحرك.',
+ 'Built for the bench':'مصمم للمنصة','What you get':'ما الذي تحصل عليه','The numbers a test machine reports, kept with the print settings that produced them.':'الأرقام التي تعطيها آلة الاختبار، محفوظة مع إعدادات الطباعة التي أنتجتها.',
+ 'Auto stop after the break':'إيقاف تلقائي بعد الكسر','New':'جديد',
+ 'Once force passes 20 N, recording ends when it stays below 10 % of the peak for 1 s.':'بعد أن تتجاوز القوة 20 N، ينتهي التسجيل عندما تبقى دون 10 % من الذروة لمدة 1 s.',
+ 'It only reads the samples, so peak force, stress and time are exactly as measured.':'يقرأ العيّنات فقط، لذا تبقى ذروة القوة والإجهاد والزمن كما قيست تمامًا.',
+ 'XY against Z strength':'مقاومة XY مقابل Z',
+ 'Pair a flat series with an upright one printed the same way and read the strength retention, here 78.4 % (95 % CI 76.2–80.7 %), with a Welch t-test.':'قارن سلسلة مسطّحة بسلسلة عمودية مطبوعة بالطريقة نفسها، واقرأ نسبة الاحتفاظ بالمقاومة، وهي هنا 78.4 % (فترة ثقة 95 %: 76.2–80.7 %)، مع اختبار ويلش (Welch t-test).',
+ 'It prints on the report too.':'وتُطبع في التقرير أيضًا.','Statistics in every table':'إحصاءات في كل جدول','Each series ends in Mean, SD and CV rows.':'تنتهي كل سلسلة بصفوف المتوسط و SD و CV.',
+ 'Series split by material, brand, colour, printer, orientation, print profile, nozzle and spool, so different settings never average together.':'تُفصل السلاسل حسب المادة والعلامة التجارية واللون والطابعة والاتجاه وملف الطباعة والفوهة والبكرة، فلا تُجمع إعدادات مختلفة في متوسط واحد.',
+ 'Compare pulls':'مقارنة السحبات','Overlay any tests, aligned at rising force, at peak or at recording start.':'اعرض أي اختبارات متراكبة، بمحاذاة عند القوة الصاعدة أو الذروة أو بداية التسجيل.',
+ 'Hover or tap a curve to read its time, force and stress.':'مرّر المؤشر أو المس منحنى لقراءة زمنه وقوته وإجهاده.','Property map':'خريطة الخصائص',
+ 'One point per series, on the axes you choose: strength, strength per weight (σ/ρ, beam and panel indices for lightweight parts), nozzle temperature, layer height, infill and more, with ±1 SD bars.':'نقطة لكل سلسلة على المحاور التي تختارها: المقاومة، والمقاومة لكل وزن (σ/ρ ومؤشرا العارضة واللوح للأجزاء الخفيفة)، وحرارة الفوهة، وارتفاع الطبقة، والحشو وغيرها، مع أشرطة ±1 SD.',
+ 'Settings from your slicer':'إعدادات من برنامج التقطيع','Load a 3MF project from Bambu Studio, OrcaSlicer or PrusaSlicer to fill in the material, printer and print settings.':'حمّل مشروع 3MF من Bambu Studio أو OrcaSlicer أو PrusaSlicer لملء المادة والطابعة وإعدادات الطباعة.',
+ 'The file is read in the browser.':'يُقرأ الملف داخل المتصفح.','A certificate for every pull':'شهادة لكل سحبة',
+ 'An A4 report with a report number, specimen preparation, results with statistics, the curve on graph paper, test conditions and sign-off boxes.':'تقرير بحجم A4 يتضمن رقم التقرير، وتحضير العيّنة، والنتائج مع الإحصاءات، والمنحنى على ورق رسم بياني، وظروف الاختبار، وخانات التوقيع.',
+ 'Your data stays on your PC':'بياناتك تبقى على حاسوبك','Results live in the browser and in a folder beside the launcher, with the newest 30 snapshots kept as backups.':'تُحفظ النتائج في المتصفح وفي مجلد بجانب المشغّل، مع الاحتفاظ بآخر 30 لقطة نسخًا احتياطية.',
+ 'Export any test as CSV.':'صدّر أي اختبار بصيغة CSV.','A4 test report for flat test 1: peak force 284.5 N, peak stress 54.72 MPa.':'تقرير اختبار A4 للاختبار المسطّح 1: ذروة القوة 284.5 N، ذروة الإجهاد 54.72 MPa.',
+ 'Tensile test report':'تقرير اختبار الشد','Uniaxial tension':'شد أحادي المحور','force against time':'القوة مقابل الزمن','Uniaxial tension · force against time':'شد أحادي المحور · القوة مقابل الزمن',
+ 'Brand':'العلامة التجارية','Colour':'اللون','Black':'أسود','Printer':'الطابعة','Section':'المقطع','Start load':'قوة البدء','Date':'التاريخ','Time to peak':'الزمن حتى الذروة',
+ 'Specimen preparation':'تحضير العيّنة','Bed':'السرير','Layer':'الطبقة','Nozzle Ø':'قطر الفوهة','Walls':'الجدران','Infill':'الحشو','Fan':'المروحة','Annealed':'ملدّن','No':'لا',
+ 'Force (N) against time (s)':'القوة (N) مقابل الزمن (s)','Tested by':'أجرى الاختبار','Checked by':'دقّقه','The A4 report Tensile Bench prints for flat test 1.':'تقرير A4 الذي يطبعه Tensile Bench للاختبار المسطّح 1.',
+ 'Parts list':'قائمة القطع','What you need':'ما الذي تحتاجه','The parts this bench runs on.':'القطع التي تعمل بها هذه المنصة.',
+ 'Motion stays on its own controller, so the pulling frame is yours to choose.':'تبقى الحركة على وحدة تحكم مستقلة، فاختيار إطار السحب متروك لك.',
+ 'Microcontroller':'المتحكم الدقيق','Arduino Nano (classic)':'Arduino Nano (الكلاسيكي)','CH340 USB clones work.':'تعمل النسخ المتوافقة ذات CH340.',
+ 'Pick the actual board and port in the Arduino IDE.':'اختر اللوحة والمنفذ الفعليين في Arduino IDE.','Load cell amplifier':'مضخم خلية الحِمل','HX711 board':'لوحة HX711',
+ 'DOUT to D5':'DOUT إلى D5','SCK to D4.':'SCK إلى D4.','DOUT to D5, SCK to D4.':'DOUT إلى D5، و SCK إلى D4.','Its RATE pin sets 10 or 80 readings a second.':'يحدد طرف RATE فيها 10 أو 80 قراءة في الثانية.',
+ '100 kg cell on this bench':'خلية سعتها 100 kg على هذه المنصة','Calibrate with a known mass: new factor = old factor × displayed ÷ known force.':'عايِر بكتلة معلومة: المعامل الجديد = المعامل القديم × القوة المعروضة ÷ القوة المعلومة.',
+ 'Pulling frame':'إطار السحب','Motorised':'بمحرك','with its own controller':'مع وحدة تحكم خاصة به','Motorised, with its own controller':'بمحرك ووحدة تحكم خاصة به',
+ 'This bench uses a ZK-SMC02.':'تستخدم هذه المنصة ZK-SMC02.','Tensile Bench records force; it does not drive the motor.':'يسجّل Tensile Bench القوة، ولا يتحكم في المحرك.',
+ 'Computer':'الحاسوب','Desktop Chrome or Edge':'Chrome أو Edge على الحاسوب','for Web Serial.':'لاستخدام Web Serial.','Desktop Chrome or Edge, for Web Serial.':'Chrome أو Edge على الحاسوب، لاستخدام Web Serial.',
+ 'No other installs.':'لا حاجة إلى تثبيت أي شيء آخر.','Arduino library':'مكتبة Arduino','HX711 Arduino Library':'HX711 Arduino Library',
+ 'By Bogdan Necula, from the Arduino IDE library manager.':'من Bogdan Necula، عبر مدير المكتبات في Arduino IDE.','Check your limits.':'تحقّق من حدودك.',
+ 'The 100 kg rating covers the load cell only.':'سعة 100 kg تخص خلية الحِمل وحدها.','The frame, grips and fasteners each have their own limits.':'للإطار والفكّين والمثبتات حدود خاصة بكل منها.',
+ 'Before you build':'قبل أن تبني',"Does it measure strain or Young's modulus?":'هل يقيس الانفعال أو معامل يونغ؟','No.':'لا.',
+ 'Tensile Bench records force against time, and time is not displacement.':'يسجّل Tensile Bench القوة مقابل الزمن، والزمن ليس إزاحة.',
+ 'Strain, modulus and elongation at break need crosshead displacement, which is on the roadmap.':'يحتاج الانفعال ومعامل المرونة والاستطالة عند الكسر إلى إزاحة الرأس المتحرك، وهي ضمن الخطة القادمة.',
+ 'How accurate is it?':'ما مدى دقته؟','As accurate as your calibration.':'دقته بقدر دقة معايرتك.','Tare the unloaded cell, then hang a known reference load.':'صفّر الخلية دون حِمل، ثم علّق حِملًا مرجعيًا معلومًا.',
+ 'If the reading is off, set new factor = old factor × displayed force ÷ known force as':'إذا كانت القراءة غير صحيحة، فاضبط المعامل الجديد = المعامل القديم × القوة المعروضة ÷ القوة المعلومة قيمةً لـ',
+ 'in the sketch, upload it, and check again across your force range.':'في البرنامج، ثم ارفعه وتحقّق مرة أخرى على مدى القوى الذي تستخدمه.',
+ 'At 10 readings a second a very fast peak can fall between samples.':'عند 10 قراءات في الثانية قد تقع ذروة سريعة جدًا بين عيّنتين.',
+ 'Does it run on a Mac or Linux?':'هل يعمل على Mac أو Linux؟','It is built and tested on Windows.':'بُني واختُبر على Windows.',
+ 'The launcher is plain Python 3 and Web Serial runs in Chrome on other systems, but those are not tested.':'المشغّل مكتوب بلغة Python 3 فقط، و Web Serial يعمل في Chrome على الأنظمة الأخرى، لكنها غير مختبرة.',
+ 'Is any of my data uploaded?':'هل تُرفع أي من بياناتي؟','Results stay in your browser and in a folder beside the launcher.':'تبقى النتائج في متصفحك وفي مجلد بجانب المشغّل.',
+ '3MF files are read in the browser and are not copied anywhere.':'تُقرأ ملفات 3MF داخل المتصفح ولا تُنسخ إلى أي مكان.','Which browsers work?':'ما المتصفحات التي تعمل؟',
+ 'Desktop Chrome or Edge.':'Chrome أو Edge على الحاسوب.','They support Web Serial, which the bench uses to talk to the Nano over USB.':'يدعمان Web Serial الذي تستخدمه المنصة للتواصل مع Nano عبر USB.',
+ 'Does auto stop stop the motor?':'هل يوقف الإيقاف التلقائي المحرك؟','It ends the recording and saves the test; the motor keeps running on its own controller until you stop it.':'ينهي التسجيل ويحفظ الاختبار؛ ويستمر المحرك في العمل على وحدة تحكمه حتى توقفه أنت.',
+ 'Untick “Stop recording after the break” for materials that neck and sag slowly, such as TPU.':'ألغِ خيار «إيقاف التسجيل بعد الكسر» للمواد التي تتخصّر وتترهل ببطء، مثل TPU.',
+ 'Can I use my own pulling frame?':'هل يمكنني استخدام إطار السحب الخاص بي؟','Yes.':'نعم.','Tensile Bench only records force, and the motor runs on its own controller.':'يسجّل Tensile Bench القوة فقط، ويعمل المحرك على وحدة تحكم مستقلة.',
+ 'Start recording before the grips move.':'ابدأ التسجيل قبل أن يتحرك الفكّان.','Auto stop ends it after the break, or choose End recording yourself.':'ينهيه الإيقاف التلقائي بعد الكسر، أو اختر «إنهاء التسجيل» بنفسك.',
+ 'Free and open source':'مجاني ومفتوح المصدر','MIT licence':'رخصة MIT','Free and open source, MIT licence':'مجاني ومفتوح المصدر، برخصة MIT','Build the bench.':'ابنِ المنصة.','Pull your first coupon.':'واسحب عيّنتك الأولى.',
+ 'One download holds the bench page, the Arduino sketch and the launcher.':'تنزيل واحد يضم صفحة المنصة وبرنامج Arduino والمشغّل.',
+ 'Extract it, double-click Open_TensileBench.cmd, and connect your Nano.':'فكّ الضغط، وانقر نقرًا مزدوجًا على Open_TensileBench.cmd، ثم وصّل Nano.','Extract it':'فكّ الضغط',
+ 'double-click Open_TensileBench.cmd':'وانقر نقرًا مزدوجًا على Open_TensileBench.cmd','and connect your Nano.':'ثم وصّل Nano.','Read the setup guide':'اقرأ دليل الإعداد',
+ 'Tensile Bench v2.0.0 by Ahmed Alsarraf':'Tensile Bench v2.0.0 من إعداد أحمد الصراف','Elsewhere':'روابط أخرى','YouTube':'يوتيوب','Instagram':'إنستغرام','GitHub':'GitHub',
+ "Data on this page: six pulls recorded on 2 December 2026, taken from the bench's own results file.":'بيانات هذه الصفحة: ست سحبات سُجّلت في 2 ديسمبر 2026، مأخوذة من ملف نتائج المنصة نفسها.',
+ '2 Dec 2026.':'2 ديسمبر 2026.','2 Dec 2026':'2 ديسمبر 2026','Printed upright':'عند الطباعة عموديةً','they pull across them.':'تُسحب عبرها.',
+ 'Choose Connect device':'اختر «توصيل الجهاز»','unload the grips':'وأزل الحِمل عن الفكّين','then Tare unloaded.':'ثم «تصفير دون حِمل».'
+});
+for(const k of ['PETG-CF','TINMORRY','PETG-CF · TINMORRY','HX711','E+','E−','A−','A+','VCC','GND','DT','SCK','Nano','5V','D5','D4','USB-SERIAL CH340','COUNTS_PER_KG','TB-20261202-B574','Bambu Lab H2S','v2.0.0','http://127.0.0.1:8765/'])add({[k]:k});
+add({'Test #':'الاختبار #','Final reading: peak # N, # MPa.':'القراءة النهائية: الذروة # N، و # MPa.'});
+rule(/^Test (\d+)$/,m=>'الاختبار '+m[1]);
+})();
+
+if(I18N.lang==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}
+I18N.start();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head chassis" id="top">
   <div class="wrap head-row">
-    <a class="brand" href="#top"><img src="assets/logo-72.png" width="36" height="36" alt=""><span><b>Tensile Bench</b><small>v1.9.3</small></span></a>
+    <a class="brand" href="#top"><img src="assets/logo-72.png" width="36" height="36" alt=""><span><b>Tensile Bench</b><small>v2.0.0</small></span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#results">Results</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a><a href="library.html">Library</a>
     </nav>
+    <div class="icons"><a class="icon-link ch" href="https://www.youtube.com/@AhmedAlsarraf" target="_blank" rel="noopener" aria-label="YouTube channel: Ahmed Alsarraf" title="YouTube channel: Ahmed Alsarraf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path class="fc" d="M10 8.4v7.2l6-3.6z"/></svg></a><a class="icon-link ch" href="https://www.instagram.com/a_alsarraf80s/" target="_blank" rel="noopener" aria-label="Instagram: @a_alsarraf80s" title="Instagram: @a_alsarraf80s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.3h3l1.7-2.4h6.2l1.7 2.4h3a1.2 1.2 0 0 1 1.2 1.2v8.3a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 17.8V9.5a1.2 1.2 0 0 1 1.2-1.2z"/><circle cx="12" cy="13.5" r="3.3"/><circle class="fc" cx="17.6" cy="10.9" r=".9"/></svg></a><button class="icon-link i18n-skip lang-btn" type="button" lang="ar" aria-label="العربية" title="العربية">ع</button></div>
     <button class="key key-quiet icon-key theme-btn" type="button" aria-label="Switch to dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
     <a class="key key-primary" href="https://github.com/Almohands87/TensileBench/archive/refs/heads/main.zip">Download</a>
     <button class="key key-quiet icon-key menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
@@ -392,6 +751,7 @@ p{margin:0}
   </div>
   <nav class="menu" id="menu" aria-label="Sections" hidden>
     <a href="#results">Results</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#hardware">Hardware</a><a href="#faq">Questions</a><a href="library.html">Library</a>
+    <div class="menu-icons"><a class="icon-link" href="https://www.youtube.com/@AhmedAlsarraf" target="_blank" rel="noopener" aria-label="YouTube channel: Ahmed Alsarraf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path class="fc" d="M10 8.4v7.2l6-3.6z"/></svg></a><a class="icon-link" href="https://www.instagram.com/a_alsarraf80s/" target="_blank" rel="noopener" aria-label="Instagram: @a_alsarraf80s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.3h3l1.7-2.4h6.2l1.7 2.4h3a1.2 1.2 0 0 1 1.2 1.2v8.3a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 17.8V9.5a1.2 1.2 0 0 1 1.2-1.2z"/><circle cx="12" cy="13.5" r="3.3"/><circle class="fc" cx="17.6" cy="10.9" r=".9"/></svg></a><button class="icon-link i18n-skip lang-btn" type="button" lang="ar" aria-label="العربية" title="العربية">ع</button></div>
     <button class="key key-quiet theme-btn" type="button" aria-label="Switch to dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><span class="theme-word">Dark theme</span></button>
   </nav>
 </header>
@@ -602,7 +962,7 @@ p{margin:0}
 
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div class="who"><img src="assets/logo-72.png" width="32" height="32" alt=""><span>Tensile Bench v1.9.3 by Ahmed Alsarraf</span></div>
+    <div class="who"><img src="assets/logo-72.png" width="32" height="32" alt=""><span>Tensile Bench v2.0.0 by Ahmed Alsarraf</span></div>
     <nav aria-label="Elsewhere">
       <a href="https://www.youtube.com/@AhmedAlsarraf">YouTube</a>
       <a href="https://www.instagram.com/a_alsarraf80s/">Instagram</a>
@@ -650,7 +1010,7 @@ function syncTheme() {
 themeBtns.forEach(b => b.addEventListener('click', () => {
   const next = themeNow() === 'dark' ? 'light' : 'dark';
   root.dataset.theme = next;
-  try { localStorage.setItem('tb-theme', next); } catch (e) {}
+  try { localStorage.setItem('tensile-bench/theme', next); } catch (e) {}
   syncTheme(); drawProof();
 }));
 sysDark.addEventListener('change', () => { if (!root.dataset.theme) { syncTheme(); drawProof(); } });
@@ -817,6 +1177,11 @@ new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { plotBox.class
 
 /* ---------- start ---------- */
 heroDraw(); drawProof();
+const langBtns = [...document.querySelectorAll('.lang-btn')];
+const syncLang = () => langBtns.forEach(b => { const ar = I18N.lang === 'ar'; b.textContent = ar ? 'EN' : 'ع'; b.lang = ar ? 'en' : 'ar'; const t = ar ? 'English' : 'العربية'; b.setAttribute('aria-label', t); b.title = t; });
+langBtns.forEach(b => b.addEventListener('click', () => I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar')));
+document.addEventListener('tb-lang', () => { syncLang(); syncTheme(); heroDraw(); drawProof(); });
+syncLang();
 hero.t = hero.pull.t.at(-1); heroRender();
 if (!reduced.matches) setPlaying(true); else setPlaying(false);
 let rz = 0, wH = ui.scope.clientWidth, wP = plotBox.clientWidth;

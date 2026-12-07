@@ -14,3 +14,9 @@
 
 Every patch in `build_lib.py` asserts its anchor appears exactly once, so a changed source fails loudly instead of silently.
 Copy the output to the repo root (next to TensileBench.html) and to `docs/` for the website.
+
+
+## v2.0
+- `libtheme.css`: the CriptoKit palette for the library, dark by default and light under `:root[data-theme=light]`, with every hard-coded map and table colour moved to a token.
+- `lib_v2.js`: light family colours, theme toggle, shared `tensile-bench/theme` and `tensile-bench/lang` settings, `tb-prefs` messages from the bench, and calculator figures that redraw only when the load case changes.
+- The top bar has icon buttons for the channel, Instagram, theme and language. The library opens in English unless Arabic was chosen.

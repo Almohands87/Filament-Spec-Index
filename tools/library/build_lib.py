@@ -5,8 +5,8 @@ here = pathlib.Path(__file__).parent
 src = (here / 'spec.html').read_text(encoding='utf-8')
 new = (here / 'newfil.js').read_text(encoding='utf-8')
 eng = (here / 'eng.js').read_text(encoding='utf-8') + '\n' + (here / 'eng2.js').read_text(encoding='utf-8')
-ext = (here / 'eqviz.js').read_text(encoding='utf-8') + '\n' + (here / 'libext.js').read_text(encoding='utf-8') + '\n' + (here / 'libext2.js').read_text(encoding='utf-8')
-css = (here / 'lib.css').read_text(encoding='utf-8') + '\n' + (here / 'eqviz.css').read_text(encoding='utf-8')
+ext = (here / 'eqviz.js').read_text(encoding='utf-8') + '\n' + (here / 'libext.js').read_text(encoding='utf-8') + '\n' + (here / 'libext2.js').read_text(encoding='utf-8') + '\n' + (here / 'lib_v2.js').read_text(encoding='utf-8')
+css = (here / 'lib.css').read_text(encoding='utf-8') + '\n' + (here / 'eqviz.css').read_text(encoding='utf-8') + '\n' + (here / 'libtheme.css').read_text(encoding='utf-8')
 
 parts = dict(re.findall(r'//@@(\w+)\n(.*?)(?=//@@|\Z)', new, re.S))
 assert set(parts) == {'M', 'EXT', 'SAFETY', 'AR_M', 'AR_X'}, parts.keys()
@@ -46,7 +46,15 @@ h = once(h, '<div class="wrap">\n  <header class="hd">',
          '<path d="M4 18 L9 8 L13 14 L16 6 L20 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>'
          '<span><b>Tensile Bench</b><small>Materials library</small></span></a>'
          '<nav aria-label="Site"><a href="index.html">Home</a><a href="library.html" aria-current="page">Library</a>'
-         '<a href="https://github.com/Almohands87/TensileBench">GitHub</a></nav></div>\n  <header class="hd">')
+         '<a href="https://github.com/Almohands87/TensileBench">GitHub</a></nav>'
+         '<div class="tbi"><a class="ico" href="https://www.youtube.com/@AhmedAlsarraf" target="_blank" rel="noopener" aria-label="YouTube: Ahmed Alsarraf" title="YouTube: Ahmed Alsarraf">'
+         '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path class="fc" d="M10 8.4v7.2l6-3.6z"/></svg></a>'
+         '<a class="ico" href="https://www.instagram.com/a_alsarraf80s/" target="_blank" rel="noopener" aria-label="Instagram: @a_alsarraf80s" title="Instagram: @a_alsarraf80s">'
+         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.3h3l1.7-2.4h6.2l1.7 2.4h3a1.2 1.2 0 0 1 1.2 1.2v8.3a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 17.8V9.5a1.2 1.2 0 0 1 1.2-1.2z"/><circle cx="12" cy="13.5" r="3.3"/><circle class="fc" cx="17.6" cy="10.9" r=".9"/></svg></a>'
+         '<button class="ico themeico" type="button" data-act="theme" aria-label="Switch to light mode" title="Switch to light mode">'
+         '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></svg>'
+         '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 14.7A8 8 0 0 1 9.3 4.4 8 8 0 1 0 19.6 14.7z"/></svg></button>'
+         '<button class="ico langico" type="button" data-act="lang" data-v="ar" lang="ar" aria-label="العربية" title="العربية">ع</button></div></div>\n  <header class="hd">')
 # --- data: new filaments, ratings, safety, Arabic ---
 h = once(h, '\n];\n\nconst EXT = {', '\n' + parts['M'] + '];\n\nconst EXT = {')
 h = once(h, 'const EXT = {\n', 'const EXT = {\n' + parts['EXT'])
@@ -117,6 +125,43 @@ h = once(h, "  else if(a==='lang'){setLang(v); return;}",
 h = once(h, "  if(a==='open'&&S.open){",
          "  if(a==='eopen'&&S.eopen){requestAnimationFrame(()=>{const el=document.getElementById('eng-'+S.eopen); if(el) el.scrollIntoView({block:'center',behavior:'smooth'});});}\n"
          "  if(a==='open'&&S.open){")
+
+# ================= v2.0: template palette, light theme, shared theme and language with the bench =================
+h = once(h, '<head>\n', '<head>\n<script>(()=>{let t=null;try{t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("tensile-bench/theme");}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark";})();</script>\n')
+h = once(h, "let L=(navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en';\ntry{const sv=localStorage.getItem('fsi-lang'); if(sv==='ar'||sv==='en') L=sv;}catch(e){}",
+         "let L='en';\ntry{const sv=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tensile-bench/lang')||localStorage.getItem('fsi-lang'); if(sv==='ar'||sv==='en') L=sv;}catch(e){}")
+h = once(h, "function setLang(v){L=v; try{localStorage.setItem('fsi-lang',v);}catch(e){}",
+         "function setLang(v){L=v; try{localStorage.setItem('fsi-lang',v);localStorage.setItem('tensile-bench/lang',v);}catch(e){}")
+h = once(h, "  lb.textContent=T[L].lang;\n",
+         "  lb.textContent=T[L].lang;\n"
+         "  const tl=document.querySelector('.topbar .langico');\n"
+         "  if(tl){tl.dataset.v=L==='ar'?'en':'ar';tl.textContent=L==='ar'?'EN':'ع';tl.lang=L==='ar'?'en':'ar';tl.setAttribute('aria-label',L==='ar'?'English':'العربية');tl.title=tl.getAttribute('aria-label');}\n"
+         "  setTheme(document.documentElement.dataset.theme,false);\n")
+h = once(h, "  else if(a==='units'||a.startsWith('sel:')||a.startsWith('calc:')) libAct(a,v);\n",
+         "  else if(a==='units'||a.startsWith('sel:')||a.startsWith('calc:')) libAct(a,v);\n"
+         "  else if(a==='theme'){setTheme(isLight()?'dark':'light',true);}\n")
+# colours that follow the theme
+h = once(h, 'Your test series are white stars.', 'Your test series are the outlined stars.')
+h = once(h, 'سلاسل اختباراتك تظهر كنجوم بيضاء.', 'سلاسل اختباراتك تظهر كنجوم محاطة بإطار.')
+h = once(h, "const famCol=id=>id==='you'?'#FFFFFF':famOf(id).c;", "const famCol=id=>id==='you'?YOU_C():famOf(id).c;")
+h = once(h, "concat(st.c==='sd'?[{id:'you',label:t2('you'),c:'#FFFFFF'}]:[])", "concat(st.c==='sd'?[{id:'you',label:t2('you'),c:YOU_C()}]:[])")
+h = once(h, "' fill=\"#08111d\" stroke=\"'+col+'\" stroke-width=\"1.7\"':' fill=\"'+col+'\" stroke=\"#08111d\" stroke-width=\".9\"'",
+         "' style=\"fill:var(--void)\" stroke=\"'+col+'\" stroke-width=\"1.7\"':' fill=\"'+col+'\" style=\"stroke:var(--void)\" stroke-width=\".9\"'")
+h = once(h, "fill=\"#fff\" stroke=\"#FFD166\" stroke-width=\"1.8\"", "style=\"fill:var(--you);stroke:var(--you-edge)\" stroke-width=\"1.8\"")
+h = once(h, "!sel.some(it=>it.kind==='you')?fc:SERIES;", "!sel.some(it=>it.kind==='you')?fc:SERIES_C();")
+assert h.count('stroke="rgba(255,255,255,.06)"') == 2
+h = h.replace('stroke="rgba(255,255,255,.06)"', 'style="stroke:var(--gl)"')
+# calculator figure in its own slot, drawn in the page language and only when the drawing changes
+h = once(h, "  const lb=L==='ar'?{total:'F (الإجمالي)',free:'حر',restrained:'مقيد',comp:'ضغط',here:'σ = σ_y أعلى القضيب'}:null;\n", "")
+h = once(h, "k==='beam'?EV.beam(i.bc,false,lb)", "k==='beam'?EV.beam(i.bc,false)")
+h = once(h, "k==='thermal'?EV.thermal(lb):k==='specific'?EV.hang(lb):EV.combined();", "k==='thermal'?EV.thermal():k==='specific'?EV.hang():EV.combined();")
+h = once(h, '<div class="cpanel" id="cinputs"></div></div><div id="cout"></div></div>\';', '<div class="cpanel" id="cinputs"></div></div><div id="cfig"></div><div id="cout"></div></div>\';')
+h = once(h, "  h=h.replace('<div class=\"tscroll\">',calcFig(r)+'<div class=\"tscroll\">');\n", "")
+h = once(h, "  set('cout',calcOut(r));\n}", "  set('cout',calcOut(r));\n  updFig(r);\n}")
+h = once(h, "    document.getElementById('cout').innerHTML=calcOut(calcRun());}", "    {const r=calcRun(); document.getElementById('cout').innerHTML=calcOut(r); updFig(r);}}")
+h = once(h, "    const r=calcRun(); document.getElementById('cout').innerHTML=calcOut(r);}", "    const r=calcRun(); document.getElementById('cout').innerHTML=calcOut(r); updFig(r);}")
+h = once(h, '<meta name="theme-color" content="#08111d">', '<meta name="theme-color" content="#151515">') if '<meta name="theme-color" content="#08111d">' in h else h
+
 out = here / 'library.html'
 out.write_text(h, encoding='utf-8')
 print(out, len(h.encode()), 'bytes')

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(()=>{let t=null;try{t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("tensile-bench/theme");}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark";})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Materials Library — Tensile Bench</title>
@@ -480,37 +481,162 @@ td.est .ltr{font-style:italic}
 .err{color:#F2705B;font-size:12px}
 @media (max-width:760px){.calcg{grid-template-columns:1fr}}
 
-/* ===== equation diagrams (eqviz.js): landing-page navy with green inputs and yellow results ===== */
-.ev{display:block;width:100%;height:auto;background:#0b1a29;border:1px solid rgba(124,192,255,.16);border-radius:10px;direction:ltr;font-family:"TB Sans","IBM Plex Sans","Segoe UI",system-ui,sans-serif}
-.ev text{font-size:11.5px;fill:#d8e3ee;letter-spacing:0}
+/* ===== equation diagrams (eqviz.js): template palette, dark by default, light with [data-theme=light] ===== */
+.ev{--ev-bg:#181818;--ev-edge:rgba(255,255,255,.07);--ev-ink:#ededed;--ev-dim:#9a9a9a;--ev-l:#a3a3a3;--ev-l2:#3c3c3c;
+  --ev-g:#4FD1E8;--ev-y:#CBFC01;--ev-b:#f2f2f2;--ev-o:#FF8A4C;--ev-z:#8a8a8a;
+  --ev-body:#262626;--ev-wall:#1f1f1f;--ev-hatch:#575757;--ev-gl:rgba(79,209,232,.11);--ev-yl:rgba(203,252,1,.14);--ev-bl:rgba(255,255,255,.04);
+  --ev-scr:#0d0d0d;--ev-scr-ink:#CBFC01;--ev-trk:#2a2a2a;--ev-fy2:#CBFC01;--ev-fy2-edge:#CBFC01;
+  display:block;width:100%;height:auto;background:var(--ev-bg);border:1px solid var(--ev-edge);border-radius:10px;direction:ltr;
+  font-family:"TB Sans","IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light] .ev{--ev-bg:#f7f7f3;--ev-edge:rgba(21,21,21,.10);--ev-ink:#1c1c1c;--ev-dim:#5c5c5c;--ev-l:#6b6b6b;--ev-l2:#cfcfc8;
+  --ev-g:#0E7490;--ev-y:#5F7D00;--ev-b:#151515;--ev-o:#C2410C;--ev-z:#8a8a84;
+  --ev-body:#ecece6;--ev-wall:#e2e2db;--ev-hatch:#a0a098;--ev-gl:rgba(14,116,144,.09);--ev-yl:rgba(203,252,1,.42);--ev-bl:rgba(21,21,21,.04);
+  --ev-scr:#151515;--ev-scr-ink:#CBFC01;--ev-trk:#e4e4de;--ev-fy2:#CBFC01;--ev-fy2-edge:#5F7D00}
+.ev text{font-size:11.5px;fill:var(--ev-ink);letter-spacing:0}
 .ev .t-s{font-size:10px}.ev .t-big{font-size:17px;font-weight:600}.ev .t-i{font-style:italic}
 .ev .t-m{font-family:"TB Mono","IBM Plex Mono",Consolas,monospace;font-size:12.5px}
-.ev .t-d,.ev .t-l{fill:#93a8bf}.ev .t-g{fill:#4cd18b}.ev .t-y{fill:#ffd166}.ev .t-b{fill:#5ab4ff}.ev .t-o{fill:#ffb86b}.ev .t-z{fill:#ffc21a}
-.ev .l{stroke:#93a8bf;stroke-width:1.4;fill:none}.ev .l2{stroke:#4a627b;stroke-width:1.1;fill:none}
-.ev .g{stroke:#4cd18b;stroke-width:1.8;fill:none}.ev .y{stroke:#ffd166;stroke-width:2;fill:none}.ev .b{stroke:#5ab4ff;stroke-width:2.2;fill:none}
-.ev .o{stroke:#ffb86b;stroke-width:1.6;fill:none}.ev .z{stroke:#ffc21a;stroke-width:2;fill:none}.ev .w{stroke:#fff;stroke-width:1.6;fill:none}
-.ev .d{stroke-dasharray:5 4}.ev .thin{stroke-width:1.2;opacity:.7}
-.ev .fl{fill:#93a8bf}.ev .fl2{fill:#4a627b}.ev .fg{fill:#4cd18b}.ev .fy{fill:#ffd166}.ev .fb{fill:#5ab4ff}.ev .fo{fill:#ffb86b}.ev .fz{fill:#ffc21a}.ev .fw{fill:#fff}
-.ev .body{fill:#17304a;stroke:#93a8bf;stroke-width:1.3}
-.ev .wall{fill:#10243a;stroke:none}.ev .hatch{stroke:#5d7690;stroke-width:1}
-.ev .pg{fill:rgba(76,209,139,.10);stroke:#4cd18b;stroke-width:1.3}.ev .py{fill:rgba(255,209,102,.12);stroke:#ffd166;stroke-width:1.5}
-.ev .pgm{fill:rgba(76,209,139,.16);stroke:#4cd18b;stroke-width:1.5}
-.ev .scr{fill:#06101b;stroke:#93a8bf;stroke-width:1.2}
-.ev .fg2{fill:#4cd18b;opacity:.85}.ev .fy2{fill:#ffd166;opacity:.9}
-.ev .fgl{fill:rgba(76,209,139,.12)}.ev .fyl{fill:rgba(255,209,102,.16)}.ev .fbl{fill:rgba(90,180,255,.07)}
-.ev .trk{fill:#152b42}
-.ev .ext{fill:rgba(255,209,102,.14);stroke:#ffd166;stroke-width:1.4;stroke-dasharray:4 3}
-.ev .hole{fill:#0b1a29;stroke:#93a8bf;stroke-width:1.3}
-.ev .el{fill:rgba(255,209,102,.10);stroke:#93a8bf;stroke-width:1.3}
-.ev .na{stroke:#93a8bf;stroke-width:1;stroke-dasharray:3 3;fill:none}
-.ev .act .body{stroke:#ffd166;stroke-width:2.2}.ev .off{opacity:.32}
 .ev .sb,.ev .sp{font-size:8.5px}
+.ev .t-d,.ev .t-l{fill:var(--ev-dim)}.ev .t-g{fill:var(--ev-g)}.ev .t-y{fill:var(--ev-y)}.ev .t-b{fill:var(--ev-b)}.ev .t-o{fill:var(--ev-o)}.ev .t-z{fill:var(--ev-dim)}
+.ev .t-scr{fill:var(--ev-scr-ink)}
+.ev .l{stroke:var(--ev-l);stroke-width:1.4;fill:none}.ev .l2{stroke:var(--ev-l2);stroke-width:1.1;fill:none}
+.ev .g{stroke:var(--ev-g);stroke-width:1.8;fill:none}.ev .y{stroke:var(--ev-y);stroke-width:2;fill:none}.ev .b{stroke:var(--ev-b);stroke-width:2.2;fill:none}
+.ev .o{stroke:var(--ev-o);stroke-width:1.6;fill:none}.ev .z{stroke:var(--ev-z);stroke-width:2;fill:none}.ev .w{stroke:var(--ev-ink);stroke-width:1.6;fill:none}
+.ev .d{stroke-dasharray:5 4}.ev .thin{stroke-width:1.2;opacity:.7}
+.ev .fl{fill:var(--ev-l)}.ev .fl2{fill:var(--ev-l2)}.ev .fg{fill:var(--ev-g)}.ev .fy{fill:var(--ev-y)}.ev .fb{fill:var(--ev-b)}.ev .fo{fill:var(--ev-o)}.ev .fz{fill:var(--ev-z)}.ev .fw{fill:var(--ev-ink)}
+.ev .body{fill:var(--ev-body);stroke:var(--ev-l);stroke-width:1.3}
+.ev .wall{fill:var(--ev-wall);stroke:none}.ev .hatch{stroke:var(--ev-hatch);stroke-width:1}
+.ev .pg{fill:var(--ev-gl);stroke:var(--ev-g);stroke-width:1.3}.ev .py{fill:var(--ev-yl);stroke:var(--ev-y);stroke-width:1.5}
+.ev .pgm{fill:var(--ev-gl);stroke:var(--ev-g);stroke-width:1.5}
+.ev .scr{fill:var(--ev-scr);stroke:var(--ev-l);stroke-width:1.2}
+.ev .fg2{fill:var(--ev-g);opacity:.85}.ev .fy2{fill:var(--ev-fy2);stroke:var(--ev-fy2-edge);stroke-width:1}
+.ev .fgl{fill:var(--ev-gl)}.ev .fyl{fill:var(--ev-yl)}.ev .fbl{fill:var(--ev-bl)}
+.ev .trk{fill:var(--ev-trk)}
+.ev .ext{fill:var(--ev-yl);stroke:var(--ev-y);stroke-width:1.4;stroke-dasharray:4 3}
+.ev .hole{fill:var(--ev-bg);stroke:var(--ev-l);stroke-width:1.3}
+.ev .el{fill:var(--ev-yl);stroke:var(--ev-l);stroke-width:1.3}
+.ev .na{stroke:var(--ev-l);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.ev .act .body{stroke:var(--ev-y);stroke-width:2.2}.ev .off{opacity:.32}
+.ev .rider{opacity:.9}
+/* ---- light animations: once on reveal (.in), loops only while on screen (.vis) ---- */
+@media (prefers-reduced-motion:no-preference){
+  .ev .draw{stroke-dasharray:1;stroke-dashoffset:1}
+  .ev.in .draw{animation:ev-draw 1.5s cubic-bezier(.4,0,.2,1) forwards}
+  .ev .pop{opacity:0}
+  .ev.in .pop{animation:ev-pop .55s ease-out forwards;animation-delay:var(--dl,1s)}
+  .ev .seq{opacity:0}
+  .ev.in .seq{animation:ev-pop .35s ease-out forwards;animation-delay:calc(var(--i,0) * 70ms + .15s)}
+  .ev .slide{transform-box:fill-box}
+  .ev.in .slide{animation:ev-slide 1.3s cubic-bezier(.2,.8,.2,1) .4s both}
+  .ev .bar-in{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+  .ev.in .bar-in{animation:ev-bar 1.3s cubic-bezier(.2,.8,.2,1) .3s forwards}
+  .ev .grow-c{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+  .ev.in .grow-c{animation:ev-bar 1s cubic-bezier(.2,.8,.2,1) 1s forwards}
+  .ev .flow{stroke-dasharray:5 4}
+  .ev .push,.ev .breathe,.ev .breathe-x,.ev .grow-x,.ev .sway,.ev .pulse,.ev .flowx,.ev .flowy{transform-box:fill-box}
+  .ev .breathe{transform-origin:50% 0}.ev .breathe-x{transform-origin:0 50%}.ev .grow-x{transform-origin:0 50%}.ev .sway,.ev .pulse{transform-origin:50% 50%}
+  .ev.vis .flow{animation:ev-flow 1s linear infinite}
+  .ev.vis .push{animation:ev-push 1.8s ease-in-out infinite alternate}
+  .ev.vis .breathe{animation:ev-breathe 2.8s ease-in-out infinite alternate}
+  .ev.vis .breathe-x{animation:ev-breathe-x 2.6s ease-in-out infinite alternate}
+  .ev.vis .grow-x{animation:ev-grow-x 2.6s ease-in-out infinite alternate}
+  .ev.vis .sway{animation:ev-sway 2.4s ease-in-out infinite alternate}
+  .ev.vis .pulse{animation:ev-pulse 2.2s ease-in-out infinite}
+  .ev.vis .flowx{animation:ev-flowx 2.2s ease-in-out infinite alternate}
+  .ev.vis .flowy{animation:ev-flowy 1.6s linear infinite}
+  .ev:not(.vis) *{animation-play-state:paused!important}
+}
+@keyframes ev-draw{to{stroke-dashoffset:0}}
+@keyframes ev-pop{from{opacity:0}to{opacity:1}}
+@keyframes ev-slide{from{transform:translateX(var(--sx,-40px));opacity:.2}to{transform:none;opacity:1}}
+@keyframes ev-bar{to{transform:scaleX(1)}}
+@keyframes ev-flow{to{stroke-dashoffset:-9}}
+@keyframes ev-push{from{transform:translate(0,0)}to{transform:translate(var(--dx,0),var(--dy,0))}}
+@keyframes ev-breathe{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@keyframes ev-breathe-x{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+@keyframes ev-grow-x{from{transform:scaleX(.15)}to{transform:scaleX(1)}}
+@keyframes ev-sway{from{transform:rotate(-12deg)}to{transform:rotate(9deg)}}
+@keyframes ev-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes ev-flowx{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes ev-flowy{from{transform:translateY(-4px);opacity:.4}50%{opacity:1}to{transform:translateY(4px);opacity:.4}}
+
+/* ===== v2.0 library skin: the CriptoKit template palette (#151515, #202020, lime #CBFC01, greys #828282 / #D9D9D9),
+   dark by default and a matching light theme. The bench passes its theme and language to the embedded library. ===== */
+:root{
+  --void:#151515;--panel:#1b1b1b;--panel2:#202020;--panel3:#2a2a2a;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
+  --text:#f2f2f2;--dim:#a3a3a3;--dim2:#828282;
+  --accent:#CBFC01;--accent-ink:#CBFC01;--on-accent:#151515;--held:#CBFC01;--chassis:#0f0f0f;--glow:rgba(203,252,1,.13);
+  --sel-bg:rgba(203,252,1,.13);--ring:rgba(203,252,1,.22);--gl:rgba(255,255,255,.06);--axl:#5a5a5a;--better:rgba(203,252,1,.05);
+  --lbl:#d4d4d4;--halo:#151515;--you:#ffffff;--you-edge:#CBFC01;--tipbg:#202020;--hit:rgba(255,255,255,.06);
+  --me:rgba(203,252,1,.09);--refrow:rgba(79,209,232,.10);--good:#7CFFB2;--badc:#FFB020;--err:#FF7A6B;
+  --c-min:#4FD1E8;--c-est:#FFB020;--c-meas:#ffffff;--c-user:#FF6B9A;--fx-bg:#0f0f0f;--fx-edge:#CBFC01;
+  --box:rgba(79,209,232,.16);--box-edge:#4FD1E8;--tds:#7CFFB2;
+  --wy:#A9DDC2;--wn:#E8CE94;--warnt:#E8A99B;--okt:#8FD9B4;--okbg:rgba(78,203,143,.1);--midbg:rgba(242,184,76,.1);--lowbg:rgba(242,112,91,.1)
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --void:#f4f4f1;--panel:#ffffff;--panel2:#f8f8f5;--panel3:#ededE8;
+  --line:rgba(21,21,21,.09);--line2:rgba(21,21,21,.18);
+  --text:#151515;--dim:#5c5c5c;--dim2:#6e6e6e;
+  --accent:#5F7D00;--accent-ink:#4F6500;--on-accent:#151515;--held:#4F6500;--chassis:#ffffff;--glow:rgba(203,252,1,.35);
+  --sel-bg:rgba(203,252,1,.35);--ring:rgba(95,125,0,.22);--gl:rgba(21,21,21,.07);--axl:#9a9a92;--better:rgba(203,252,1,.14);
+  --lbl:#3b3b3b;--halo:#ffffff;--you:#151515;--you-edge:#4F6500;--tipbg:#ffffff;--hit:rgba(21,21,21,.05);
+  --me:rgba(203,252,1,.28);--refrow:rgba(14,116,144,.08);--good:#047857;--badc:#B45309;--err:#C62828;
+  --c-min:#0E7490;--c-est:#B45309;--c-meas:#151515;--c-user:#BE185D;--fx-bg:#f4f4f1;--fx-edge:#5F7D00;
+  --box:rgba(14,116,144,.12);--box-edge:#0E7490;--tds:#047857;
+  --t1:#2563EB;--t2:#0F9F84;--t3:#C77A0A;--t4:#D9480F;
+  --ok:#047857;--warn:#B45309;--bad:#C62828;
+  --wy:#047857;--wn:#92400E;--warnt:#B91C1C;--okt:#047857;--okbg:rgba(4,120,87,.08);--midbg:rgba(180,83,9,.08);--lowbg:rgba(198,40,40,.08)
+}
+:root[data-theme=light] body{background:var(--void);color:var(--text)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:#CBFC01;color:#151515}
+.topbar .mark{background:linear-gradient(135deg,#CBFC01,#8fb300);box-shadow:0 8px 24px -10px rgba(203,252,1,.7)}
+.topbar .mark svg path{stroke:#151515}
+.hd{background:radial-gradient(45% 160% at 88% 0%,var(--glow),transparent 70%),var(--chassis)}
+.tabs{background:linear-gradient(180deg,var(--void) 72%,transparent)}
+.tab[aria-selected="true"]{background:#CBFC01;color:#151515}
+.chip[aria-pressed="true"]{background:var(--sel-bg);border-color:var(--accent)}
+.sfield input:focus,.rqi input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.amap .gl{stroke:var(--gl)}.amap .axl{stroke:var(--axl)}.amap .axh{fill:var(--axl)}.amap .better{fill:var(--better)}
+.amap .lbl{fill:var(--lbl);stroke:var(--halo)}.amap .lbl-hl{fill:var(--text);stroke:var(--halo)}.amap .lbl-you{fill:var(--you-edge);stroke:var(--halo)}
+.amap .hbg{stroke:var(--c-est)}
+.mtip{background:var(--tipbg);color:var(--text)}
+.youbox{background:var(--me)}
+.rank tr.me td{background:var(--me)}.rank tr.ref td{background:var(--refrow)}.rank tr.hit td{background:var(--hit)}
+.rank td.good,.seltab td.ok .mg,.ctab td.ok{color:var(--good)}.rank td.bad,.seltab td.unk,.ctab td.warnc{color:var(--badc)}
+.seltab td.bad,.seltab td.bad .mg,.ctab td.bad,.err,.rqi input[aria-invalid=true]{color:var(--err)}
+.rqi input[aria-invalid=true]{border-color:var(--err)}
+.rank th.mh{background:var(--panel3)}
+.cpill.isref{background:var(--sel-bg)}
+.cpill em,.idxhelp a,.note a,.br-v a,.srcl a,.xtable sup,details.learn>summary::before{color:var(--accent-ink)}
+.trk{background:var(--gl)}
+.vt-min{color:var(--c-min)}.vt-est{color:var(--c-est)}.vt-meas{color:var(--c-meas)}.vt-user{color:var(--c-user)}
+.bx .bb{fill:var(--box);stroke:var(--box-edge)}.bx .bm{stroke:var(--text)}.bx .bd{fill:var(--you-edge)}
+.bx .tds,.bx .tdsz{stroke:var(--tds)}.bx .tdsl{fill:var(--tds)}
+.fml .fx{background:var(--fx-bg);border-inline-start-color:var(--fx-edge)}
+.wy{color:var(--wy)}.wn{color:var(--wn)}.warnt{color:var(--warnt)}
+.tl-ok em,.c-high{background:var(--okbg);color:var(--okt)}.c-medium{background:var(--midbg);color:var(--wn)}.c-low,.tl-no em{background:var(--lowbg);color:var(--warnt)}
+:root[data-theme=light] .sw{box-shadow:0 0 0 1px rgba(0,0,0,.18) inset}
+:root[data-theme=light] .card,:root[data-theme=light] .chart,:root[data-theme=light] .cpanel,:root[data-theme=light] .selform{box-shadow:0 1px 2px rgba(21,21,21,.04)}
+/* the old text language button gives way to the icon row in the top bar */
+.hd .langbtn{display:none}
+.topbar .tbi{display:flex;align-items:center;gap:6px;margin-inline-start:6px}
+.topbar .ico{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:999px;border:1px solid var(--line2);
+  color:var(--text);background:transparent;cursor:pointer;text-decoration:none;font:600 14px var(--dsp);transition:background .15s,color .15s,border-color .15s}
+.topbar .ico:hover,.topbar .ico:focus-visible{background:#CBFC01;border-color:#CBFC01;color:#151515}
+.topbar .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.topbar .ico svg .fc{fill:currentColor;stroke:none}
+.topbar .ico .i-moon{display:none}
+:root[data-theme=light] .topbar .ico .i-sun{display:none}
+:root[data-theme=light] .topbar .ico .i-moon{display:block}
+@media (max-width:560px){.topbar{flex-wrap:wrap;row-gap:8px}.topbar .tbi{margin-inline-start:auto}}
 
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 L9 8 L13 14 L16 6 L20 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><b>Tensile Bench</b><small>Materials library</small></span></a><nav aria-label="Site"><a href="index.html">Home</a><a href="library.html" aria-current="page">Library</a><a href="https://github.com/Almohands87/TensileBench">GitHub</a></nav></div>
+  <div class="topbar"><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 L9 8 L13 14 L16 6 L20 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><b>Tensile Bench</b><small>Materials library</small></span></a><nav aria-label="Site"><a href="index.html">Home</a><a href="library.html" aria-current="page">Library</a><a href="https://github.com/Almohands87/TensileBench">GitHub</a></nav><div class="tbi"><a class="ico" href="https://www.youtube.com/@AhmedAlsarraf" target="_blank" rel="noopener" aria-label="YouTube: Ahmed Alsarraf" title="YouTube: Ahmed Alsarraf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path class="fc" d="M10 8.4v7.2l6-3.6z"/></svg></a><a class="ico" href="https://www.instagram.com/a_alsarraf80s/" target="_blank" rel="noopener" aria-label="Instagram: @a_alsarraf80s" title="Instagram: @a_alsarraf80s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.3h3l1.7-2.4h6.2l1.7 2.4h3a1.2 1.2 0 0 1 1.2 1.2v8.3a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 17.8V9.5a1.2 1.2 0 0 1 1.2-1.2z"/><circle cx="12" cy="13.5" r="3.3"/><circle class="fc" cx="17.6" cy="10.9" r=".9"/></svg></a><button class="ico themeico" type="button" data-act="theme" aria-label="Switch to light mode" title="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 14.7A8 8 0 0 1 9.3 4.4 8 8 0 1 0 19.6 14.7z"/></svg></button><button class="ico langico" type="button" data-act="lang" data-v="ar" lang="ar" aria-label="العربية" title="العربية">ع</button></div></div>
   <header class="hd">
     <div class="eyebrow">FDM material selection</div>
     <h1>Filament Spec Index</h1>
@@ -1841,13 +1967,13 @@ ppsgf:{f:'كبريتيد بولي فينيلين مقوّى بألياف زجا�
 
 
 /* ================= language ================= */
-let L=(navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en';
-try{const sv=localStorage.getItem('fsi-lang'); if(sv==='ar'||sv==='en') L=sv;}catch(e){}
+let L='en';
+try{const sv=new URLSearchParams(location.search).get('lang')||localStorage.getItem('tensile-bench/lang')||localStorage.getItem('fsi-lang'); if(sv==='ar'||sv==='en') L=sv;}catch(e){}
 const t=k=>T[L][k];
 /* must be a function: a const would freeze at load time and never
    follow a language switch — this was the bug behind mixed-language text */
 const isAr=()=>L==='ar';
-function setLang(v){L=v; try{localStorage.setItem('fsi-lang',v);}catch(e){}
+function setLang(v){L=v; try{localStorage.setItem('fsi-lang',v);localStorage.setItem('tensile-bench/lang',v);}catch(e){}
   document.documentElement.lang=v; document.documentElement.dir=T[v].dir; applyChrome(); render();}
 /* localised material field: falls back to English when a translation is missing */
 const mf=(m,key)=>(L==='ar'&&AR_M[m.id]&&AR_M[m.id][key])?AR_M[m.id][key]:m[key==='f'?'full':key==='n'?'note':key==='p'?'pros':key==='c'?'cons':key==='u'?'use':'avoid'];
@@ -2317,9 +2443,9 @@ function scatter(sel){
   const W=330,H=250,P=36, xs=v=>P+v/MAX.hdt*(W-P-14), ys=v=>H-P-v/MAX.tensile*(H-P-18);
   let s='<section class="chart"><h4>'+t('charts')[7]+' <em>'+t('chartsU')[7]+'</em></h4>'+
     '<svg viewBox="0 0 '+W+' '+H+'" class="scatter" role="img" aria-label="Tensile strength against heat deflection temperature">';
-  [0,65,130,195,260].forEach(t=>{s+='<line x1="'+xs(t)+'" y1="14" x2="'+xs(t)+'" y2="'+(H-P)+'" stroke="rgba(255,255,255,.06)"/>'+
+  [0,65,130,195,260].forEach(t=>{s+='<line x1="'+xs(t)+'" y1="14" x2="'+xs(t)+'" y2="'+(H-P)+'" style="stroke:var(--gl)"/>'+
     '<text x="'+xs(t)+'" y="'+(H-P+14)+'" font-family="var(--mono)" font-size="8" fill="#5C6A7D" text-anchor="middle">'+t+'</text>';});
-  [0,40,80,120,160].forEach(v=>{s+='<line x1="'+P+'" y1="'+ys(v)+'" x2="'+(W-14)+'" y2="'+ys(v)+'" stroke="rgba(255,255,255,.06)"/>'+
+  [0,40,80,120,160].forEach(v=>{s+='<line x1="'+P+'" y1="'+ys(v)+'" x2="'+(W-14)+'" y2="'+ys(v)+'" style="stroke:var(--gl)"/>'+
     '<text x="'+(P-7)+'" y="'+(ys(v)+3)+'" font-family="var(--mono)" font-size="8" fill="#5C6A7D" text-anchor="end">'+v+'</text>';});
   M.filter(m=>m.hdt>0).forEach(m=>{const on=sel.some(x=>x.id===m.id);
     s+='<circle cx="'+xs(m.hdt)+'" cy="'+ys(m.tensile)+'" r="'+(3+m.tough*.45)+'" fill="'+tc(m.nozzle[1])+'" opacity="'+(on?.9:.13)+'"/>';});
@@ -2770,150 +2896,166 @@ ENG.push(
 const XSRC=[{"l":"MakeItFrom: 6061 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/6061-T6-Aluminum"},{"l":"MakeItFrom: 7075 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/7075-T6-Aluminum"},{"l":"MakeItFrom: A356.0 T6 Cast Aluminum","u":"https://www.makeitfrom.com/material-properties/A356.0-T6-Cast-Aluminum"},{"l":"MakeItFrom: 6082 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/6082-T6-Aluminum"},{"l":"MakeItFrom: 6063 T6 Aluminum","u":"https://www.makeitfrom.com/material-properties/6063-T6-Aluminum"},{"l":"MakeItFrom: 5083 H116 Aluminum","u":"https://www.makeitfrom.com/material-properties/5083-H116-Aluminum"},{"l":"MakeItFrom: 1100 O Aluminum","u":"https://www.makeitfrom.com/material-properties/1100-O-Aluminum"},{"l":"MakeItFrom: 2024 T3 Aluminum","u":"https://www.makeitfrom.com/material-properties/2024-T3-Aluminum"},{"l":"MakeItFrom: 5052 H32 Aluminum","u":"https://www.makeitfrom.com/material-properties/5052-H32-Aluminum"},{"l":"MakeItFrom: Cold Drawn 1018 Carbon Steel","u":"https://www.makeitfrom.com/material-properties/Cold-Drawn-1018-Carbon-Steel"},{"l":"MakeItFrom: Cold Drawn 1045 Carbon Steel","u":"https://www.makeitfrom.com/material-properties/Cold-Drawn-1045-Carbon-Steel"},{"l":"MakeItFrom: 4130 SCM430 G41300 Cr Mo Steel","u":"https://www.makeitfrom.com/material-properties/SAE-AISI-4130-SCM430-G41300-Cr-Mo-Steel"},{"l":"MakeItFrom: Normalized 4130 Cr Mo Steel vs 4340 SNCM439 G43400 Ni Cr Mo Steel","u":"https://www.makeitfrom.com/compare/Normalized-4130-Cr-Mo-Steel/SAE-AISI-4340-SNCM439-G43400-Ni-Cr-Mo-Steel"},{"l":"MakeItFrom: A36 SS400 S275 Structural Carbon Steel vs Normalized 4130 Cr Mo Steel","u":"https://www.makeitfrom.com/compare/ASTM-A36-SS400-S275-Structural-Carbon-Steel/Normalized-4130-Cr-Mo-Steel"},{"l":"AISC 360 design values (E = 29,000 ksi, G = 11,200 ksi)","u":null},{"l":"EN 1993-1-1 §3.2.6 (E, G, ν, α) and EN 1993-1-2 (k at 20 °C): Eurocode 3 design values","u":null},{"l":"MakeItFrom: Annealed 304 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/Annealed-304-Stainless-Steel"},{"l":"MakeItFrom: Annealed 316 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/Annealed-316-Stainless-Steel"},{"l":"MakeItFrom: Grade 65 45 12 SAE D4512 ISO 450 10 Ductile Cast Iron","u":"https://www.makeitfrom.com/material-properties/ASTM-Grade-65-45-12-SAE-D4512-ISO-450-10-Ductile-Cast-Iron"},{"l":"MakeItFrom: Annealed 410 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/Annealed-410-Stainless-Steel"},{"l":"MakeItFrom: S17400 17 4 PH Alloy 630 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/UNS-S17400-17-4-PH-Alloy-630-Stainless-Steel"},{"l":"MakeItFrom: Annealed Grade 5 Titanium","u":"https://www.makeitfrom.com/material-properties/Annealed-Grade-5-Titanium"},{"l":"MakeItFrom: Grade 30 or 200 ISO 200 EN JL 1030 F12101 Grey Cast Iron","u":"https://www.makeitfrom.com/material-properties/ASTM-Grade-30-or-200-ISO-200-EN-JL-1030-F12101-Grey-Cast-Iron"},{"l":"MakeItFrom: S32205 Stainless Steel","u":"https://www.makeitfrom.com/material-properties/UNS-S32205-Stainless-Steel"},{"l":"MakeItFrom: C11000 CW004A Electrolytic Tough Pitch Copper","u":"https://www.makeitfrom.com/material-properties/UNS-C11000-CW004A-Electrolytic-Tough-Pitch-Copper"},{"l":"MakeItFrom: Annealed OS050 C11000 Copper","u":"https://www.makeitfrom.com/material-properties/Annealed-OS050-C11000-Copper"},{"l":"MakeItFrom: C93200 SAE 660 Bearing Bronze","u":"https://www.makeitfrom.com/material-properties/UNS-C93200-SAE-660-Bearing-Bronze"},{"l":"MakeItFrom: Half Hard H02 C36000 Brass","u":"https://www.makeitfrom.com/material-properties/Half-Hard-H02-C36000-Brass"},{"l":"MakeItFrom: AZ31B H24 Magnesium","u":"https://www.makeitfrom.com/material-properties/AZ31B-H24-Magnesium"},{"l":"MakeItFrom: AZ91D M11916 Magnesium vs 512.0 512.0 F formerly B514.0 SG42A A05120 Cast Aluminum","u":"https://www.makeitfrom.com/compare/AZ91D-M11916-Magnesium/512.0-512.0-F-formerly-B514.0-SG42A-A05120-Cast-Aluminum"},{"l":"MakeItFrom: AZ91D M11916 Magnesium","u":"https://www.makeitfrom.com/material-properties/AZ91D-M11916-Magnesium"},{"l":"MakeItFrom: Zamak 3 AG40A Z33520 Mazak 3 Zinc Alloy","u":"https://www.makeitfrom.com/material-properties/Zamak-3-ASTM-AG40A-Z33520-Mazak-3-Zinc-Alloy"},{"l":"MakeItFrom: Nickel Alloy 625 N06625 NA21 vs Nickel Alloy 718 N07718 NA51","u":"https://www.makeitfrom.com/compare/Nickel-Alloy-625-N06625-NA21/Nickel-Alloy-718-N07718-NA51"},{"l":"MakeItFrom: Nickel Alloy 718 N07718 NA51","u":"https://www.makeitfrom.com/material-properties/Nickel-Alloy-718-N07718-NA51"},{"l":"MakeItFrom: Dry 30 Percent Glass Fiber 30 GF PA 6 6","u":"https://www.makeitfrom.com/material-properties/Dry-30-Percent-Glass-Fiber-30-GF-PA-6-6"},{"l":"Engineering ToolBox: linear thermal expansion coefficients","u":"https://www.engineeringtoolbox.com/linear-expansion-coefficients-d_95.html"},{"l":"Engineering ToolBox: thermoplastics, physical properties","u":"https://www.engineeringtoolbox.com/physical-properties-thermoplastics-d_808.html"},{"l":"Engineering ToolBox: thermal conductivity of common materials","u":"https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html"},{"l":"Engineering ToolBox: thermal conductivity of plastics","u":"https://www.engineeringtoolbox.com/thermal-conductivity-plastics-d_1786.html"},{"l":"Engineering ToolBox: piping materials, expansion coefficients","u":"https://www.engineeringtoolbox.com/pipes-temperature-expansion-coefficients-d_48.html"},{"l":"MakeItFrom: Alumina Aluminum Oxide Al2O3 vs Silicon Nitride Si3N4","u":"https://www.makeitfrom.com/compare/Alumina-Aluminum-Oxide-Al2O3/Silicon-Nitride-Si3N4"},{"l":"MakeItFrom: Silicon Carbide SiC vs Zirconia Zirconium Dioxide ZrO2","u":"https://www.makeitfrom.com/compare/Silicon-Carbide-SiC/Zirconia-Zirconium-Dioxide-ZrO2"},{"l":"MakeItFrom: 6061 T6 Aluminum vs Grade 2 3.7035 R50400 Titanium","u":"https://www.makeitfrom.com/compare/6061-T6-Aluminum/Grade-2-3.7035-R50400-Titanium"},{"l":"MakeItFrom: Annealed 4140 Cr Mo Steel vs Grade 2 3.7035 R50400 Titanium","u":"https://www.makeitfrom.com/compare/Annealed-4140-Cr-Mo-Steel/Grade-2-3.7035-R50400-Titanium"},{"l":"MakeItFrom: Yttria Partially Stabilized Zirconia TZP","u":"https://www.makeitfrom.com/material-properties/Yttria-Partially-Stabilized-Zirconia-TZP"},{"l":"MakeItFrom: Pressureless Sintered Silicon Nitride","u":"https://www.makeitfrom.com/material-properties/Pressureless-Sintered-Silicon-Nitride"},{"l":"Victrex PEEK 450G datasheet","u":"https://www.victrex.com/en/downloads/datasheets/victrex-peek-450g"},{"l":"MakeItFrom: Unfilled PEI","u":"https://www.makeitfrom.com/material-properties/Unfilled-PEI"},{"l":"MakeItFrom: 40 Percent Glass Fiber 40 GF PPS","u":"https://www.makeitfrom.com/material-properties/40-Percent-Glass-Fiber-40-GF-PPS"},{"l":"MakeItFrom: 4140 SCM440 G41400 Cr Mo Steel","u":"https://www.makeitfrom.com/material-properties/SAE-AISI-4140-SCM440-G41400-Cr-Mo-Steel"},{"l":"NETZSCH polymer database: silicone rubber (Q)","u":"https://polymers.netzsch.com/Materials/Details/59"},{"l":"Diab Divinycell H datasheet","u":"https://revchem.com/file-type/application-pdf/page/166/"},{"l":"Diab Divinycell H datasheet (older edition, via LBNL)","u":"https://www-eng.lbl.gov/~ecanderssen/Composite_Design/Divynicell/H_DS.pdf"}];
 const ENGX={"al6061":{"cte":[24,0],"k":[170,0],"cp":[900,0],"nu":[0.33,0],"G":[26,0],"hb":[93,0],"fat":[96,0],"tmax":[170,0],"sol":[580,0]},"al7075":{"cte":[23,1],"k":[130,1],"cp":[870,1],"nu":[0.32,1],"G":[26,1],"hb":[150,1],"fat":[160,1],"tmax":[200,1],"sol":[480,1]},"a356":{"cte":[21,2],"k":[150,2],"cp":[900,2],"nu":[0.33,2],"G":[26,2],"hb":[80,2],"fat":[90,2],"tmax":[170,2],"sol":[570,2]},"al6082":{"cte":[23,3],"k":[160,3],"cp":[900,3],"nu":[0.33,3],"G":[26,3],"hb":[93,3],"fat":[95,3],"tmax":[170,3],"sol":[580,3]},"al6063":{"cte":[23,4],"k":[200,4],"cp":[900,4],"nu":[0.33,4],"hb":[73,4],"fat":[70,4],"tmax":[160,4],"sol":[620,4]},"al5083":{"cte":[24,5],"k":[120,5],"cp":[900,5],"nu":[0.33,5],"G":[26,5],"hb":[83,5],"fat":[160,5],"tmax":[190,5],"sol":[580,5]},"al1100":{"cte":[24,6],"k":[220,6],"cp":[900,6],"nu":[0.33,6],"G":[26,6],"hb":[23,6],"fat":[35,6],"tmax":[180,6],"sol":[640,6]},"al2024":{"cte":[23,7],"k":[120,7],"cp":[880,7],"nu":[0.33,7],"G":[27,7],"hb":[120,7],"kic":[25,7],"fat":[140,7],"tmax":[200,7],"sol":[500,7]},"al5052":{"cte":[24,8],"k":[140,8],"cp":[900,8],"nu":[0.33,8],"G":[26,8],"hb":[60,8],"fat":[120,8],"tmax":[190,8],"sol":[610,8]},"s1018":{"cte":[12,9],"k":[52,9],"cp":[470,9],"nu":[0.29,9],"G":[73,9],"hb":[140,9],"fat":[270,9],"tmax":[400,9],"sol":[1420,9]},"s1045":{"cte":[12,10],"k":[51,10],"cp":[470,10],"nu":[0.29,10],"G":[72,10],"hb":[190,10],"fat":[370,10],"tmax":[400,10],"sol":[1420,10]},"s4130":{"cte":[13,11],"k":[43,11],"cp":[470,11],"nu":[0.29,11],"G":[73,11],"tmax":[420,11],"sol":[1420,11]},"s4340":{"cte":[13,12],"k":[44,12],"nu":[0.29,12],"tmax":[430,12]},"a36":{"cte":[11,13],"k":[50,13],"cp":[470,13],"nu":[0.3,14],"G":[77,14],"tmax":[400,13],"sol":[1420,13]},"s235":{"cte":[12,15],"k":[53,15],"nu":[0.3,15],"G":[81,15]},"s355":{"cte":[12,15],"k":[53,15],"nu":[0.3,15],"G":[81,15]},"ss304":{"cte":[17,16],"k":[16,16],"cp":[480,16],"nu":[0.28,16],"G":[77,16],"hb":[170,16],"fat":[210,16],"tmax":[710,16],"sol":[1400,16]},"ss316":{"cte":[16,17],"k":[15,17],"cp":[470,17],"nu":[0.28,17],"G":[78,17],"hb":[190,17],"fat":[210,17],"tmax":[590,17],"sol":[1380,17]},"di65":{"cte":[11,18],"k":[36,18],"cp":[490,18],"nu":[0.29,18],"G":[65,18],"hb":[180,18],"kic":[23,18],"tmax":[290,18],"sol":[1120,18]},"ss410":{"cte":[11,19],"k":[30,19],"cp":[480,19],"nu":[0.28,19],"G":[76,19],"hb":[190,19],"fat":[190,19],"tmax":[710,19],"sol":[1480,19]},"ph174h900":{"cte":[11,20],"k":[17,20],"cp":[480,20],"nu":[0.28,20],"G":[75,20],"tmax":[850,20],"sol":[1400,20]},"ph174h1025":{"cte":[11,20],"k":[17,20],"cp":[480,20],"nu":[0.28,20],"G":[75,20],"tmax":[850,20],"sol":[1400,20]},"ti64":{"cte":[8.9,21],"k":[6.8,21],"cp":[560,21],"nu":[0.32,21],"G":[40,21],"hrc":[33,21],"fat":[530,21],"tmax":[330,21]},"gi30":{"cte":[11,22],"k":[46,22],"cp":[490,22],"nu":[0.29,22],"hb":[210,22],"kic":[13,22],"fat":[97,22],"sol":[1180,22],"comp":[750,22]},"ss2205":{"cte":[13,23],"k":[15,23],"cp":[480,23],"nu":[0.27,23],"G":[80,23],"hb":[260,23],"fat":[370,23],"tmax":[1070,23],"sol":[1400,23]},"cu110":{"cte":[17,24],"k":[390,24],"cp":[390,24],"nu":[0.34,25],"G":[43,25],"fat":[75,25],"tmax":[200,24],"sol":[1070,24]},"cu932":{"cte":[18,26],"k":[59,26],"cp":[360,26],"nu":[0.35,26],"G":[38,26],"fat":[110,26],"tmax":[160,26],"sol":[850,26],"comp":[320,26]},"cu360":{"cte":[21,27],"k":[120,27],"cp":[380,27],"nu":[0.31,27],"G":[39,27],"tmax":[120,27],"sol":[890,27]},"az31":{"cte":[26,28],"k":[100,28],"cp":[990,28],"nu":[0.29,28],"G":[17,28],"hb":[73,28],"kic":[28,28],"fat":[100,28],"tmax":[150,28],"sol":[600,28]},"az91":{"cte":[27,29],"k":[78,30],"cp":[990,30],"hb":[70,30,"60–80"],"tmax":[130,30],"sol":[490,30]},"zamak3":{"cte":[27,31],"k":[110,31],"cp":[410,31],"nu":[0.25,31],"hb":[83,31],"kic":[12,31],"fat":[48,31],"tmax":[95,31],"sol":[380,31],"comp":[410,31]},"in718":{"cte":[13,32],"k":[11,32],"cp":[450,32],"nu":[0.29,33],"G":[75,33],"hrc":[40,33]},"in625":{"cte":[13,32],"k":[11,32],"cp":[440,32]},"pa66gf":{"cte":[29,34],"tmax":[110,34],"sol":[260,34],"hdt18":[250,34],"tg":[50,34]},"absm":{"cte":[90,35,"72–108"],"k":[0.19,36],"tmax":[80,36]},"pomh":{"cte":[97.5,35,"85–110"],"k":[0.23,37]},"pmmam":{"cte":[71.5,35,"68–75"],"k":[0.2,38]},"epoxy":{"cte":[55,35,"45–65"],"k":[0.17,38]},"pa66":{"cte":[70,35,"50–90"],"k":[0.25,38]},"pa6ext":{"cte":[70,35,"50–90"],"k":[0.25,38]},"pcsheet":{"cte":[67.5,35,"65–70"],"k":[0.19,37]},"petp":{"cte":[59.4,35]},"hdpe":{"cte":[120,39],"k":[0.5,38],"tmax":[70,36]},"pph":{"cte":[81,35,"72–90"],"k":[0.16,37,"0.10–0.22"]},"psu":{"cte":[57.5,35,"55–60"]},"ptfe":{"cte":[123.5,35,"112–135"],"k":[0.25,38]},"pvc":{"cte":[50.4,39],"k":[0.19,38],"tmax":[65,36]},"uhmw":{"cte":[108,35]},"nr":{"cte":[67.5,35,"66–69"],"k":[0.13,37]},"glass":{"cte":[9.0,35],"k":[0.96,37]},"al2o3":{"cte":[8.1,35],"k":[30,37],"kic":[5.45,40,"3.7–7.2"]},"sic":{"cte":[2.77,35],"k":[120,37],"nu":[0.175,41,"0.14–0.21"],"kic":[4.0,41,"3.4–4.6"]},"balsa":{"cte":[3,35],"k":[0.048,37]},"spruce":{"cte":[3,35]},"birch":{"cte":[3,35],"k":[0.14,37]},"tigr2":{"cte":[9.0,42],"k":[22,42],"cp":[540,42],"nu":[0.32,43],"G":[38,43],"hb":[150,43],"fat":[250,43],"tmax":[320,42]},"zro2":{"cte":[9.3,44],"k":[2.2,44],"cp":[510,44],"nu":[0.25,44],"kic":[11,44],"comp":[3080,44]},"si3n4":{"cte":[3.2,45],"k":[29,45],"cp":[780,45],"nu":[0.25,45],"kic":[5.6,45],"tmax":[1300,45],"comp":[2950,45]},"peek450":{"cte":[45,46],"k":[0.29,46],"tmax":[240,46],"sol":[343,46],"hdt18":[152,46],"tg":[143,46]},"pei1000":{"cte":[53,47],"k":[0.18,47],"cp":[1220,47],"tmax":[170,47],"hdt18":[200,47],"tg":[210,47],"comp":[140,47]},"ppsgf":{"cte":[20,48],"cp":[910,48],"hdt18":[260,48],"comp":[160,48]},"c4140":{"cte":[13,49],"k":[43,49],"cp":[470,49],"nu":[0.29,49],"tmax":[420,49],"sol":[1420,49]},"silicone":{"cte":[222.5,50,"190–255"],"k":[0.22,50],"cp":[1400,50,"1300–1500"]},"h80":{"cte":[40,51],"k":[0.031,51],"tmax":[70,52]}};
 /* ================= equation diagrams: one source for the bench's equations tab and the library's calculators =================
-   Navy figure, landing-page palette: green = what you set or measure, yellow = what is calculated, blue = recorded trace,
-   orange = a limit. Every function returns an SVG string; labels are symbols, so the same figure serves English and Arabic. */
+   Colours come from CSS variables (eqviz.css): cyan = what you set or measure, lime = what is calculated, ink = recorded data,
+   orange = a limit. Words go through EV.w(), so the same drawing serves English and Arabic; Arabic labels are set right-to-left.
+   Animation hooks are classes (draw, pop, seq, flow, push, breathe, breathe-x, grow-x, grow-c, sway, pulse, bar-in, slide, flowx,
+   flowy); eqviz.css runs them only while the figure is on screen (.in/.vis) and the reader has not asked for reduced motion. */
 const EV=(()=>{
+  const AR_W={'load cell':'خلية الحِمل','24-bit ADC':'محوّل 24 بت','counts':'عدّات','tare':'C₀ = التصفير: متوسط 16 قراءة دون حِمل',
+    'display':'الشاشة','reads low':'تقرأ أقل بـ 1.9 %','stored':'المحفوظ','shown':'يُعرض','gauge length':'طول القياس',
+    'clock':'ساعة المسجّل بالملّي ثانية: t = (T − T_start) / 1000','tp':'t_p على ساعة السحب','armed':'يتفعّل عند F_p ≥ 20 N','stop':'إيقاف',
+    'recorded':'كما سُجّل','aligned':'بعد المحاذاة','shared':'المدى المشترك','tie':'قضيب شد','beam':'عارضة','panel':'لوح',
+    'F total':'F (الإجمالي)','free':'حر','restrained':'مقيّد','compression':'ضغط','yield here':'σ = σ_y هنا','4 wires':'(4 أسلاك)',
+    'usb':'USB إلى الحاسوب'};
+  const EN_W={'tare':'C₀ = tare, the mean of 16 unloaded counts','reads low':'reads 1.9 % low','clock':'logger clock T in ms → t = (T − T_start) / 1000 in s',
+    'tp':'t_p on the pull clock','armed':'armed once F_p ≥ 20 N','shared':'shared range','F total':'F (total)','yield here':'σ = σ_y here','4 wires':'(4 wires)','usb':'USB to PC'};
+  let lang='en';
+  const w=k=>lang==='ar'&&AR_W[k]?AR_W[k]:(EN_W[k]||k);
   const f=v=>+(+v).toFixed(1);
-  const svg=(w,h,body,label)=>'<svg class="ev" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+body+'</svg>';
+  const AR=/[؀-ۿ]/;
+  const svg=(wd,h,body,label)=>'<svg class="ev" viewBox="0 0 '+wd+' '+h+'" role="img" aria-label="'+label+'">'+body+'</svg>';
   const fmt=s=>{let n=0; s=String(s).replace(/\^\(([^)]+)\)/g,(m,a)=>{n++; return '<tspan dy="-4" class="sp">'+a+'</tspan><tspan dy="4">';})
       .replace(/_([A-Za-z0-9]+)/g,(m,a)=>{n++; return '<tspan dy="3" class="sb">'+a+'</tspan><tspan dy="-3">';}); return s+'</tspan>'.repeat(n);};
-  const t=(x,y,s,c,a)=>'<text x="'+f(x)+'" y="'+f(y)+'"'+(c?' class="'+c+'"':'')+(a?' text-anchor="'+a+'"':'')+'>'+fmt(s)+'</text>';
-  const ln=(x1,y1,x2,y2,c)=>'<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" class="'+(c||'l')+'"/>';
-  const p=(d,c)=>'<path d="'+d+'" class="'+(c||'l')+'"/>';
-  const r=(x,y,w,h,c,rx)=>'<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(w)+'" height="'+f(h)+'"'+(rx?' rx="'+rx+'"':'')+' class="'+(c||'body')+'"/>';
-  const c=(x,y,rr,cl)=>'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+rr+'" class="'+(cl||'fb')+'"/>';
-  /* arrowhead at (x,y) pointing along angle a (radians) */
+  /* Arabic text runs right to left: flip the anchor so the label keeps its place */
+  const t=(x,y,s,c,a,st)=>{const rtl=AR.test(s), an=rtl?(a==='end'?'start':a==='middle'?'middle':'end'):a;
+    return '<text x="'+f(x)+'" y="'+f(y)+'"'+(c?' class="'+c+'"':'')+(an?' text-anchor="'+an+'"':'')+(rtl?' direction="rtl"':'')+(st?' style="'+st+'"':'')+'>'+fmt(s)+'</text>';};
+  const PL=c=>/\bdraw\b/.test(c||'')?' pathLength="1"':'';
+  const ln=(x1,y1,x2,y2,c,st)=>'<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" class="'+(c||'l')+'"'+(st?' style="'+st+'"':'')+PL(c)+'/>';
+  const p=(d,c,st)=>'<path d="'+d+'" class="'+(c||'l')+'"'+(st?' style="'+st+'"':'')+PL(c)+'/>';
+  const r=(x,y,wd,h,c,rx,st)=>'<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(wd)+'" height="'+f(h)+'"'+(rx?' rx="'+rx+'"':'')+' class="'+(c||'body')+'"'+(st?' style="'+st+'"':'')+'/>';
+  const c=(x,y,rr,cl,st)=>'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+rr+'" class="'+(cl||'fb')+'"'+(st?' style="'+st+'"':'')+'/>';
+  const g=(cl,body,st)=>'<g class="'+cl+'"'+(st?' style="'+st+'"':'')+'>'+body+'</g>';
   const ah=(x,y,a,cl,s)=>{s=s||7; const b=a+Math.PI, l=b-0.42, rr=b+0.42;
     return '<path d="M'+f(x)+' '+f(y)+' L'+f(x+s*Math.cos(l))+' '+f(y+s*Math.sin(l))+' L'+f(x+s*Math.cos(rr))+' '+f(y+s*Math.sin(rr))+' Z" class="'+cl+'"/>';};
-  const ar=(x1,y1,x2,y2,col,s)=>ln(x1,y1,x2,y2,col)+ah(x2,y2,Math.atan2(y2-y1,x2-x1),'f'+col,s);
-  /* dimension line with end ticks and a centred label */
+  const ar=(x1,y1,x2,y2,col,s,extra)=>ln(x1,y1,x2,y2,col+(extra?' '+extra:''))+ah(x2,y2,Math.atan2(y2-y1,x2-x1),'f'+col,s);
   const dim=(x1,y1,x2,y2,lab,col,off)=>{const mx=(x1+x2)/2,my=(y1+y2)/2, v=x1===x2;
     return ln(x1,y1,x2,y2,col)+(v?ln(x1-4,y1,x1+4,y1,col)+ln(x2-4,y2,x2+4,y2,col):ln(x1,y1-4,x1,y1+4,col)+ln(x2,y2-4,x2,y2+4,col))+
       (v?t(mx+(off||7),my+4,lab,'t-'+col+' t-i'):t(mx,my+(off||-6),lab,'t-'+col+' t-i','middle'));};
-  const hatch=(x,y,w,h)=>{let s=r(x,y,w,h,'wall'); for(let i=-h;i<w;i+=7){const x1=Math.max(x,x+i),y1=y+Math.max(0,-i),x2=Math.min(x+w,x+i+h),y2=y+Math.min(h,w-i); s+=ln(x1,y1+0,x2,y2,'hatch');} return s;};
-  const curve=(pts)=>'M'+pts.map(q=>f(q[0])+' '+f(q[1])).join(' L');
+  const hatch=(x,y,wd,h)=>{let s=r(x,y,wd,h,'wall'); for(let i=-h;i<wd;i+=7){const x1=Math.max(x,x+i),y1=y+Math.max(0,-i),x2=Math.min(x+wd,x+i+h),y2=y+Math.min(h,wd-i); s+=ln(x1,y1,x2,y2,'hatch');} return s;};
+  const curve=pts=>'M'+pts.map(q=>f(q[0])+' '+f(q[1])).join(' L');
   const axes=(x0,y0,x1,y1,xl,yl)=>ar(x0,y0,x1,y0,'l',6)+ar(x0,y0,x0,y1,'l',6)+(xl?t(x1,y0+15,xl,'t-d t-i','end'):'')+(yl?t(x0-6,y1+4,yl,'t-d t-i','end'):'');
-  /* a typical pull: rise, yield-like rounding, peak, break */
-  const pull=(x0,y0,w,h,brk)=>{const pts=[]; for(let i=0;i<=40;i++){const s=i/40, F=s<0.08?0.02*s/0.08:Math.min(1,1.02*(1-Math.exp(-(s-0.08)*3.2)))*(1-0.02*Math.max(0,s-0.82));
-      pts.push([x0+s*w*(brk||0.86),y0-F*h]);}
+  const pull=(x0,y0,wd,h,brk)=>{const pts=[]; for(let i=0;i<=40;i++){const s=i/40, F=s<0.08?0.02*s/0.08:Math.min(1,1.02*(1-Math.exp(-(s-0.08)*3.2)))*(1-0.02*Math.max(0,s-0.82));
+      pts.push([x0+s*wd*(brk||0.86),y0-F*h]);}
     return pts;};
 
-  const lib={};
+  const lib={motion:false,setLang:l=>{lang=l==='ar'?'ar':'en';},get lang(){return lang;},w};
+  /* a marker riding along a recorded trace (SMIL), only when motion is allowed */
+  const rider=(d,cls,dur)=>lib.motion?'<circle r="3.6" class="'+cls+' rider"><animateMotion dur="'+(dur||'3.4s')+'" repeatCount="indefinite" path="'+d+'"/></circle>':'';
   /* ---- 1. load cell to counts, tare ---- */
   lib.counts=()=>svg(360,170,
-    r(14,30,86,34)+p('M30 47 l5 -8 l5 16 l5 -16 l5 16 l5 -16 l5 16 l5 -8','g')+t(57,78,'load cell','t-d','middle')+
-    ar(102,47,126,47,'l',6)+r(130,30,72,34)+t(166,45,'HX711','','middle')+t(166,58,'24-bit ADC','t-d t-s','middle')+
-    ar(204,47,226,47,'l',6)+r(230,30,56,34)+t(258,51,'Nano','','middle')+ar(288,47,310,47,'l',6)+t(315,51,'C','t-y t-i')+
-    ar(20,124,346,124,'l',6)+t(346,141,'counts','t-d','end')+
-    [62,66,69,71,72,74,76,77,79,80,82,84,86,88,91,95].map((x,i)=>c(x,114-(i%4)*5,1.8,'fg')).join('')+
-    ln(78,96,78,128,'g')+t(78,90,'C₀ = tare, the mean of 16 unloaded counts','t-g','start')+
-    c(300,124,5,'fy')+t(300,112,'C','t-y t-i','middle')+
-    ln(78,150,78,158,'y')+ln(300,150,300,158,'y')+ln(78,154,300,154,'y')+t(189,149,'C − C₀','t-y t-i','middle'),
+    r(14,30,86,34)+p('M30 47 l5 -8 l5 16 l5 -16 l5 16 l5 -16 l5 16 l5 -8','g draw')+t(57,78,w('load cell'),'t-d','middle')+
+    ar(102,47,126,47,'l',6,'flow')+r(130,30,72,34)+t(166,45,'HX711','','middle')+t(166,58,w('24-bit ADC'),'t-d t-s','middle')+
+    ar(204,47,226,47,'l',6,'flow')+r(230,30,56,34)+t(258,51,'Nano','','middle')+ar(288,47,310,47,'l',6,'flow')+t(315,51,'C','t-y t-i')+
+    ar(20,124,346,124,'l',6)+t(346,141,w('counts'),'t-d','end')+
+    [62,66,69,71,72,74,76,77,79,80,82,84,86,88,91,95].map((x,i)=>c(x,114-(i%4)*5,1.8,'fg seq','--i:'+i)).join('')+
+    ln(78,96,78,128,'g')+t(78,90,w('tare'),'t-g','start')+
+    c(300,124,5,'fy slide','--sx:-222px')+t(300,112,'C','t-y t-i pop','middle','--dl:1.4s')+
+    g('pop',ln(78,150,78,158,'y')+ln(300,150,300,158,'y')+ln(78,154,300,154,'y')+t(189,149,'C − C₀','t-y t-i','middle'),'--dl:1.6s'),
     'Load cell to HX711 to counts; the tare C0 is the mean of 16 unloaded counts');
   /* ---- 2. counts to kilograms to newtons ---- */
   lib.force=(o)=>{o=o||{};const a=o.dC||'1 283 839', b=o.m||'29.013', cN=o.F||'284.52';
     return svg(360,150,
-      t(60,38,'C − C₀','t-d t-i','middle')+r(10,46,100,46,'pg',9)+t(60,70,a,'t-m','middle')+t(60,84,'counts','t-d t-s','middle')+
-      ar(112,69,134,69,'g',6)+t(123,58,'÷ K','t-g t-i','middle')+
-      t(181,38,'m','t-d t-i','middle')+r(136,46,90,46,'pg',9)+t(181,70,b,'t-m','middle')+t(181,84,'kg','t-d t-s','middle')+
-      ar(228,69,250,69,'g',6)+t(239,58,'× g₀','t-g t-i','middle')+
-      t(301,38,'F','t-y t-i','middle')+r(252,46,98,46,'py',9)+t(301,70,cN,'t-m t-y','middle')+t(301,84,'N','t-d t-s','middle')+
+      t(60,38,'C − C₀','t-d t-i','middle')+r(10,46,100,46,'pg',9)+t(60,70,a,'t-m','middle')+t(60,84,w('counts'),'t-d t-s','middle')+
+      ar(112,69,134,69,'g',6,'flow')+t(123,58,'÷ K','t-g t-i','middle')+
+      g('pop',t(181,38,'m','t-d t-i','middle')+r(136,46,90,46,'pg',9)+t(181,70,b,'t-m','middle')+t(181,84,'kg','t-d t-s','middle'),'--dl:.5s')+
+      ar(228,69,250,69,'g',6,'flow')+t(239,58,'× g₀','t-g t-i','middle')+
+      g('pop',t(301,38,'F','t-y t-i','middle')+r(252,46,98,46,'py',9)+t(301,70,cN,'t-m t-y','middle')+t(301,84,'N','t-d t-s','middle'),'--dl:1s')+
       t(123,112,'K = 44 250 counts/kg','t-g t-s','middle')+t(239,126,'g₀ = 9.80665 m/s²','t-g t-s','middle'),
       'Counts above tare divided by K give kilograms; times standard gravity give newtons');};
   /* ---- 3. calibration with a known mass ---- */
   lib.calib=()=>svg(360,170,
     hatch(20,8,80,8)+ln(60,16,60,28,'l')+r(36,28,48,20)+p('M44 38 l4 -5 l4 10 l4 -10 l4 10 l4 -10 l4 5','g')+ln(60,48,60,64,'l')+
-    p('M38 64 H82 L90 100 H30 Z','pgm')+t(60,87,'1.000 kg','t-g','middle')+t(60,124,'F_ref = 9.807 N','t-g t-i','middle')+
-    r(118,36,104,48,'scr',6)+t(170,66,'9.62 N','t-y t-big','middle')+t(170,100,'display','t-d','middle')+
-    t(236,34,'F_ref','t-g t-s t-i')+r(236,40,100,12,'fg2')+t(236,70,'F_disp','t-y t-s t-i')+r(236,76,98.1,12,'fy2')+
-    t(286,106,'reads 1.9 % low','t-d t-s','middle')+
-    t(180,150,'K_new = 44 250 × 9.62 / 9.80665 = 43 408','t-y t-i','middle'),
+    g('push',p('M38 64 H82 L90 100 H30 Z','pgm')+t(60,87,'1.000 kg','t-g','middle'),'--dy:3px')+t(60,124,'F_ref = 9.807 N','t-g t-i','middle')+
+    r(118,36,104,48,'scr',6)+t(170,66,'9.62 N','t-scr t-big pop','middle','--dl:.6s')+t(170,100,w('display'),'t-d','middle')+
+    t(236,34,'F_ref','t-g t-s t-i')+r(236,40,100,12,'fg2 bar-in')+t(236,70,'F_disp','t-y t-s t-i')+r(236,76,98.1,12,'fy2 bar-in','','animation-delay:.6s')+
+    t(286,106,w('reads low'),'t-d t-s','middle')+
+    t(180,150,'K_new = 44 250 × 9.62 / 9.80665 = 43 408','t-y t-i pop','middle','--dl:1.4s'),
     'Hang a known mass, compare the display with the reference force, scale K');
   /* ---- 4. live zero band ---- */
   lib.band=()=>svg(360,160,
     r(140,26,80,96,'fgl')+ln(140,26,140,122,'g d')+ln(220,26,220,122,'g d')+
-    t(20,40,'stored','t-d')+[150,166,197,212].map(x=>c(x,44,3.2,'fb')).join('')+c(300,44,3.2,'fb')+
-    t(20,104,'display','t-d')+[150,166,197,212].map(x=>ln(x,48,180,96,'l2')).join('')+ln(300,48,300,96,'l2')+
-    c(180,100,4.5,'fg')+t(180,90,'0','t-g','middle')+c(300,100,4.5,'fy')+t(300,90,'shown','t-y t-s','middle')+
+    t(20,40,w('stored'),'t-d')+[150,166,197,212].map((x,i)=>c(x,44,3.2,'fb seq','--i:'+i)).join('')+c(300,44,3.2,'fb seq','--i:4')+
+    t(20,104,w('display'),'t-d')+[150,166,197,212].map(x=>ln(x,48,180,96,'l2 draw')).join('')+ln(300,48,300,96,'l2 draw')+
+    c(180,100,4.5,'fg pop','--dl:1.2s')+t(180,90,'0','t-g','middle')+c(300,100,4.5,'fy pop','--dl:1.3s')+t(300,90,w('shown'),'t-y t-s','middle')+
     ar(20,138,346,138,'l',6)+t(140,154,'−b','t-g t-i','middle')+t(180,154,'0','t-d','middle')+t(220,154,'+b','t-g t-i','middle')+t(346,154,'F','t-d t-i','end'),
     'Readings inside plus or minus b display as zero; every signed sample is stored');
   /* ---- 5. specimen area ---- */
   lib.area=()=>svg(360,170,
     p('M20 40 H92 Q108 40 112 62 L114 64 H246 L248 62 Q252 40 268 40 H340 V100 H268 Q252 100 248 78 L246 76 H114 L112 78 Q108 100 92 100 H20 Z','body')+
-    ln(180,56,180,84,'y d')+dim(114,30,246,30,'gauge length','l',-6)+
-    r(150,124,60,18,'fyl')+'<rect x="150" y="124" width="60" height="18" class="y"/>'+dim(150,154,210,154,'w₀','g',12)+dim(218,124,218,142,'h₀','g',8)+
-    t(250,138,'A₀ = w₀ × h₀','t-y t-i')+ln(180,84,180,122,'l2'),
+    ln(180,56,180,84,'y d')+dim(114,30,246,30,w('gauge length'),'l',-6)+
+    g('pop',r(150,124,60,18,'fyl')+'<rect x="150" y="124" width="60" height="18" class="y"/>','--dl:.4s')+dim(150,154,210,154,'w₀','g',12)+dim(218,124,218,142,'h₀','g',8)+
+    t(250,138,'A₀ = w₀ × h₀','t-y t-i pop','','--dl:.9s')+ln(180,84,180,122,'l2 draw'),
     'Dog-bone specimen; the cross-section of the gauge section is w0 by h0');
   /* ---- 6. engineering stress ---- */
   lib.stress=(o)=>{o=o||{};
     return svg(360,170,
-      r(60,60,110,30)+r(210,60,90,30)+ar(56,75,16,75,'g')+t(24,64,'F','t-g t-i')+ar(304,75,344,75,'g')+t(334,64,'F','t-g t-i')+
-      [64,70,75,80,86].map(y=>ar(170,y,186,y,'y',5)+ar(210,y,194,y,'y',5)).join('')+t(190,52,'σ','t-y t-i','middle')+
+      r(60,60,110,30)+r(210,60,90,30)+g('push',ar(56,75,16,75,'g')+t(24,64,'F','t-g t-i'),'--dx:-4px')+g('push',ar(304,75,344,75,'g')+t(334,64,'F','t-g t-i'),'--dx:4px')+
+      g('push',[64,70,75,80,86].map(y=>ar(170,y,186,y,'y',5)).join(''),'--dx:3px')+g('push',[64,70,75,80,86].map(y=>ar(210,y,194,y,'y',5)).join(''),'--dx:-3px')+t(190,52,'σ','t-y t-i','middle')+
       t(190,112,'σ = F / A₀','t-y t-i','middle')+t(180,148,o.ex||'284.52 N / 5.2 mm² = 54.72 MPa','t-d','middle'),
       'Force over the original area gives a uniform engineering stress on any cross-section');};
   /* ---- 7. time stamps and sampling rate ---- */
   lib.rate=()=>{let s=ar(20,100,346,100,'l',6)+t(346,116,'t','t-d t-i','end');
-    for(let i=0;i<18;i++){const x=40+i*16.5; s+=c(x,100,3,'fb');}
+    for(let i=0;i<18;i++){const x=40+i*16.5; s+=c(x,100,3,'fb seq','--i:'+i);}
     s+=ln(40,92,40,108,'g')+ln(320.5,92,320.5,108,'g')+t(40,124,'t_first','t-g t-i','middle')+t(320,124,'t_last','t-g t-i','middle')+
-      dim(73,80,89.5,80,'Δt','y',-6)+t(180,42,'logger clock T in ms → t = (T − T_start) / 1000 in s','t-d','middle')+
-      t(180,150,'f = (N − 1) / (t_last − t_first) = 166 / 16.882 s = 9.83 /s','t-y t-i','middle');
+      dim(73,80,89.5,80,'Δt','y',-6)+t(180,42,w('clock'),'t-d','middle')+
+      t(180,150,'f = (N − 1) / (t_last − t_first) = 166 / 16.882 s = 9.83 /s','t-y t-i pop','middle','--dl:1.4s');
     return svg(360,160,s,'Samples on a time axis; rate is samples minus one over the time span');};
   /* ---- 8. peak ---- */
   lib.peak=()=>{const P=pull(30,140,300,100); const pk=P.reduce((a,b)=>b[1]<a[1]?b:a);
-    const tail=[[P[P.length-1][0]+6,134],[330,136]];
-    return svg(360,170,axes(30,140,346,16,'t','F')+p(curve(P.concat(tail)),'b')+
-      ln(30,pk[1],pk[0],pk[1],'y d')+c(pk[0],pk[1],5,'fy')+t(38,pk[1]-8,'F_p = 284.5 N','t-y t-i')+
+    const tail=[[P[P.length-1][0]+6,134],[330,136]], d=curve(P.concat(tail));
+    return svg(360,170,axes(30,140,346,16,'t','F')+p(d,'b draw')+rider(d,'fb')+
+      g('pop',ln(30,pk[1],pk[0],pk[1],'y d')+c(pk[0],pk[1],5,'fy')+t(38,pk[1]-8,'F_p = 284.5 N','t-y t-i'),'--dl:1.3s')+
       ln(30,133,120,133,'g d')+t(122,136,'F_start = 2 N','t-g t-s t-i')+c(P[4][0]+1,133,3.4,'fg')+
-      ln(pk[0],pk[1],pk[0],140,'y d')+dim(P[4][0]+1,156,pk[0],156,'t_p on the pull clock','y',-5),
-      'The peak is the largest recorded force; its time is the peak time');};
+      g('pop',ln(pk[0],pk[1],pk[0],140,'y d')+dim(P[4][0]+1,156,pk[0],156,w('tp'),'y',-5),'--dl:1.6s'),
+      'The peak is the largest recorded force; its time is counted on the pull clock');};
   /* ---- 9. auto-stop at break ---- */
   lib.autostop=()=>{const P=pull(30,140,200,100,1); const pk=P.reduce((a,b)=>b[1]<a[1]?b:a); const xb=P[P.length-1][0];
-    const after=[[xb+6,133],[xb+64,134]];
-    return svg(360,170,axes(30,140,346,16,'t','F')+p(curve(P.concat(after)),'b')+c(pk[0],pk[1],4.5,'fy')+t(pk[0]-6,pk[1]-8,'F_p','t-y t-i','end')+
+    const after=[[xb+6,133],[xb+64,134]], d=curve(P.concat(after));
+    return svg(360,170,axes(30,140,346,16,'t','F')+p(d,'b draw')+rider(d,'fb')+c(pk[0],pk[1],4.5,'fy pop','--dl:1s')+t(pk[0]-6,pk[1]-8,'F_p','t-y t-i','end')+
       ln(30,130,346,130,'o d')+t(346,124,'0.10 F_p','t-o t-i','end')+
-      dim(xb+6,112,xb+64,112,'1.0 s','o',-6)+ln(xb+64,104,xb+64,140,'o')+r(xb+60,92,8,8,'fo')+t(xb+72,99,'stop','t-o')+
-      t(40,40,'armed once F_p ≥ 20 N','t-g t-s'),
+      g('pop',dim(xb+6,112,xb+64,112,'1.0 s','o',-6),'--dl:1.5s')+ln(xb+64,104,xb+64,140,'o')+r(xb+60,92,8,8,'fo pulse')+t(xb+72,99,w('stop'),'t-o')+
+      t(40,40,w('armed'),'t-g t-s'),
       'After the force stays below 10 percent of the peak for one second, recording stops');};
   /* ---- 10. aligned time ---- */
-  lib.align=()=>{const mk=(x0,shift,col)=>{const pts=[]; for(let i=0;i<=30;i++){const s=i/30; pts.push([x0+shift+s*110,128-90*(1-Math.exp(-s*3))*(s<0.05?s/0.05:1)]);} return p(curve(pts),col);};
+  lib.align=()=>{const mk=(x0,shift,col,dl)=>{const pts=[]; for(let i=0;i<=30;i++){const s=i/30; pts.push([x0+shift+s*110,128-90*(1-Math.exp(-s*3))*(s<0.05?s/0.05:1)]);} return p(curve(pts),col+' draw',dl?'animation-delay:'+dl:'');};
     const yr=96, cross=(x0,shift)=>x0+shift+110*(-Math.log(1-(128-yr)/90)/3);
-    let s=axes(16,128,170,14,'t','F')+ln(16,yr,168,yr,'l2 d')+t(168,yr-4,'F_ref','t-d t-i','end')+mk(16,6,'b')+mk(16,40,'g');
-    const a=cross(16,6), b=cross(16,40); s+=c(a,yr,3.8,'fy')+c(b,yr,3.8,'fy')+ln(a,yr,a,128,'y d')+ln(b,yr,b,128,'y d')+t(a,144,'t_r','t-y t-i','middle')+t(b,144,'t_r','t-y t-i','middle');
-    let s2=axes(200,128,350,14,'t′','F')+ln(200,yr,348,yr,'l2 d')+mk(200,30-(a-16-6)+0,'b')+mk(200,30-(a-16-6)+0.8,'g');
-    const z=cross(200,30-(a-22)); s2+=c(z,yr,3.8,'fy')+ln(z,yr,z,128,'y d')+t(z,144,'t′ = 0','t-y t-i','middle');
-    return svg(360,160,s+s2+t(93,14,'recorded','t-d','middle')+t(275,14,'aligned','t-d','middle'),
+    let s=axes(16,128,170,14,'t','F')+ln(16,yr,168,yr,'l2 d')+t(168,yr-4,'F_ref','t-d t-i','end')+mk(16,6,'b')+mk(16,40,'g','.3s');
+    const a=cross(16,6), b=cross(16,40); s+=g('pop',c(a,yr,3.8,'fy')+c(b,yr,3.8,'fy')+ln(a,yr,a,128,'y d')+ln(b,yr,b,128,'y d')+t(a,144,'t_r','t-y t-i','middle')+t(b,144,'t_r','t-y t-i','middle'),'--dl:1.2s');
+    let s2=axes(200,128,350,14,'t′','F')+ln(200,yr,348,yr,'l2 d')+mk(200,30-(a-22),'b','.6s')+mk(200,30-(a-22)+0.8,'g','.8s');
+    const z=cross(200,30-(a-22)); s2+=g('pop',c(z,yr,3.8,'fy')+ln(z,yr,z,128,'y d')+t(z,144,'t′ = 0','t-y t-i','middle'),'--dl:1.6s');
+    return svg(360,160,s+s2+t(93,14,w('recorded'),'t-d','middle')+t(275,14,w('aligned'),'t-d','middle'),
       'Each curve is shifted so its rising crossing of the reference force is at zero');};
   /* ---- 11. average curve ---- */
   lib.mean=()=>{const mk=(k,end)=>{const pts=[]; for(let i=0;i<=40;i++){const s=i/40*end; pts.push([30+s*300,140-95*(1-Math.exp(-s*k))]);} return pts;};
-    const A=mk(3.1,0.92),B=mk(2.8,0.84),C=mk(3.4,0.97),n=Math.min(A.length,B.length);
+    const A=mk(3.1,0.92),B=mk(2.8,0.84),C=mk(3.4,0.97);
     const M=A.map((q,i)=>{const s=i/40*0.84; return [30+s*300,140-95*((1-Math.exp(-s*3.1))+(1-Math.exp(-s*2.8))+(1-Math.exp(-s*3.4)))/3];});
-    return svg(360,170,r(30,20,252,120,'fbl')+t(156,34,'shared range','t-d','middle')+axes(30,140,346,16,"t′",'F')+
-      p(curve(A),'b thin')+p(curve(B),'b thin')+p(curve(C),'b thin')+p(curve(M),'y')+t(290,M[M.length-1][1]-6,'F̄(t′)','t-y t-i'),
+    return svg(360,170,r(30,20,252,120,'fbl')+t(156,34,w('shared'),'t-d','middle')+axes(30,140,346,16,"t′",'F')+
+      p(curve(A),'b thin draw')+p(curve(B),'b thin draw','animation-delay:.2s')+p(curve(C),'b thin draw','animation-delay:.4s')+p(curve(M),'y draw','animation-delay:1.1s')+t(290,M[M.length-1][1]-6,'F̄(t′)','t-y t-i pop','','--dl:2s'),
       'Thin curves are specimens; the thick curve is their mean over the time range every specimen covers');};
   /* ---- 12. mean, SD, CV of a series ---- */
   lib.stats=(o)=>{o=o||{};const v=o.v||[54.716,53.579,54.247], mu=o.mean||54.1807, sd=o.sd||0.57157, lo=53.0, hi=55.4, X=x=>30+(x-lo)/(hi-lo)*300;
-    let s=r(X(mu-sd),62,X(mu+sd)-X(mu-sd),44,'fyl')+ar(20,112,346,112,'l',6)+t(346,128,'MPa','t-d','end');
+    let s=r(X(mu-sd),62,X(mu+sd)-X(mu-sd),44,'fyl grow-c')+ar(20,112,346,112,'l',6)+t(346,128,'MPa','t-d','end');
     [53.5,54,54.5,55].forEach(x=>{s+=ln(X(x),108,X(x),116,'l')+t(X(x),128,String(x),'t-d t-s','middle');});
-    v.forEach(x=>{s+=c(X(x),88,5,'fg');});
-    s+=ln(X(mu),54,X(mu),112,'y')+t(X(mu),46,'x̄ = '+mu.toFixed(2),'t-y t-i','middle')+dim(X(mu),70,X(mu+sd),70,'s','y',-6)+
-      t(180,154,'s = '+sd.toFixed(2)+' MPa · CV = s / x̄ = '+(sd/mu*100).toFixed(2)+' %','t-y t-i','middle');
+    v.forEach((x,i)=>{s+=c(X(x),88,5,'fg seq','--i:'+(i*3));});
+    s+=g('pop',ln(X(mu),54,X(mu),112,'y')+t(X(mu),46,'x̄ = '+mu.toFixed(2),'t-y t-i','middle'),'--dl:.8s')+g('pop',dim(X(mu),70,X(mu+sd),70,'s','y',-6),'--dl:1.2s')+
+      t(180,154,'s = '+sd.toFixed(2)+' MPa · CV = s / x̄ = '+(sd/mu*100).toFixed(2)+' %','t-y t-i pop','middle','--dl:1.5s');
     return svg(360,165,s,'Specimen results, their mean and one standard deviation either side');};
   /* ---- 13. XY against Z retention ---- */
   lib.retention=()=>{const lo=40,hi=57,X=x=>30+(x-lo)/(hi-lo)*300, B=x=>30+x*300;
-    let s=r(30,30,300,14,'trk',7)+r(30,30,300*0.7841,14,'fy2',7)+ln(B(0.7618),26,B(0.7618),48,'w')+ln(B(0.8069),26,B(0.8069),48,'w')+ln(B(0.7618),37,B(0.8069),37,'w')+
+    let s=r(30,30,300,14,'trk',7)+r(30,30,300*0.7841,14,'fy2 bar-in',7)+g('pop',ln(B(0.7618),26,B(0.7618),48,'w')+ln(B(0.8069),26,B(0.8069),48,'w')+ln(B(0.7618),37,B(0.8069),37,'w'),'--dl:1.4s')+
       t(30,22,'Z / XY = 78.4 % · 95 % CI 76.2–80.7 %','t-y')+t(330,62,'100 %','t-d t-s','end')+t(30,62,'0','t-d t-s');
     s+=ar(20,128,346,128,'l',6)+t(346,144,'MPa','t-d','end');
     [42,46,50,54].forEach(x=>{s+=ln(X(x),124,X(x),132,'l')+t(X(x),144,String(x),'t-d t-s','middle');});
-    [42.995,42.651,41.801].forEach(x=>{s+=c(X(x),106,4.5,'fz');}); [54.716,53.579,54.247].forEach(x=>{s+=c(X(x),106,4.5,'fb');});
-    s+=ln(X(42.482),92,X(42.482),118,'z')+ln(X(54.181),92,X(54.181),118,'b')+t(X(42.482),86,'Z  42.48','t-z','middle')+t(X(54.181),86,'XY  54.18','t-b','middle')+
+    [42.995,42.651,41.801].forEach((x,i)=>{s+=c(X(x),106,4.5,'fz seq','--i:'+(i+3));}); [54.716,53.579,54.247].forEach((x,i)=>{s+=c(X(x),106,4.5,'fb seq','--i:'+i);});
+    s+=ln(X(42.482),92,X(42.482),118,'z')+ln(X(54.181),92,X(54.181),118,'b')+t(X(42.482),86,'Z · 42.48','t-z','middle')+t(X(54.181),86,'XY · 54.18','t-b','middle')+
       ar(X(54.181)-6,100,X(42.482)+8,100,'l2',5);
     return svg(360,155,s,'Upright (Z) and flat (XY) specimens; the ratio of their means with a Fieller confidence interval');};
   /* ---- 14. strength per weight: tie, beam, panel ---- */
   lib.weight=(o)=>{o=o||{};const v=o.v||['41.7','11.0','5.66'];
-    let s=r(52,30,14,74)+ar(59,30,59,10,'g',6)+ar(59,104,59,124,'g',6);
-    s+=r(132,62,96,12)+p('M140 74 L134 86 H146 Z','l')+p('M220 74 L214 86 H226 Z','l')+ar(180,30,180,60,'g',6);
-    s+=p('M262 72 L332 72 L346 88 L276 88 Z','body')+[284,300,316].map(x=>ar(x+6,40,x+6,74,'g',5)).join('');
-    s+=t(59,140,'tie','t-d','middle')+t(180,140,'beam','t-d','middle')+t(304,140,'panel','t-d','middle')+
+    let s=r(52,30,14,74)+g('push',ar(59,30,59,10,'g',6),'--dy:-3px')+g('push',ar(59,104,59,124,'g',6),'--dy:3px');
+    s+=r(132,62,96,12)+p('M140 74 L134 86 H146 Z','l')+p('M220 74 L214 86 H226 Z','l')+g('push',ar(180,30,180,60,'g',6),'--dy:3px');
+    s+=p('M262 72 L332 72 L346 88 L276 88 Z','body')+g('push',[284,300,316].map(x=>ar(x+6,40,x+6,74,'g',5)).join(''),'--dy:3px');
+    s+=t(59,140,w('tie'),'t-d','middle')+t(180,140,w('beam'),'t-d','middle')+t(304,140,w('panel'),'t-d','middle')+
       t(59,156,'σ/ρ = '+v[0],'t-y t-i','middle')+t(180,156,'σ^(2/3)/ρ = '+v[1],'t-y t-i','middle')+t(304,156,'σ^(1/2)/ρ = '+v[2],'t-y t-i','middle');
     return svg(360,165,s,'Tie in tension, beam and panel in bending, with their minimum-mass indices');};
   /* ---- 15. sections ---- */
@@ -2923,8 +3065,8 @@ const EV=(()=>{
     s+='<g class="sec'+hl('tube')+'">'+c(300,72,40,'body')+c(300,72,31,'hole')+ln(252,72,348,72,'na d')+dim(260,128,340,128,'D','g',14)+dim(340,72,340,62,'','g')+t(346,60,'t','t-g t-i')+'</g>';
     return svg(360,150,s,'Rectangle b by h, round bar d, round tube D with wall t; dashed line is the bending neutral axis');};
   /* ---- 16. axial member ---- */
-  lib.axial=(comp)=>{let s=r(70,62,200,26)+(comp?'':'<rect x="270" y="62" width="20" height="26" class="ext"/>');
-    s+=comp?ar(20,75,66,75,'g')+ar(340,75,274,75,'g'):ar(66,75,20,75,'g')+ar(294,75,340,75,'g');
+  lib.axial=(comp)=>{let s=r(70,62,200,26)+(comp?'':'<rect x="270" y="62" width="20" height="26" class="ext grow-x"/>');
+    s+=comp?g('push',ar(20,75,66,75,'g'),'--dx:3px')+g('push',ar(340,75,274,75,'g'),'--dx:-3px'):g('push',ar(66,75,20,75,'g'),'--dx:-3px')+g('push',ar(294,75,340,75,'g'),'--dx:3px');
     s+=t(28,64,'F','t-g t-i')+t(334,64,'F','t-g t-i')+t(170,80,'A','t-d t-i','middle')+dim(70,110,270,110,'L','g',-6)+(comp?'':dim(270,48,290,48,'ΔL','y',-6));
     return svg(360,130,s,comp?'Bar in compression':'Bar in tension stretches by delta L');};
   /* ---- 17. Euler buckling, four end conditions ---- */
@@ -2933,64 +3075,75 @@ const EV=(()=>{
     let out='';
     cols.forEach(([K,k],i)=>{const x=x0s[i], on=act==null||act===K, A=16;
       const pts=[]; for(let j=0;j<=24;j++){const s=j/24; pts.push([x+A*shape[k](s),bot-s*H]);}
-      out+='<g class="'+(on?'':'off')+'">'+ln(x,top,x,bot,'l2')+p(curve(pts),'y d');
+      out+='<g class="'+(on?'':'off')+'">'+ln(x,top,x,bot,'l2')+p(curve(pts),'y d breathe-x','animation-delay:'+(i*.25)+'s');
       const pin=(y,up)=>p('M'+x+' '+y+' l-7 '+(up?-10:10)+' h14 Z','l')+c(x,y,2.4,'fl');
       const fix=(y,up)=>hatch(x-13,up?y-8:y,26,8);
       if(k==='pp') out+=pin(bot,false)+pin(top,true); if(k==='ff') out+=fix(bot,false); if(k==='fp') out+=fix(bot,false)+pin(top,true); if(k==='xx') out+=fix(bot,false)+fix(top,true);
       out+=t(x,152,'K = '+K,on?'t-y':'t-d','middle')+'</g>';});
     return svg(360,162,out,'Buckled shapes for pinned-pinned, fixed-free, fixed-pinned and fixed-fixed columns');};
   /* ---- 18. beam load cases ---- */
-  lib.beam=(bc,mini,lb)=>{lb=lb||{};const L0=40,L1=320,yb=62, s01=x=>(x-L0)/(L1-L0);
+  lib.beam=(bc,mini)=>{const L0=40,L1=320,yb=62, s01=x=>(x-L0)/(L1-L0);
     const shape={cpt:s=>s*s*(3-s)/2,cudl:s=>(s**4-4*s**3+6*s*s)/3,spt:s=>(s<=.5?3*s-4*s**3:3*(1-s)-4*(1-s)**3),sudl:s=>(s-2*s**3+s**4)*3.2};
-    let g=r(L0,yb-4,L1-L0,8);
-    if(bc[0]==='c') g+=hatch(L0-14,yb-30,14,60); else g+=p('M'+L0+' '+(yb+4)+' l-8 14 h16 Z','l')+c(L1,yb+10,5,'fl')+ln(L1-10,yb+16,L1+10,yb+16,'l');
-    if(bc==='cpt') g+=ar(L1,yb-40,L1,yb-6,'g')+t(L1-8,yb-30,'F','t-g t-i','end');
-    if(bc==='spt') g+=ar(180,yb-40,180,yb-6,'g')+t(188,yb-30,'F','t-g t-i');
-    if(bc==='cudl'||bc==='sudl'){g+=ln(L0,yb-28,L1,yb-28,'g'); for(let x=L0+10;x<=L1;x+=22) g+=ar(x,yb-28,x,yb-6,'g',5); g+=t(180,yb-34,lb.total||'F (total)','t-g t-i','middle');}
+    let gg=r(L0,yb-4,L1-L0,8);
+    if(bc[0]==='c') gg+=hatch(L0-14,yb-30,14,60); else gg+=p('M'+L0+' '+(yb+4)+' l-8 14 h16 Z','l')+c(L1,yb+10,5,'fl')+ln(L1-10,yb+16,L1+10,yb+16,'l');
+    if(bc==='cpt') gg+=g('push',ar(L1,yb-40,L1,yb-6,'g'),'--dy:3px')+t(L1-8,yb-30,'F','t-g t-i','end');
+    if(bc==='spt') gg+=g('push',ar(180,yb-40,180,yb-6,'g'),'--dy:3px')+t(188,yb-30,'F','t-g t-i');
+    if(bc==='cudl'||bc==='sudl'){let a=ln(L0,yb-28,L1,yb-28,'g'); for(let x=L0+10;x<=L1;x+=22) a+=ar(x,yb-28,x,yb-6,'g',5); gg+=g('push',a,'--dy:3px')+t(180,yb-34,w('F total'),'t-g t-i','middle');}
     const pts=[]; for(let i=0;i<=40;i++){const x=L0+i*(L1-L0)/40; pts.push([x,yb+24*shape[bc](s01(x))]);}
-    g+=p(curve(pts),'y d');
-    const xm=bc[0]==='c'?L1:180, dm=yb+24*shape[bc](s01(xm));
-    g+=ar(xm+(bc[0]==='c'?-14:14),yb,xm+(bc[0]==='c'?-14:14),dm,'y',5)+t(xm+(bc[0]==='c'?-20:20),dm-4,'δ','t-y t-i',bc[0]==='c'?'end':'start');
-    if(!mini) g+=dim(L0,112,L1,112,'L','g',-6);
-    return svg(360,mini?100:126,g,'Beam load case');};
+    const xm=bc[0]==='c'?L1:180, dm=yb+24*shape[bc](s01(xm)), xa=xm+(bc[0]==='c'?-14:14);
+    gg+=g('breathe',p(curve(pts),'y d')+ar(xa,yb,xa,dm,'y',5));
+    gg+=t(xm+(bc[0]==='c'?-20:20),dm-4,'δ','t-y t-i',bc[0]==='c'?'end':'start');
+    if(!mini) gg+=dim(L0,112,L1,112,'L','g',-6);
+    return svg(360,mini?100:126,gg,'Beam load case');};
   /* ---- 19. torsion ---- */
   lib.torsion=()=>svg(360,150,
     hatch(18,34,14,92)+r(32,62,240,36)+'<ellipse cx="272" cy="80" rx="8" ry="18" class="body"/>'+ln(32,64,272,64,'l2')+p('M32 64 L272 78','y d')+
-    p('M286 60 A 16 24 0 1 1 286 100','g')+ah(286,100,Math.PI*0.85,'fg',7)+t(306,56,'T','t-g t-i')+
+    g('sway',p('M286 60 A 16 24 0 1 1 286 100','g')+ah(286,100,Math.PI*0.85,'fg',7))+t(306,56,'T','t-g t-i')+
     ln(272,80,272,62,'g')+t(262,58,'c','t-g t-i','end')+p('M272 62 A 18 18 0 0 1 279 66','y')+t(292,74,'θ','t-y t-i')+
     dim(32,126,272,126,'L','g',-6)+t(150,52,'γ','t-y t-i','middle'),
     'Shaft fixed at one end, twisted by torque T through angle theta');
   /* ---- 20. thermal expansion: free and restrained ---- */
-  lib.thermal=(lb)=>{lb=lb||{}; return svg(360,170,
-    r(60,26,200,20)+'<rect x="260" y="26" width="22" height="20" class="ext"/>'+dim(260,16,282,16,'ΔL','y',-4)+t(40,40,'ΔT','t-o t-i','end')+
-    p('M74 56 q5 -6 10 0 t10 0 t10 0 M226 56 q5 -6 10 0 t10 0 t10 0','o')+t(300,42,lb.free||'free','t-d')+
-    hatch(46,88,14,52)+hatch(260,88,14,52)+r(60,102,200,20)+ar(64,112,104,112,'y',6)+ar(256,112,216,112,'y',6)+
-    t(160,116,lb.comp||'compression','t-d t-s','middle')+t(300,116,lb.restrained||'restrained','t-d')+t(160,140,'σ = E α ΔT','t-y t-i','middle')+t(160,72,'ΔL = α L ΔT','t-y t-i','middle'),
-    'A free bar grows by alpha L delta T; between rigid walls it is stressed by E alpha delta T instead');};
+  lib.thermal=()=>svg(360,170,
+    r(60,26,200,20)+'<rect x="260" y="26" width="22" height="20" class="ext grow-x"/>'+dim(260,16,282,16,'ΔL','y',-4)+t(40,40,'ΔT','t-o t-i','end')+
+    g('flowx',p('M74 56 q5 -6 10 0 t10 0 t10 0 M226 56 q5 -6 10 0 t10 0 t10 0','o'))+t(300,42,w('free'),'t-d')+
+    hatch(46,88,14,52)+hatch(260,88,14,52)+r(60,102,200,20)+g('push',ar(64,112,104,112,'y',6),'--dx:3px')+g('push',ar(256,112,216,112,'y',6),'--dx:-3px')+
+    t(160,116,w('compression'),'t-d t-s','middle')+t(300,116,w('restrained'),'t-d')+t(160,140,'σ = E α ΔT','t-y t-i','middle')+t(160,72,'ΔL = α L ΔT','t-y t-i','middle'),
+    'A free bar grows by alpha L delta T; between rigid walls it is stressed by E alpha delta T instead');
   /* ---- 21. breaking length ---- */
-  lib.hang=(lb)=>{lb=lb||{}; return svg(360,170,
-    hatch(120,10,120,10)+r(172,20,18,124)+r(172,20,18,8,'fy2')+[50,80,110,136].map(y=>ar(200,y-10,200,y+4,'g',5)).join('')+t(210,96,'ρ g','t-g t-i')+
-    dim(150,20,150,144,'L_b','g',-34)+t(250,28,lb.here||'σ = σ_y here','t-y t-i')+t(180,164,'L_b = σ_y / (ρ g)','t-y t-i','middle'),
-    'A bar hanging under its own weight yields at the top when its length reaches sigma_y over rho g');};
+  lib.hang=()=>svg(360,170,
+    hatch(120,10,120,10)+r(172,20,18,124)+r(172,20,18,8,'fy2 pulse')+g('flowy',[50,80,110,136].map(y=>ar(200,y-10,200,y+4,'g',5)).join(''))+t(210,96,'ρ g','t-g t-i')+
+    dim(150,20,150,144,'L_b','g',-34)+t(250,28,w('yield here'),'t-y t-i')+t(180,164,'L_b = σ_y / (ρ g)','t-y t-i','middle'),
+    'A bar hanging under its own weight yields at the top when its length reaches sigma_y over rho g');
   /* ---- 22. tension plus torsion ---- */
   lib.combined=()=>svg(360,150,
-    r(40,56,170,36)+'<ellipse cx="210" cy="74" rx="8" ry="18" class="body"/>'+ar(36,74,10,74,'g')+ar(218,74,244,74,'g')+t(16,62,'F','t-g t-i')+t(236,62,'F','t-g t-i')+
-    p('M222 52 A 14 22 0 1 1 222 96','g')+ah(222,96,Math.PI*0.85,'fg',6)+t(236,104,'T','t-g t-i')+
-    r(280,46,52,52,'el')+ar(332,72,352,72,'y',5)+ar(280,72,262,72,'y',5)+t(352,62,'σ','t-y t-i','end')+
-    ar(286,46,326,46,'y',5)+ar(326,98,286,98,'y',5)+ar(332,90,332,54,'y',5)+ar(280,54,280,90,'y',5)+t(306,40,'τ','t-y t-i','middle')+
+    r(40,56,170,36)+'<ellipse cx="210" cy="74" rx="8" ry="18" class="body"/>'+g('push',ar(36,74,10,74,'g'),'--dx:-3px')+g('push',ar(218,74,244,74,'g'),'--dx:3px')+t(16,62,'F','t-g t-i')+t(236,62,'F','t-g t-i')+
+    g('sway',p('M222 52 A 14 22 0 1 1 222 96','g')+ah(222,96,Math.PI*0.85,'fg',6))+t(236,104,'T','t-g t-i')+
+    r(280,46,52,52,'el')+g('push',ar(332,72,352,72,'y',5),'--dx:2px')+g('push',ar(280,72,262,72,'y',5),'--dx:-2px')+t(352,62,'σ','t-y t-i','end')+
+    g('pulse',ar(286,46,326,46,'y',5)+ar(326,98,286,98,'y',5)+ar(332,90,332,54,'y',5)+ar(280,54,280,90,'y',5))+t(306,40,'τ','t-y t-i','middle')+
     t(180,136,'σ_vm = √(σ² + 3τ²) · σ_Tresca = √(σ² + 4τ²)','t-y t-i','middle'),
     'Shaft under axial force and torque; a surface element carries normal stress sigma and shear stress tau');
   /* ---- wiring for the setup section ---- */
   lib.wiring=()=>svg(360,190,
-    r(14,58,76,90)+t(52,96,'load cell','','middle')+t(52,112,'(4 wires)','t-d t-s','middle')+
+    r(14,58,76,90)+t(52,96,w('load cell'),'','middle')+t(52,112,w('4 wires'),'t-d t-s','middle')+
     r(132,46,80,114)+t(172,38,'HX711','','middle')+
     ['E+','E−','A−','A+'].map((k,i)=>t(138,68+i*24,k,'t-d t-s')).join('')+['VCC','GND','DT','SCK'].map((k,i)=>t(206,68+i*24,k,i>1?'t-g t-s':'t-d t-s','end')).join('')+
     [0,1,2,3].map(i=>ln(90,64+i*24,132,64+i*24,'l')).join('')+
     r(256,36,86,134)+t(299,28,'Arduino Nano','','middle')+['5V','GND','D5','D4'].map((k,i)=>t(264,68+i*24,k,i>1?'t-g t-s':'t-d t-s')).join('')+
-    ln(212,64,256,64,'l')+ln(212,88,256,88,'l')+ln(212,112,256,112,'g')+ln(212,136,256,136,'g')+t(299,186,'USB to PC','t-d t-s','middle')+ln(299,170,299,176,'l'),
+    ln(212,64,256,64,'l')+ln(212,88,256,88,'l')+ln(212,112,256,112,'g flow')+ln(212,136,256,136,'g flow')+t(299,186,w('usb'),'t-d t-s','middle')+ln(299,170,299,176,'l'),
     'Load cell to HX711 E+, E-, A-, A+; HX711 DT to Nano D5 and SCK to D4; VCC to 5V and GND to GND');
   return lib;
 })();
+/* reveal: a figure animates once it is on screen, and pauses when it leaves */
+EV.watch=(root)=>{
+  const reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els=(root||document).querySelectorAll('svg.ev:not([data-watched])');
+  if(reduce||typeof IntersectionObserver!=='function'){els.forEach(e=>{e.classList.add('in','vis');e.dataset.watched='1';}); return;}
+  EV._io=EV._io||new IntersectionObserver(es=>es.forEach(x=>{const s=x.target;
+    if(x.isIntersecting){s.classList.add('in','vis'); try{s.unpauseAnimations();}catch(e){}}
+    else{s.classList.remove('vis'); try{s.pauseAnimations();}catch(e){}}}),{threshold:.25});
+  els.forEach(e=>{e.dataset.watched='1'; EV._io.observe(e);});
+};
+if(typeof matchMedia==='function') EV.motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= v2.2 library: property maps, universal compare, industrial materials ================= */
 const QS=new URLSearchParams(location.search);
@@ -3007,7 +3160,7 @@ const T2={
 en:{tabs:{map:'Property map',compare:'Compare',finder:'Filament finder',data:'Filaments',eng:'Industrial materials'},
   eyebrow:'Tensile Bench · materials library',title:'Materials Library',
   sub:n=>n.f+' printed filaments · '+n.e+' industrial materials: metals, plastics, composites, ceramics and wood · datasheet and specification values',
-  mapLede:'Every material on two log scales: density across, strength or stiffness up. The dashed line is the lightweight-design index you choose; anything above it is lighter than the reference for the same job. Your test series are white stars.',
+  mapLede:'Every material on two log scales: density across, strength or stiffness up. The dashed line is the lightweight-design index you choose; anything above it is lighter than the reference for the same job. Your test series are the outlined stars.',
   prop:'Property',strength:'Strength',stiff:'Stiffness (E)',idx:'Part type (lightest design)',tie:'Tie (tension)',beam:'Beam (bending)',panel:'Panel (bending)',
   orient:'Printed filaments',xy:'Along layers (XY)',z:'Across layers (Z, estimated)',basis:'Metal and plastic strength',yieldB:'Yield (design)',ultB:'Ultimate tensile',
   show:'Groups',presets:{all:'Everything',pvm:'Plastics vs metals',fil:'Filaments only'},you:'Your results',
@@ -3042,7 +3195,7 @@ en:{tabs:{map:'Property map',compare:'Compare',finder:'Filament finder',data:'Fi
 ar:{tabs:{map:'خريطة الخواص',compare:'مقارنة المواد',finder:'مساعد اختيار الفتيلة',data:'الفتائل',eng:'المواد الصناعية'},
   eyebrow:'Tensile Bench · مكتبة المواد',title:'مكتبة المواد',
   sub:n=>toAr(n.f)+' فتيلة طباعة · '+toAr(n.e)+' مادة صناعية: معادن ولدائن ومواد مركبة وسيراميك وخشب · قيم من النشرات الفنية والمواصفات القياسية',
-  mapLede:'تعرض الخريطة كل المواد على مقياسين لوغاريتميين: الكثافة أفقياً، والمقاومة أو الصلابة رأسياً. الخط المتقطع هو مؤشر التصميم الخفيف الذي تختاره، وكل مادة فوقه أخف وزناً من المادة المرجعية لأداء المهمة نفسها. سلاسل اختباراتك تظهر كنجوم بيضاء.',
+  mapLede:'تعرض الخريطة كل المواد على مقياسين لوغاريتميين: الكثافة أفقياً، والمقاومة أو الصلابة رأسياً. الخط المتقطع هو مؤشر التصميم الخفيف الذي تختاره، وكل مادة فوقه أخف وزناً من المادة المرجعية لأداء المهمة نفسها. سلاسل اختباراتك تظهر كنجوم محاطة بإطار.',
   prop:'الخاصية',strength:'المقاومة',stiff:'الصلابة (معامل المرونة E)',idx:'نوع القطعة (لأخف تصميم)',tie:'قضيب شد',beam:'عارضة انحناء',panel:'لوح انحناء',
   orient:'الفتائل المطبوعة',xy:'باتجاه الطبقات (XY)',z:'عمودياً على الطبقات (Z، تقديري)',basis:'أساس مقاومة المعادن واللدائن',yieldB:'مقاومة الخضوع (للتصميم)',ultB:'مقاومة الشد القصوى',
   show:'المجموعات',presets:{all:'الكل',pvm:'اللدائن مقابل المعادن',fil:'الفتائل فقط'},you:'نتائجك',
@@ -3078,7 +3231,7 @@ ar:{tabs:{map:'خريطة الخواص',compare:'مقارنة المواد',find
 const t2=k=>T2[L][k];
 const famOf=id=>ENG_FAMS.find(f=>f.id===id)||{id:'you',en:'Your results',ar:'نتائجك',c:'#FFFFFF'};
 const famName=id=>id==='you'?t2('you'):famOf(id)[L==='ar'?'ar':'en'];
-const famCol=id=>id==='you'?'#FFFFFF':famOf(id).c;
+const famCol=id=>id==='you'?YOU_C():famOf(id).c;
 const METALS=['al','st','ss','ti','ni','cu','mg'];
 const nf=(v,d=0)=>v==null||!isFinite(v)?'—':(+v).toFixed(d);
 const nv=v=>v==null||!isFinite(v)?'—':v<1?String(+v.toPrecision(2)):v<10?v.toFixed(2):v<100?v.toFixed(1):String(Math.round(v));
@@ -3134,9 +3287,9 @@ function logTicks(r){
 }
 const tickTxt=v=>v>=1?String(Math.round(v)):String(+v.toPrecision(1));
 function mark(it,cx,cy,col,big,hollow){
-  const s=big?1.35:1, st=hollow?' fill="#08111d" stroke="'+col+'" stroke-width="1.7"':' fill="'+col+'" stroke="#08111d" stroke-width=".9"';
+  const s=big?1.35:1, st=hollow?' style="fill:var(--void)" stroke="'+col+'" stroke-width="1.7"':' fill="'+col+'" style="stroke:var(--void)" stroke-width=".9"';
   if(it.kind==='you'){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=(i%2?3.6:8.5)*s;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}
-    return '<path d="'+p+'Z" fill="#fff" stroke="#FFD166" stroke-width="1.8"/>';}
+    return '<path d="'+p+'Z" style="fill:var(--you);stroke:var(--you-edge)" stroke-width="1.8"/>';}
   if(it.kind==='fil') return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(4.3*s)+'"'+st+'/>';
   if(METALS.includes(it.fam)){const d=4.4*s;return '<rect x="'+(cx-d)+'" y="'+(cy-d)+'" width="'+2*d+'" height="'+2*d+'" rx="1.5"'+st+'/>';}
   if(it.fam==='pl'||it.fam==='el'){const d=5.4*s;return '<path d="M'+cx+' '+(cy-d)+' L'+(cx+d)+' '+(cy+d*.8)+' L'+(cx-d)+' '+(cy+d*.8)+' Z"'+st+'/>';}
@@ -3232,7 +3385,7 @@ function vMap(){
       '<div><div class="lab">'+t2('basis')+'</div>'+chips2(opt([['yield',t2('yieldB')],['ult',t2('ultB')]]),S.mbasis,'mbasis')+'</div>':'')+
     '</div><div class="lab" style="margin-top:14px">'+t2('show')+'</div>'+
     chips2(Object.keys(PRESETS).map(p=>({id:p,label:t2('presets')[p]})),presetOn||'','preset')+
-    chips2(ENG_FAMS.map(f=>({id:f.id,label:f[L==='ar'?'ar':'en'],c:f.c})).concat(st.c==='sd'?[{id:'you',label:t2('you'),c:'#FFFFFF'}]:[]),
+    chips2(ENG_FAMS.map(f=>({id:f.id,label:f[L==='ar'?'ar':'en'],c:f.c})).concat(st.c==='sd'?[{id:'you',label:t2('you'),c:YOU_C()}]:[]),
       ENG_FAMS.map(f=>f.id).concat(['you']).filter(id=>!S.mhide.includes(id)),'mhide',true)+
     '<div class="sbox"><label class="lab" for="mq">'+t2('find')+'</label><div class="sfield"><input id="mq" type="search" autocomplete="off" value="'+esc(S.mq)+
     '" placeholder="'+esc(t2('findPh'))+'"><span class="scount" id="mqn">'+(S.mq.trim()?t2('matches')(st.hl.size):'')+'</span></div></div>'+
@@ -3753,7 +3906,7 @@ function cmpRadar(sel){
   const f=[it=>dStr(it),it=>it.E,it=>dStr(it)/it.rho,it=>it.E?it.E/it.rho:null,it=>it.elong,it=>{const s=svc(it); return s&&s.v!=null?s.v-20:null;}];
   const V=sel.map(it=>f.map(g=>{const v=g(it); return v!=null&&isFinite(v)&&v>0?v:null;}));
   const mx=f.map((_,j)=>Math.max(0,...V.map(r=>r[j]||0)));
-  const fc=sel.map(it=>famCol(it.fam)), COL=new Set(fc).size===fc.length&&!sel.some(it=>it.kind==='you')?fc:SERIES;
+  const fc=sel.map(it=>famCol(it.fam)), COL=new Set(fc).size===fc.length&&!sel.some(it=>it.kind==='you')?fc:SERIES_C();
   const W=560,H=440,cx=W/2,cy=H/2+4,R=150,n=f.length,ang=j=>-Math.PI/2+j*2*Math.PI/n, P=(j,r)=>[cx+r*Math.cos(ang(j)),cy+r*Math.sin(ang(j))];
   let s='<svg viewBox="0 0 '+W+' '+H+'" class="radar" role="img" aria-label="'+esc(t3('radarT'))+'">';
   [.25,.5,.75,1].forEach(q=>{s+='<polygon class="rg" points="'+f.map((_,j)=>P(j,R*q).map(v=>v.toFixed(1)).join(',')).join(' ')+'"/>';});
@@ -3942,7 +4095,7 @@ function vCalc(){
   let h='<div class="view"><p class="lede">'+t3('calcLede')+'</p>'+chips2(opt(t3('kinds')),c.kind,'calc:kind')+
     '<div class="calcg"><div class="cpanel"><label class="lab" for="cmat">'+t3('material')+'</label><select id="cmat" class="csel2">'+
     groups.map(g=>'<optgroup label="'+esc(g.f[L==='ar'?'ar':'en'])+'">'+g.items.map(i=>'<option value="'+i.key+'"'+(i.key===c.mat?' selected':'')+'>'+esc(i.name)+'</option>').join('')+'</optgroup>').join('')+'</select>'+
-    '<div id="cprops"></div></div><div class="cpanel" id="cinputs"></div></div><div id="cout"></div></div>';
+    '<div id="cprops"></div></div><div class="cpanel" id="cinputs"></div></div><div id="cfig"></div><div id="cout"></div></div>';
   return h;
 }
 function calcProps(r){
@@ -3980,7 +4133,6 @@ function calcOut(r){
     const sfc=/^sf/.test(n)?(o[n]<1?' bad':o[n]<1.5?' warnc':' ok'):'';
     return '<tr><th scope="row">'+esc(t3('out')[n])+'</th><td class="num'+sfc+'"><span class="ltr">'+(n==='eps'?g3(o[n]*100)+' %':fmt(q,o[n]))+'</span></td></tr>';}).join('')+'</tbody></table></div>';
   const f=typeof k.fml==='string'?k.fml:k.fml[c.in.bc]+' · '+k.fml2;
-  h=h.replace('<div class="tscroll">',calcFig(r)+'<div class="tscroll">');
   h+='<div class="fml"><span class="lab">'+t3('fml')+'</span><p class="fx ltr">'+fmlHtml(f)+'</p></div>';
   h+='<p class="note"><b>'+t3('lims')+'.</b> '+t3('lim')[c.kind]+'</p>';
   return h+'</section>';
@@ -3988,9 +4140,8 @@ function calcOut(r){
 /* the load case drawn as in the bench's equations tab (eqviz.js): green inputs, yellow results */
 function calcFig(r){
   const c=S.calc, i=c.in, k=c.kind;
-  const lb=L==='ar'?{total:'F (الإجمالي)',free:'حر',restrained:'مقيد',comp:'ضغط',here:'σ = σ_y أعلى القضيب'}:null;
-  const f=k==='axial'?EV.axial(i.F<0)+(i.F<0?EV.buckling(+i.K):''):k==='beam'?EV.beam(i.bc,false,lb):k==='torsion'?EV.torsion():
-    k==='thermal'?EV.thermal(lb):k==='specific'?EV.hang(lb):EV.combined();
+  const f=k==='axial'?EV.axial(i.F<0)+(i.F<0?EV.buckling(+i.K):''):k==='beam'?EV.beam(i.bc,false):k==='torsion'?EV.torsion():
+    k==='thermal'?EV.thermal():k==='specific'?EV.hang():EV.combined();
   const sh=r.k.sec.length?(r.k.sec.includes(i.shape)?i.shape:r.k.sec[0]):null;
   return '<div class="cfigs"><div class="cfig">'+f+'</div>'+(sh?'<div class="cfig">'+EV.sections(sh)+'</div>':'')+'</div>';
 }
@@ -4002,6 +4153,7 @@ function updCalc(part){
   if(part!=='inputs') set('cprops',calcProps(r));
   if(part!=='props') set('cinputs',calcInputs(r));
   set('cout',calcOut(r));
+  updFig(r);
 }
 /* the calculator panels are filled after the view is drawn; inputs keep focus while typing */
 function tabIntoView(){
@@ -4016,10 +4168,10 @@ document.addEventListener('input',e=>{
     S.sel.req[r.id]=el.value===''||!isFinite(v)?null:ui(r.q,v); document.getElementById('selres').innerHTML=selRes();}
   else if(el.dataset.calc){const f=el.dataset.calc, v=parseFloat(el.value), q=CIQ[f]||'mm';
     S.calc.in[f]=el.value===''||!isFinite(v)?null:ui(q,v);
-    document.getElementById('cout').innerHTML=calcOut(calcRun());}
+    {const r=calcRun(); document.getElementById('cout').innerHTML=calcOut(r); updFig(r);}}
   else if(el.dataset.cov){const n=el.dataset.cov, v=parseFloat(el.value);
     if(el.value===''||!isFinite(v)) delete S.calc.ov[n]; else S.calc.ov[n]=ui(CPQ[n],v);
-    const r=calcRun(); document.getElementById('cout').innerHTML=calcOut(r);}
+    const r=calcRun(); document.getElementById('cout').innerHTML=calcOut(r); updFig(r);}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='cmat'){S.calc.mat=e.target.value; S.calc.ov={}; updCalc();}
@@ -4041,6 +4193,46 @@ function libAct(a,v){
   }
 }
 
+/* ================= v2.0: theme (dark default, light), shared language, calculator figures that keep their animation ================= */
+const FAM_DARK={}, FAM_LIGHT={fil:'#059669',al:'#0369A1',st:'#475569',ss:'#6D28D9',ti:'#B45309',ni:'#A21CAF',cu:'#C2410C',mg:'#DB2777',pl:'#A16207',el:'#4D7C0F',cx:'#E11D48',ce:'#0891B2',wd:'#8B5E34'};
+ENG_FAMS.forEach(f=>{FAM_DARK[f.id]=f.c;});
+const isLight=()=>document.documentElement.dataset.theme==='light';
+const YOU_C=()=>isLight()?'#151515':'#FFFFFF';
+const SERIES_C=()=>isLight()?['#0369A1','#B45309','#059669','#DB2777','#6D28D9','#E11D48','#0891B2','#475569']:SERIES;
+function themeColors(){
+  const l=isLight();
+  ENG_FAMS.forEach(f=>{f.c=l?(FAM_LIGHT[f.id]||FAM_DARK[f.id]):FAM_DARK[f.id];});
+  if(typeof FC==='object')FC['CF']=l?'#151515':'#E7EBF1';
+}
+function setTheme(t,save){
+  document.documentElement.dataset.theme=t==='light'?'light':'dark';
+  if(save){try{localStorage.setItem('tensile-bench/theme',document.documentElement.dataset.theme);}catch(e){}}
+  themeColors();
+  const b=document.querySelector('.topbar .themeico');
+  if(b){const lbl=L==='ar'?(isLight()?'التبديل إلى الوضع الداكن':'التبديل إلى الوضع الفاتح'):(isLight()?'Switch to dark mode':'Switch to light mode');b.setAttribute('aria-label',lbl);b.title=lbl;}
+}
+themeColors();
+/* the bench sends its theme and language whenever they change */
+window.addEventListener('message',e=>{
+  if(e.source!==window.parent) return;
+  const d=e.data;
+  if(d&&d.type==='tb-prefs'){
+    const th=d.theme==='light'?'light':'dark', changedT=th!==document.documentElement.dataset.theme;
+    if(changedT) setTheme(th,false);
+    if((d.lang==='ar'||d.lang==='en')&&d.lang!==L) setLang(d.lang);
+    else if(changedT) render();
+  }
+});
+/* calculator figure: redrawn only when the drawing changes, so typing a number does not restart its animation */
+function updFig(r){
+  const el=document.getElementById('cfig'); if(!el) return;
+  const c=S.calc, i=c.in;
+  const sh=r.k.sec.length?(r.k.sec.includes(i.shape)?i.shape:r.k.sec[0]):null;
+  const key=[c.kind,i.bc,i.K,i.F<0,sh,L].join('|');
+  if(el.dataset.k===key) return;
+  el.dataset.k=key; EV.setLang(L); el.innerHTML=calcFig(r); EV.watch(el);
+}
+
 /* ================= render + events ================= */
 const TABS=[['map'],['compare'],['select'],['calc'],['finder'],['data'],['eng']];
 ['en','ar'].forEach(l=>{T[l].eyebrow=T2[l].eyebrow;T[l].title=T2[l].title;T[l].sub=T2[l].sub({f:M.length,e:ENG.length});T[l].foot=T[l].foot.concat([T2[l].footX,T3[l].footY]);});
@@ -4056,6 +4248,9 @@ function applyChrome(){
     lb.setAttribute('data-act','lang'); h.appendChild(lb);}
   lb.setAttribute('data-v',L==='ar'?'en':'ar');
   lb.textContent=T[L].lang;
+  const tl=document.querySelector('.topbar .langico');
+  if(tl){tl.dataset.v=L==='ar'?'en':'ar';tl.textContent=L==='ar'?'EN':'ع';tl.lang=L==='ar'?'en':'ar';tl.setAttribute('aria-label',L==='ar'?'English':'العربية');tl.title=tl.getAttribute('aria-label');}
+  setTheme(document.documentElement.dataset.theme,false);
   const f=document.querySelector('.ft');
   f.innerHTML='<div class="lab">'+t('footT')+'</div>'+t('foot').map(p=>'<p>'+p+'</p>').join('');
 }
@@ -4088,6 +4283,7 @@ document.body.addEventListener('click',e=>{
   else if(a==='youload'){const f=document.getElementById('youFile'); if(f) f.click(); return;}
   else if(a==='youclear') setUser([],'');
   else if(a==='units'||a.startsWith('sel:')||a.startsWith('calc:')) libAct(a,v);
+  else if(a==='theme'){setTheme(isLight()?'dark':'light',true);}
   else if(a==='lang'){setLang(v); return;}
   else S[a]=v;
   render();

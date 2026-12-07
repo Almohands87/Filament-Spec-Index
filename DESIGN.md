@@ -94,3 +94,30 @@ Screen trace colors: dark scope starts with #5ab4ff then #ffc21a; light screen u
 - **Diagrams** live in `tools/library/eqviz.js` (one function per figure, symbols only, so English and Arabic share them; a few words are passed in per language). `tools/bench/eq_bench.py` renders them with Node and writes the tab into `TensileBench.html`; the library calls the same functions live.
 - **Cards**: diagram, title, formula well with a yellow edge, symbols in green, text, then a dashed rule and the worked example ("Your pull" for measured data, "Example" for textbook cases) with results in yellow.
 
+
+
+## v2.0 palette, themes and languages
+The CriptoKit template's global colours, applied to the existing tokens (layout and components unchanged). Screen only: the printed report keeps its paper look.
+| Token | Dark (default) | Light | Role |
+|---|---|---|---|
+| `--chassis` / `--chassis-2` / `--chassis-line` | #0f0f0f / #1a1a1a / #2c2c2c | same | header, console, status bar |
+| `--bg` / `--surface` / `--surface-alt` / `--surface-top` | #151515 / #202020 / #1b1b1b / #262626 | #f4f4f1 / #ffffff / #f8f8f5 / #ededE8 | page and panels |
+| `--line` / `--line-strong` | #2e2e2e / #474747 | #e2e2dc / #b8b8b0 | dividers, control borders |
+| `--ink` / `--muted` | #ffffff / #a3a3a3 | #151515 / #5c5c5c | text |
+| `--signal` / `--on-signal` | #CBFC01 / #151515 | same | primary keys, active tab, selection bar |
+| `--accent-ink` | #CBFC01 | #4F6500 | lime-family text (lime never carries text on white) |
+| `--tile` | #1b1b1b | #151515 | readout tiles stay dark in both themes |
+| `--trace-1` | #CBFC01 | #151515 | first scope trace |
+| `--eq-in` / `--eq-out` | #4FD1E8 / #CBFC01 | #0E7490 / #4F6500 | equations: set or measured / calculated |
+
+Scope traces: `#CBFC01, #4FD1E8, #FF6B9A, #FFB020, #A78BFA, #7CFFB2, #FF8A4C, #E6E6E6` (dark) and `#151515, #0E7490, #C2185B, #B45D00, #6D28D9, #2F7D32, #C2410C, #5C5C5C` (light). Orientation badges: XY lime, ZX cyan, XZ pink.
+
+**Library.** `tools/library/libtheme.css` sets the same palette on the library tokens (`--void`, `--panel*`, `--text`, `--dim*`, `--accent`) for `:root` (dark) and `:root[data-theme=light]`, and replaces every hard-coded colour of the map, tables and tags with a token. Family colours switch to darker variants in light (`lib_v2.js`, `FAM_LIGHT`); your series are white stars in dark and #151515 in light.
+
+**Theme and language are one setting** in `localStorage` (`tensile-bench/theme`, `tensile-bench/lang`), read by the bench, the library and the website. The bench passes both to the embedded library in its URL (`library.html?embed=1&tab=map&theme=…&lang=…`) and with `postMessage({type:'tb-prefs',theme,lang})` whenever they change.
+
+**Header icons.** 36 px round outline buttons (`.ico`), lime fill on hover and focus: play-in-circle (channel), camera (Instagram), sun / moon (theme, the icon shows the theme you switch to), ع / EN (language). Original drawings; the brands' logos are not used.
+
+**Arabic.** English is the source language. `tools/i18n/i18n.js` translates visible text nodes and the `title`, `aria-label`, `placeholder`, `alt` and `label` attributes as they appear (MutationObserver), keeping each English source in a WeakMap so the language switches live. Lookup order: exact phrase, number template (`#` for each number), pattern rules (Arabic plural forms for counts), then sentences, ` · ` lists, `Label: value` and short comma lists. Canvas text is translated in `fillText`/`measureText` and drawn right to left in TB Sans. Code that reads text back from the page uses `I18N.en(el)`, so logic and stored data never see Arabic. Numbers with units, dates and Latin-only values are wrapped in LRI…PDI so they keep their order in right-to-left text. Charts, readouts and formulas stay left to right. Blocks rendered in both languages by their own code (the equation cards) carry `data-i18n` and are skipped. Arabic glyphs come from IBM Plex Sans Arabic 400/600 inside the `TB Sans` family (unicode-range), embedded in the bench and loaded from `docs/assets/fonts` on the website.
+
+**Equation animations** (`eqviz.css`, inside `prefers-reduced-motion: no-preference`): `.draw` lines trace in (pathLength 1), `.pop` and `.seq` reveal labels in order, `.push`, `.flow`, `.pulse`, `.sway`, `.breathe` loop while the diagram is on screen (`.vis`). `EV.watch()` adds `.in` and `.vis` with an IntersectionObserver (threshold 0.25) and pauses SVG animation off screen.

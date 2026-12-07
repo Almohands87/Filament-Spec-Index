@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 TESTS, TEMPLATE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 REPO = 'https://github.com/Almohands87/TensileBench'
-VERSION = 'v1.9.3'
+VERSION = 'v2.0.0'
 
 h = open(TEMPLATE, encoding='utf-8').read()
 
@@ -312,5 +312,96 @@ for k, v in fill.items():
     h = h.replace(k, v)
 left = re.findall(r'%%[A-Z_]+%%', h)
 assert not left, left
+
+# ================================================================ v2.0: template palette, icons, Arabic
+import pathlib as _pl
+HERE_SITE = _pl.Path(__file__).resolve().parent
+SITE_V2 = """
+/* ===== v2.0: the CriptoKit template palette (#151515, #202020, lime #CBFC01, greys #828282 / #D9D9D9); dark by default ===== */
+:root[data-theme="dark"]{
+  --chassis:#0f0f0f;--chassis-2:#1a1a1a;--chassis-line:#2c2c2c;--chassis-ink:#ffffff;--chassis-muted:#a3a3a3;
+  --chassis-live:#CBFC01;--chassis-signal:#CBFC01;--chassis-signal-hover:#d8ff3a;--on-chassis-signal:#151515;
+  --signal:#CBFC01;--signal-hover:#d8ff3a;--on-signal:#151515;--run:#CBFC01;--held:#CBFC01;
+  --scope:#101010;--scope-ink:#f2f2f2;--scope-muted:#8c8c8c;--scope-major:#262626;--scope-minor:#1b1b1b;--scope-trace:#CBFC01;
+  --tile:#1b1b1b;--tile-ink:#ffffff;--tile-label:#a3a3a3;
+  --bg:#151515;--surface:#202020;--surface-alt:#1b1b1b;--surface-top:#262626;
+  --line:#2e2e2e;--line-strong:#474747;--ink:#ffffff;--muted:#a3a3a3;
+  --accent-ink:#CBFC01;--warn:#FFB020;--live:#CBFC01;
+  --plot-bg:#101010;--plot-major:#262626;--plot-minor:#1b1b1b;--plot-ink:#f2f2f2;--plot-muted:#8c8c8c;
+  --trace-1:#CBFC01;--trace-2:#4FD1E8;
+  --glow:rgba(203,252,1,.16);--card-edge:rgba(255,255,255,.07);--focus:#CBFC01;color-scheme:dark}
+:root[data-theme="light"]{
+  --chassis:#0f0f0f;--chassis-2:#1a1a1a;--chassis-line:#2c2c2c;--chassis-ink:#ffffff;--chassis-muted:#a3a3a3;
+  --chassis-live:#CBFC01;--chassis-signal:#CBFC01;--chassis-signal-hover:#d8ff3a;--on-chassis-signal:#151515;
+  --signal:#151515;--signal-hover:#2a2a2a;--on-signal:#CBFC01;--run:#3a7d00;--held:#CBFC01;
+  --scope:#101010;--scope-ink:#f2f2f2;--scope-muted:#8c8c8c;--scope-major:#262626;--scope-minor:#1b1b1b;--scope-trace:#CBFC01;
+  --tile:#151515;--tile-ink:#ffffff;--tile-label:#a3a3a3;
+  --bg:#f4f4f1;--surface:#ffffff;--surface-alt:#f8f8f5;--surface-top:#ededE8;
+  --line:#e2e2dc;--line-strong:#b8b8b0;--ink:#151515;--muted:#5c5c5c;
+  --accent-ink:#4F6500;--warn:#9a5b00;--live:#3a7d00;
+  --plot-bg:#ffffff;--plot-major:#dcdcd5;--plot-minor:#efefea;--plot-ink:#151515;--plot-muted:#5c5c5c;
+  --trace-1:#151515;--trace-2:#0E7490;
+  --glow:rgba(203,252,1,.22);--card-edge:#e2e2dc;--focus:#151515;color-scheme:light}
+.hero{background:radial-gradient(55% 65% at 78% 40%,var(--glow),transparent 70%),var(--chassis)}
+.eyebrow{color:#CBFC01;background:rgba(203,252,1,.08);border-color:rgba(203,252,1,.35)}
+.eyebrow .dot{background:#CBFC01;box-shadow:0 0 10px rgba(203,252,1,.7)}
+.chassis .kicker{color:#CBFC01;background:rgba(203,252,1,.08);border-color:rgba(203,252,1,.35)}
+.trace{box-shadow:0 40px 90px -40px rgba(203,252,1,.35),0 2px 8px rgba(0,0,0,.3)}
+.key-primary,.chassis .key-primary{background:#CBFC01;border-color:#CBFC01;color:#151515;box-shadow:0 10px 30px -12px rgba(203,252,1,.7)}
+.key-primary:hover{background:#d8ff3a;border-color:#d8ff3a}
+.tag-new{background:#CBFC01;color:#151515}
+.stat.held dd{color:#CBFC01}
+::selection{background:#CBFC01;color:#151515}
+/* header icons: channel, Instagram, theme, language */
+.head-row .icons{display:flex;align-items:center;gap:6px}
+.icon-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--chassis-line);color:var(--chassis-ink);text-decoration:none;background:transparent;cursor:pointer;font:600 1rem/1 var(--din);padding:0}
+.icon-link:hover,.icon-link:focus-visible{background:#CBFC01;border-color:#CBFC01;color:#151515}
+.icon-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-link svg .fc{fill:currentColor;stroke:none}
+@media (max-width:959px){.head-row .icons .ch{display:none}}
+.menu .menu-icons{display:flex;gap:8px;padding:12px 0}
+/* Arabic: right to left, Arabic face, charts and numbers left to right */
+html[lang=ar] body{font-family:"TB Sans","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+html[dir=rtl] *{letter-spacing:0!important}
+html[dir=rtl] svg,html[dir=rtl] .readout dd,html[dir=rtl] table.series td,html[dir=rtl] .stat dd,html[dir=rtl] .c-curve,html[dir=rtl] code{direction:ltr}
+html[dir=rtl] .brand small{margin-left:0;margin-right:6px}
+html[dir=rtl] .stat{border-left:0;border-right:1px solid var(--chassis-line);padding:26px 22px 26px 16px}
+html[dir=rtl] .stat:nth-child(odd){border-right:0;padding-right:0}
+@media (min-width:900px){html[dir=rtl] .stat:nth-child(odd){border-right:1px solid var(--chassis-line);padding-right:22px}html[dir=rtl] .stat:first-child{border-right:0;padding-right:0}}
+html[dir=rtl] .stat dd small{margin-left:0;margin-right:5px}
+html[dir=rtl] .foot .who{margin-right:0;margin-left:auto}
+html[dir=rtl] .caution{border-radius:12px 0 0 12px}
+"""
+h = h.replace('</style>\n</head>', SITE_V2 + "@font-face{font-family:'TB Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}\n"
+              "@font-face{font-family:'TB Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}\n</style>\n</head>", 1)
+assert SITE_V2[:40] in h
+# one theme and language preference for the bench, the library and this page
+assert h.count("'tb-theme'") == 2, h.count("'tb-theme'")
+h = h.replace("'tb-theme'", "'tensile-bench/theme'")
+h = h.replace('<meta name="theme-color" content="#071222">', '<meta name="theme-color" content="#0f0f0f">')
+YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path class="fc" d="M10 8.4v7.2l6-3.6z"/></svg>'
+IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.3h3l1.7-2.4h6.2l1.7 2.4h3a1.2 1.2 0 0 1 1.2 1.2v8.3a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 17.8V9.5a1.2 1.2 0 0 1 1.2-1.2z"/><circle cx="12" cy="13.5" r="3.3"/><circle class="fc" cx="17.6" cy="10.9" r=".9"/></svg>'
+ICONS = ('<div class="icons"><a class="icon-link ch" href="https://www.youtube.com/@AhmedAlsarraf" target="_blank" rel="noopener" aria-label="YouTube channel: Ahmed Alsarraf" title="YouTube channel: Ahmed Alsarraf">' + YT + '</a>'
+         '<a class="icon-link ch" href="https://www.instagram.com/a_alsarraf80s/" target="_blank" rel="noopener" aria-label="Instagram: @a_alsarraf80s" title="Instagram: @a_alsarraf80s">' + IG + '</a>'
+         '<button class="icon-link i18n-skip lang-btn" type="button" lang="ar" aria-label="العربية" title="العربية">ع</button></div>\n    ')
+old = '<button class="key key-quiet icon-key theme-btn" type="button" aria-label="Switch to dark theme">'
+assert h.count(old) == 1
+h = h.replace(old, ICONS + old)
+oldm = '<button class="key key-quiet theme-btn" type="button" aria-label="Switch to dark theme">'
+assert h.count(oldm) == 1
+h = h.replace(oldm, '<div class="menu-icons"><a class="icon-link" href="https://www.youtube.com/@AhmedAlsarraf" target="_blank" rel="noopener" aria-label="YouTube channel: Ahmed Alsarraf">' + YT + '</a>'
+              '<a class="icon-link" href="https://www.instagram.com/a_alsarraf80s/" target="_blank" rel="noopener" aria-label="Instagram: @a_alsarraf80s">' + IG + '</a>'
+              '<button class="icon-link i18n-skip lang-btn" type="button" lang="ar" aria-label="العربية" title="العربية">ع</button></div>\n    ' + oldm)
+# language layer (shared with the bench) and the Arabic text of this page
+i18n = (HERE_SITE.parent / 'i18n' / 'i18n.js').read_text(encoding='utf-8'); ar = (HERE_SITE / 'ar_site.js').read_text(encoding='utf-8')
+h = h.replace('</style>\n</head>', '</style>\n<script>\n' + i18n + '\n' + ar + "\nif(I18N.lang==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}\nI18N.start();\n</script>\n</head>", 1)
+assert h.count('heroDraw(); drawProof();') == 1
+h = h.replace('heroDraw(); drawProof();', """heroDraw(); drawProof();
+const langBtns = [...document.querySelectorAll('.lang-btn')];
+const syncLang = () => langBtns.forEach(b => { const ar = I18N.lang === 'ar'; b.textContent = ar ? 'EN' : 'ع'; b.lang = ar ? 'en' : 'ar'; const t = ar ? 'English' : 'العربية'; b.setAttribute('aria-label', t); b.title = t; });
+langBtns.forEach(b => b.addEventListener('click', () => I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar')));
+document.addEventListener('tb-lang', () => { syncLang(); syncTheme(); heroDraw(); drawProof(); });
+syncLang();""")
+
 open(OUT + '/index.html', 'w', encoding='utf-8').write(h)
 print('built', len(h), 'bytes; ratio', round(ratio, 3), 'flat mean', round(fm, 2), 'upright mean', round(um, 2), 'report', report_no, 'rate', round(rate, 2))
