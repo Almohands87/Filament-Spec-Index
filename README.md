@@ -2,7 +2,7 @@
 
 Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX711 load cell through an Arduino Nano into Chrome, then turns every pull into peak force, peak stress, series statistics and an A4 test certificate. It runs offline on a Windows PC.
 
-**Website:** https://almohands87.github.io/Filament-Spec-Index/docs/
+**Website:** https://almohands87.github.io/TensileBench/ · **Materials library:** https://almohands87.github.io/TensileBench/library.html
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
