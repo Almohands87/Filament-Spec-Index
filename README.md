@@ -2,13 +2,13 @@
 
 Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX711 load cell through an Arduino Nano into Chrome, then turns every pull into peak force, peak stress, series statistics and an A4 test certificate. It runs offline on a Windows PC.
 
-**Website:** https://almohands87.github.io/TensileBench/
+**Website:** https://almohands87.github.io/Filament-Spec-Index/docs/
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
 <div dir="rtl" lang="ar">
 
-**** اختبر شدّ مطبوعاتك ثلاثية الأبعاد على منصتك الخاصة. يسجّل Tensile Bench القوة من خلية حِمل عبر مضخم HX711 و Arduino Nano مباشرةً في Chrome، ويحوّل كل سحبة إلى ذروة قوة وذروة إجهاد وإحصاءات للسلسلة وشهادة اختبار بحجم A4. يعمل دون اتصال بالإنترنت على حاسوب Windows. الواجهة بالإنجليزية افتراضيًا، ويمكن التبديل إلى العربية من زر **ع** في أعلى الصفحة.
+ اختبر شدّ مطبوعاتك ثلاثية الأبعاد على منصتك الخاصة. يسجّل Tensile Bench القوة من خلية حِمل عبر مضخم HX711 و Arduino Nano مباشرةً في Chrome، ويحوّل كل سحبة إلى ذروة قوة وذروة إجهاد وإحصاءات للسلسلة وشهادة اختبار بحجم A4. يعمل دون اتصال بالإنترنت على حاسوب Windows. الواجهة بالإنجليزية افتراضيًا، ويمكن التبديل إلى العربية من زر **ع** في أعلى الصفحة.
 
 </div>
 
