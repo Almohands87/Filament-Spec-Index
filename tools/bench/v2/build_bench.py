@@ -125,6 +125,9 @@ sub1("  function send(){try{frame.contentWindow?.postMessage({type:'tb-series',i
      "  function send(){prefs();try{frame.contentWindow?.postMessage({type:'tb-series',items:librarySeries()},'*');}catch(e){}}\n"
      "  document.addEventListener('tb-theme',()=>{if(loaded)prefs();});document.addEventListener('tb-lang',()=>{if(loaded)send();});")
 
+# ---------- 8b. the library's public address
+sub1('almohands87.github.io/TensileBench/library.html', 'almohands87.github.io/Filament-Spec-Index/docs/library.html')
+
 # ---------- 9. scripts at the end: diagrams, equation cards, language button ----------
 eqjs = (LIB / 'eqviz.js').read_text(encoding='utf-8')
 cards = (HERE / 'eqcards.js').read_text(encoding='utf-8')

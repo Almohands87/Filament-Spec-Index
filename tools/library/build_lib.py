@@ -46,7 +46,7 @@ h = once(h, '<div class="wrap">\n  <header class="hd">',
          '<path d="M4 18 L9 8 L13 14 L16 6 L20 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>'
          '<span><b>Tensile Bench</b><small>Materials library</small></span></a>'
          '<nav aria-label="Site"><a href="index.html">Home</a><a href="library.html" aria-current="page">Library</a>'
-         '<a href="https://github.com/Almohands87/TensileBench">GitHub</a></nav>'
+         '<a href="https://github.com/Almohands87/Filament-Spec-Index">GitHub</a></nav>'
          '<div class="tbi"><a class="ico" href="https://www.youtube.com/@AhmedAlsarraf" target="_blank" rel="noopener" aria-label="YouTube: Ahmed Alsarraf" title="YouTube: Ahmed Alsarraf">'
          '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path class="fc" d="M10 8.4v7.2l6-3.6z"/></svg></a>'
          '<a class="ico" href="https://www.instagram.com/a_alsarraf80s/" target="_blank" rel="noopener" aria-label="Instagram: @a_alsarraf80s" title="Instagram: @a_alsarraf80s">'

@@ -108,7 +108,7 @@ What is new in v1.9.0
   PC. Metals show the specification minimum and the typical value, with
   advantages, disadvantages, uses and sources.
 - The library is English/Arabic (button at the top). The same page is
-  public at almohands87.github.io/TensileBench/library.html, where you
+  public at almohands87.github.io/Filament-Spec-Index/docs/library.html, where you
   can load a backup file to see your own results.
 
 What is new in v1.8.8

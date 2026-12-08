@@ -2,7 +2,7 @@
 
 Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX711 load cell through an Arduino Nano into Chrome, then turns every pull into peak force, peak stress, series statistics and an A4 test certificate. It runs offline on a Windows PC.
 
-**Website:** https://almohands87.github.io/TensileBench/ · **Materials library:** https://almohands87.github.io/TensileBench/library.html
+**Website:** https://almohands87.github.io/Filament-Spec-Index/docs/ · **Materials library:** https://almohands87.github.io/Filament-Spec-Index/docs/library.html
 
 ![Tensile Bench replaying a recorded pull of PETG-CF, peaking at 284.5 N](docs/assets/og.png)
 
@@ -43,7 +43,7 @@ The 100 kg rating covers the load cell only. Check the limits of your frame, gri
 
 ## Quick start
 
-1. **Download** this repository ([zip](https://github.com/Almohands87/TensileBench/archive/refs/heads/main.zip)) and extract it.
+1. **Download** this repository ([zip](https://github.com/Almohands87/Filament-Spec-Index/archive/refs/heads/main.zip)) and extract it.
 2. **Flash the Nano.** Open `TensileLogger/TensileLogger.ino` in the Arduino IDE, install the HX711 library, select your board and port, and upload. Close Serial Monitor afterwards.
 3. **Start the bench.** Double-click `Open_TensileBench.cmd`. It starts a local server at `http://127.0.0.1:8765/` and opens Chrome.
 4. **Connect and tare.** Choose *Connect device*, unload the grips, then *Tare unloaded*.
