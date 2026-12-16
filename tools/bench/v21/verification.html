@@ -1,0 +1,15 @@
+<section class="panel verify" aria-labelledby="vTitle">
+  <div class="plot-head"><h2 id="vTitle">Load cell verification</h2><strong id="vLive" dir="ltr">— N</strong></div>
+  <p>Connect and tare unloaded. Apply at least three different known masses in tension. Let each reading settle before capturing eight live readings. Stay within the rated limits of the rig.</p>
+  <div class="vControls">
+    <label>Reference mass (kg)<input type="number" id="vMass" min="0.000001" step="any" inputmode="decimal"></label>
+    <button type="button" class="primary" id="vCapture">Capture point</button>
+    <button type="button" class="quiet" id="vUndo">Undo last</button>
+    <button type="button" class="quiet" id="vReset">Clear points</button>
+    <button type="button" id="vExport">Export CSV</button>
+  </div>
+  <p id="vHelp" role="status" class="small"></p>
+  <div class="table-wrap" id="vTable" hidden><table><thead><tr><th>Mass (kg)</th><th>Reference (N)</th><th>Measured (N)</th><th>Error (N)</th><th>Error (%)</th><th>SD (N)</th></tr></thead><tbody id="vRows"></tbody></table></div>
+  <p id="vFit"></p>
+  <p class="small">The fit passes through zero. Multiply the signed firmware factor by the suggested multiplier, then verify again with independent loads. No settings are changed automatically. Export before disconnecting, taring or closing the page.</p>
+</section>

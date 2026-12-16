@@ -145,6 +145,10 @@ sub1('</script></body></html>', '</script>\n<script>\n' + eqjs + '\n</script>\n<
 
 # leftovers from the navy skin that would fight the new palette
 assert '#c6f135' not in s[s.index('</style>'):], 'old poster lime left in scripts'
+# The final layer also supports a standalone upgrade from the v2.0 artifact.
+sys.path.insert(0, str(HERE.parent / 'v21'))
+from upgrade import upgrade
+s = upgrade(s)
 out = pathlib.Path(sys.argv[2])
 out.write_text(s, encoding='utf-8')
 print('wrote', out, len(s), 'bytes')

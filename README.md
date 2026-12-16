@@ -24,6 +24,17 @@ Select up to eight rows with **+**, even across searches and pages. In **Compare
 
 **Your results** reads current and legacy TensileBench/1 JSON backups. It keeps spools, printers, orientations and print profiles separate and skips excluded or incomplete pulls. Series without a library density appear in the test chart only. Run the library regression checks with `node tools/library/test_catalog.cjs` after rebuilding and copying the page.
 
+## Tensile Bench v2.1.0
+
+Before upgrading, use **Back up all** and keep your old data folder. Extract the new ZIP separately. Close the old launcher and start the new one in the same browser profile. Check your saved tests before recording. Existing Nano firmware is compatible.
+
+- **Review each pull** under the trace. The only accepted outcomes for new tests are **Gauge fracture** and **Layer separation in gauge**. Missing samples, manual exclusions, incomplete recordings and peaks below the chosen minimum stay outside averages. The default 2 N minimum is adjustable under **Reading tolerance**, independent of time alignment. A force drop alone cannot identify the fracture location.
+- **Review older tests** if needed. Completed positive legacy results keep their previous eligibility. Inspect old stops or slips and use the outcome selector to correct them. The new minimum applies to new runs.
+- **Compare series** in MPa. Choose the reference for percentage differences. The 95% Student t interval estimates each series mean for independent specimens with approximately normal peak values. It requires at least two pulls. The comparison allows force in N only for equal original areas.
+- **Check measurements** with a known mass at three or more distinct loads. Capture eight live samples per point. Export your points before a tare or disconnect. The suggested factor multiplier uses a fit through zero and requires independent verification. The app never writes firmware.
+- **Estimate stress bounds** by entering both force and original area tolerances. The bounds use the smallest force with the largest section and the largest force with the smallest section. Check the longest sample interval under the chart. A timing warning calls for inspection, while missing sequence numbers exclude the test.
+- **Recover prior data** from distinct snapshots even when multiple deletes happen within one second.
+
 ## What's new in v2.0.0
 
 - **English and Arabic.** The bench, the materials library and the website switch between English (the default) and Arabic with the **ع / EN** button in the header. Arabic is right to left in clear Modern Standard Arabic. Unit symbols (N, MPa, mm, °C), material, brand and printer names stay in Latin script, and numbers with their units keep their reading order. Messages, tooltips, dialogs, chart labels and the printed reports are translated as well. Saved data, CSV exports and file names stay in English, so results stay comparable whichever language you use. The choice is remembered and shared by the bench, the library and the website.
@@ -60,7 +71,8 @@ The 100 kg rating covers the load cell only. Check the limits of your frame, gri
 3. **Start the bench.** Double-click `Open_TensileBench.cmd`. It starts a local server at `http://127.0.0.1:8765/` and opens Chrome.
 4. **Connect and tare.** Choose *Connect device*, unload the grips, then *Tare unloaded*.
 5. **Describe the coupon.** *Edit specimen* (or *Load from 3MF* from Bambu Studio, OrcaSlicer or PrusaSlicer), then enter the measured section area.
-6. **Pull.** *Record test*, start the motor on its controller. Auto stop ends the recording after the break; stop the motor.
+6. **Pull.** *Record test*, start the motor on its controller. Stop the motor on its controller. Auto stop ends recording on a sustained force drop.
+7. **Inspect the specimen.** Choose the outcome under the trace and select *Save review*.
 
 If the Nano does not answer, run `Check_Nano_Port.cmd`.
 
@@ -87,11 +99,11 @@ Results stay in the browser and in `TensileBench_Data/` beside the launcher, wit
 | `Open_TensileBench.cmd` | Windows launcher |
 | `Check_Nano_Port.cmd` | Serial port check for the Nano |
 | `TensileLogger/TensileLogger.ino` | Arduino firmware |
-| `tests/` | Launcher tests: `python -m unittest discover tests` |
+| `tests/` | Run `python -m unittest discover tests`, `node tests/bench_quality.cjs` and `node tools/library/test_catalog.cjs` |
 | `docs/` | The website (GitHub Pages) and `ARCHITECTURE.md` |
 | `tools/site/` | Builds `docs/index.html` from a results file: `python3 tools/site/build.py TensileBench_Data/tests.json tools/site/template.html docs` |
 | `tools/library/` | Builds the materials library: `python3 tools/library/build_lib.py`, then copy `tools/library/library.html` to `library.html` and `docs/library.html` |
-| `tools/bench/v2/` | Applies the v2.0 layer (palette, icons, equation cards, Arabic) to the v1.9.3 page: `git show 78942e1:TensileBench.html > base.html` then `python3 tools/bench/v2/build_bench.py base.html TensileBench.html` |
+| `tools/bench/v2/` and `tools/bench/v21/` | Build the current bench from the v1.9.3 page with `git show 78942e1:TensileBench.html > base.html` then `python3 tools/bench/v2/build_bench.py base.html TensileBench.html` |
 | `tools/i18n/` | The language layer shared by the bench and the website |
 | `tools/library/FILAMENT_SPEC_INDEX.md` | The original Filament Spec Index notes; this repository was the Filament Spec Index before it became Tensile Bench |
 | `.github/ISSUE_TEMPLATE/` | Issue forms for data corrections and measured test data |

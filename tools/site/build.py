@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 TESTS, TEMPLATE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 REPO = 'https://github.com/Almohands87/Filament-Spec-Index'
-VERSION = 'v2.0.0'
+VERSION = 'v2.1.0'
 
 h = open(TEMPLATE, encoding='utf-8').read()
 
@@ -120,7 +120,7 @@ rep('<h2 id="cta-title">', '<p class="kicker">Free and open source, MIT licence<
 for i in range(1, 5):
     rep(f'<p class="step-no" aria-hidden="true">Step {i}</p>', f'<p class="step-no" aria-hidden="true">0{i}</p>')
 rep('<p>Choose Record test, then start the motor on its own controller. Stop the motor and choose End recording. Peak force and stress stay on screen.</p>',
-    '<p>Choose Record test, then start the motor on its own controller. When the coupon breaks, auto stop ends the recording and saves the test. Stop the motor.</p>')
+    '<p>Choose Record test, then start the motor on its own controller. A sustained force drop ends recording with auto stop. Stop the motor. Inspect the specimen and select Save review.</p>')
 rep('<span class="mini-key mk-end">End recording</span>', '<span class="mini-key mk-end">Auto stop</span>')
 
 # stats band after the hero
@@ -178,7 +178,10 @@ d = json.load(open(TESTS, encoding='utf-8'))
 pulls = []
 for t in sorted(d['tests'], key=lambda t: (t['run']['orientation'] != 'Flat', t['run']['testNo'])):
     r = t['run']
-    if r['status'] != 'Completed' or r.get('excluded'):
+    if (r['status'] != 'Completed' or r.get('excluded') or r.get('sampleGap')
+            or r.get('source') == 'demo' or not (r.get('peakN') or 0) > 0
+            or (r.get('fracture') is not None and (r['fracture'] not in ('gauge', 'layer')
+                or not 0 < (r.get('minPeak') or 0) <= r['peakN'] or len(t['rows']) < 2))):
         continue
     rows = t['rows']
     T = [x[1] / 1000 for x in rows]; F = [x[3] for x in rows]
@@ -186,6 +189,8 @@ for t in sorted(d['tests'], key=lambda t: (t['run']['orientation'] != 'Flat', t[
     for i in range(1, len(F)):
         if F[i-1] < 2 <= F[i]:
             tc = T[i-1] + (2 - F[i-1]) / (F[i] - F[i-1]) * (T[i] - T[i-1]); break
+    if tc is None:
+        continue
     pulls.append(dict(o=r['orientation'], n=r['testNo'], area=r['area'], id=r['id'], date=r['date'], run=r,
                       t=[round(x, 3) for x in T], f=[round(x, 2) for x in F],
                       peakN=r['peakN'], stress=r['peakN'] / r['area'], tpk=r['peakMs'] / 1000 - tc, tc=tc,

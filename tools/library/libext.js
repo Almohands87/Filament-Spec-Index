@@ -459,13 +459,14 @@ function seriesFromBackup(data){
   const num=v=>Number.isFinite(v)?+v.toFixed(4):null;
   data.tests.forEach(entry=>{
     const r=entry?.run??entry; // current archive or legacy flat export
-    if(!r||r.excluded||r.status!=='Completed'||!Number.isFinite(r.peakStress)||r.peakStress<=0||r.count===0) return;
+    if(!r||r.source==='demo'||BenchQuality.reason(r))return;
+    if(Array.isArray(entry.rows)&&(entry.rows.length!==r.count||BenchQuality.timing(entry.rows)?.missing))return;
     const fields=[r.materialType||r.material,r.brand,r.color,r.batch,r.orientation,r.printer];
     const key=JSON.stringify([r.source,...fields.map(norm),...keys.map(k=>num(r.print?.[k])),
       r.anneal?.done??null,num(r.anneal?.tempC),num(r.anneal?.hours)]);
     if(!groups.has(key)) groups.set(key,{r,v:[]}); groups.get(key).v.push(r.peakStress);
   });
-  if(!groups.size)throw new Error(langText('No completed pulls with positive stress in this backup.','لا تحتوي النسخة على اختبارات مكتملة بإجهاد موجب.'));
+  if(!groups.size)throw new Error(langText('No eligible pulls. Review pending tests in Tensile Bench and export a new backup.','لا توجد اختبارات مؤهلة. راجع الاختبارات المعلقة في المنصة وصدّر نسخة جديدة.'));
   return [...groups.values()].map(({r,v},index)=>{
     const n=v.length, mean=v.reduce((a,b)=>a+b,0)/n, sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):null, d=libDensity(r.materialType||r.material);
     return {label:[r.brand,r.materialType||r.material,r.color,r.batch,r.orientation,r.printer,

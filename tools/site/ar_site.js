@@ -49,7 +49,7 @@ add({
  'Print settings can come from a Bambu Studio, OrcaSlicer or PrusaSlicer 3MF.':'يمكن أن تأتي إعدادات الطباعة من ملف 3MF من Bambu Studio أو OrcaSlicer أو PrusaSlicer.',
  'Status':'الحالة','Recording':'جارٍ التسجيل','Record test':'تسجيل اختبار','Auto stop':'إيقاف تلقائي','Record and auto stop':'التسجيل والإيقاف التلقائي',
  'Choose Record test, then start the motor on its own controller.':'اختر «تسجيل اختبار»، ثم شغّل المحرك من وحدة التحكم الخاصة به.',
- 'When the coupon breaks, auto stop ends the recording and saves the test.':'عندما تنكسر العيّنة، ينهي الإيقاف التلقائي التسجيل ويحفظ الاختبار.','Stop the motor.':'أوقف المحرك.',
+ 'A sustained force drop ends recording with auto stop.':'ينهي الإيقاف التلقائي التسجيل عند استمرار انخفاض القوة.','Stop the motor.':'أوقف المحرك.','Inspect the specimen and select Save review.':'افحص العيّنة واختر «حفظ المراجعة».',
  'Built for the bench':'مصمم للمنصة','What you get':'ما الذي تحصل عليه','The numbers a test machine reports, kept with the print settings that produced them.':'الأرقام التي تعطيها آلة الاختبار، محفوظة مع إعدادات الطباعة التي أنتجتها.',
  'Auto stop after the break':'إيقاف تلقائي بعد الكسر','New':'جديد',
  'Once force passes 20 N, recording ends when it stays below 10 % of the peak for 1 s.':'بعد أن تتجاوز القوة 20 N، ينتهي التسجيل عندما تبقى دون 10 % من الذروة لمدة 1 s.',
@@ -102,12 +102,12 @@ add({
  'One download holds the bench page, the Arduino sketch and the launcher.':'تنزيل واحد يضم صفحة المنصة وبرنامج Arduino والمشغّل.',
  'Extract it, double-click Open_TensileBench.cmd, and connect your Nano.':'فكّ الضغط، وانقر نقرًا مزدوجًا على Open_TensileBench.cmd، ثم وصّل Nano.','Extract it':'فكّ الضغط',
  'double-click Open_TensileBench.cmd':'وانقر نقرًا مزدوجًا على Open_TensileBench.cmd','and connect your Nano.':'ثم وصّل Nano.','Read the setup guide':'اقرأ دليل الإعداد',
- 'Tensile Bench v2.0.0 by Ahmed Alsarraf':'Tensile Bench v2.0.0 من إعداد أحمد الصراف','Elsewhere':'روابط أخرى','YouTube':'يوتيوب','Instagram':'إنستغرام','GitHub':'GitHub',
+ 'Tensile Bench v2.1.0 by Ahmed Alsarraf':'Tensile Bench v2.1.0 من إعداد أحمد الصراف','Elsewhere':'روابط أخرى','YouTube':'يوتيوب','Instagram':'إنستغرام','GitHub':'GitHub',
  "Data on this page: six pulls recorded on 2 December 2026, taken from the bench's own results file.":'بيانات هذه الصفحة: ست سحبات سُجّلت في 2 ديسمبر 2026، مأخوذة من ملف نتائج المنصة نفسها.',
  '2 Dec 2026.':'2 ديسمبر 2026.','2 Dec 2026':'2 ديسمبر 2026','Printed upright':'عند الطباعة عموديةً','they pull across them.':'تُسحب عبرها.',
  'Choose Connect device':'اختر «توصيل الجهاز»','unload the grips':'وأزل الحِمل عن الفكّين','then Tare unloaded.':'ثم «تصفير دون حِمل».'
 });
-for(const k of ['PETG-CF','TINMORRY','PETG-CF · TINMORRY','HX711','E+','E−','A−','A+','VCC','GND','DT','SCK','Nano','5V','D5','D4','USB-SERIAL CH340','COUNTS_PER_KG','TB-20261202-B574','Bambu Lab H2S','v2.0.0','http://127.0.0.1:8765/'])add({[k]:k});
+for(const k of ['PETG-CF','TINMORRY','PETG-CF · TINMORRY','HX711','E+','E−','A−','A+','VCC','GND','DT','SCK','Nano','5V','D5','D4','USB-SERIAL CH340','COUNTS_PER_KG','TB-20261202-B574','Bambu Lab H2S','v2.1.0','http://127.0.0.1:8765/'])add({[k]:k});
 add({'Test #':'الاختبار #','Final reading: peak # N, # MPa.':'القراءة النهائية: الذروة # N، و # MPa.'});
 rule(/^Test (\d+)$/,m=>'الاختبار '+m[1]);
 })();

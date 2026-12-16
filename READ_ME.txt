@@ -1,5 +1,27 @@
-Tensile Bench v2.0.0
+Tensile Bench v2.1.0
 ====================
+
+What is new in v2.1.0
+
+Use Back up all before upgrading and keep your old data folder. Extract
+into a new folder. Follow Updating from earlier releases below. You can
+keep your existing Nano firmware.
+
+- Inspect the specimen after each pull. Select the outcome under the
+  chart, then Save review. Gauge fracture and Layer separation in gauge
+  can enter averages. Slips, grip breaks, early stops, missing samples
+  and unreviewed pulls stay in your history outside the statistics.
+- Set the minimum peak under Reading tolerance before recording. The
+  default is 2 N. Existing positive completed tests retain their legacy
+  status unless reviewed or excluded. Check older tests for false starts.
+- Enter both area and force tolerances for worst-case stress bounds.
+  Review unusually long sample intervals under the trace.
+- Compare mean stress against a reference series. The 95% interval uses
+  the between-specimen variation of two or more independent pulls.
+- Load cell verification records eight live readings per mass. Use three
+  or more distinct reference masses for a suggested factor multiplier.
+  Export points before tare or disconnect. No firmware changes are made.
+- Separate backups are kept for multiple deletions in the same second.
 
 What is new in v2.0.0
 - English and Arabic. The bench, the materials library and the website
@@ -322,8 +344,8 @@ Materials and saved results
 2. Record each coupon with the same selections. Under Saved results,
    expand the material arrow for Test 1, Test 2 and the rest. If it has
    multiple brands, orientations or data sources, expand the appropriate
-   series. Two completed pulls with peak data produce a mean peak force
-   and mean peak stress. A single completed pull shows its own peaks.
+   series. Two accepted pulls produce a mean peak stress and, for equal
+   areas, mean peak force. A single accepted pull shows its own peaks.
    Each specimen contributes equally. Simulations form separate series.
    Export series CSV saves the individual peaks and their mean together.
 3. Filter by material, brand or orientation. Choose Compare pulls inside
@@ -336,7 +358,7 @@ Materials and saved results
 5. Compare filament averages opens a selector for measured series. Choose
    two or more. Each completed, included specimen contributes its peak once.
    Three tests in one series and ten in another use divisors of 3 and 10.
-   Compare force in N or engineering stress in MPa. The table shows each
+   Compare stress in MPa or, for equal areas, force in N. The table shows each
    count and sample SD. Expand Compare average curves to overlay one
    average curve per series. Choose rising force, peak or recording start.
    Curves use overlapping time with every included specimen contributing.

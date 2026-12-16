@@ -15,6 +15,7 @@ for g in grades:
     assert 0.5 <= g['rho'] <= 2.5 and 0 < g['uts'] < 500 and 0 < g['impact'] < 500
     assert 0 < g['vicat'] <= 450 and (g['hdt'] is None or 0 < g['hdt'] <= 450)
 ext += '\nconst GRADES=' + json.dumps(grades, separators=(',', ':')) + ';\n'
+ext += (here.parent / 'bench' / 'v21' / 'quality.js').read_text(encoding='utf-8') + '\n'
 ext += (here / 'catalog.js').read_text(encoding='utf-8')
 css += '\n' + (here / 'catalog.css').read_text(encoding='utf-8')
 

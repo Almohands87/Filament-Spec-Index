@@ -50,7 +50,7 @@ function checks(){
   const prior=S.ck.join(',');assert.equal(addKey(items[8].key),false);assert.equal(S.ck.join(','),prior);
   assert.equal(readKeys('u:3,f:pla,f:pla,unknown').join(','),'f:pla');
   const r={status:'Completed',peakStress:30,materialType:'PETG-CF',orientation:'Flat',brand:'TINMORRY',count:4};
-  const backup={format:'TensileBench/1',tests:[{run:r,rows:[]},{run:{...r,peakStress:50}},{...r,excluded:true},
+  const backup={format:'TensileBench/1',tests:[{run:r,rows:[1,2,3,4].map(n=>[n,n*100])},{run:{...r,peakStress:50}},{...r,excluded:true},{...r,fracture:'pending',peakN:156,minPeak:2},{...r,fracture:'slip',peakN:156,minPeak:2},{...r,source:'demo'},
     {...r,orientation:'Upright'},{...r,print:{layerMm:0.2}},{...r,batch:'B'},{...r,anneal:{done:true}}]};
   const groups=seriesFromBackup(backup);assert.equal(groups.length,5);assert.equal(groups[0].mean,40);
   assert.equal(groups[0].n,2);assert(Math.abs(groups[0].sd-Math.sqrt(200))<1e-8);

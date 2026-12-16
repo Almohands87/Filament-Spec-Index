@@ -37,11 +37,22 @@ class LauncherTests(unittest.TestCase):
 
     def test_delete_always_snapshots_and_rotation_caps(self):
         e = entry(); self.save(e)
+        self.addCleanup(setattr, L, "KEEP_BACKUPS", L.KEEP_BACKUPS)
         L.KEEP_BACKUPS = 2
         for i in range(4):
             f = entry(); self.save(f); L.apply_changes([{"id": f["run"]["id"], "op": "delete"}])
             for b in L.BACKUPS.glob("tests-*.json"): b.rename(b.with_name(b.name.replace("-", f"-0{i}", 1)))
         self.assertTrue(0 < len(list(L.BACKUPS.glob("tests-*.json"))) <= 3)
+
+    def test_same_second_deletes_keep_both_snapshots(self):
+        from unittest.mock import patch
+        a, b = entry(), entry()
+        L.apply_changes([{"id": e["run"]["id"], "op": "save", "entry": e} for e in (a, b)])
+        with patch.object(L.time, "strftime", return_value="tests-20261216-120000"):
+            for e in (a, b):
+                L.apply_changes([{"id": e["run"]["id"], "op": "delete"}])
+        counts = [len(L.json.loads(p.read_bytes())["tests"]) for p in sorted(L.BACKUPS.glob("*.json"))]
+        self.assertEqual(counts, [2, 1])
 
     def test_routine_saves_are_throttled(self):
         self.save(entry()); self.save(entry()); self.save(entry())

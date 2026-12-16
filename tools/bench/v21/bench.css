@@ -1,0 +1,21 @@
+@media screen {
+.quality,.verify{border:1px solid var(--line-strong);border-radius:14px;padding:1rem;background:var(--surface-alt);margin-block:.8rem}
+.quality[hidden],.quality [hidden],.verify [hidden]{display:none!important}
+.q-summary,.q-review,.vControls,.refTools{display:flex;gap:.6rem 1rem;align-items:center;flex-wrap:wrap}
+.q-summary span,.quality small,.verify .small,.refTools small{color:var(--muted);font-size:.85rem}
+.quality strong,#vLive,.verify #vFit{color:var(--accent-ink)}
+.quality[data-state="hold"] strong,.quality[data-state="warn"] #qTiming,.areaWarning{color:var(--warn)}
+.q-review,.vControls{align-items:end;margin-block:.65rem}
+.q-review label,.refTools label{flex:1 1 14rem;min-width:0}
+.q-review select,.refTools select{width:100%;max-width:100%;display:block;margin-top:.25rem}
+.verify p{max-width:85ch;margin:.65rem 0}
+.verify input{display:block;max-width:12rem}
+.verify td,.verify th{text-align:end;font-variant-numeric:tabular-nums}
+.verify td{direction:ltr}
+#vLive{font-size:1.4rem}
+.refTools{margin:1rem 0;align-items:end}
+.refTools small{flex:2 1 21rem}
+#qNote:empty,#qLimits:empty,#qTiming:empty,.areaWarning:empty{display:none}
+.qFlag{font-size:.82rem;color:var(--warn)}
+@media(max-width:580px){.q-review button,.vControls label,.vControls input{width:100%;max-width:none}.quality,.verify{padding:.75rem}}
+}

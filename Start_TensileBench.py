@@ -57,7 +57,25 @@ def snapshot_archive(force):
     existing = sorted(BACKUPS.glob("tests-*.json"))
     if not force and existing and time.time() - existing[-1].stat().st_mtime < BACKUP_EVERY_S:
         return
-    shutil.copy2(ARCHIVE, BACKUPS / time.strftime("tests-%Y%m%d-%H%M%S.json"))
+    # Never reuse a filename, even on a coarse clock. copyfileobj keeps
+    # snapshot creation time independent of the previous archive mtime.
+    stamp = time.strftime("tests-%Y%m%d-%H%M%S")
+    suffix = 0
+    while True:
+        target = BACKUPS / f"{stamp}-{suffix:06d}.json"
+        try:
+            stream = target.open("xb")
+            break
+        except FileExistsError:
+            suffix += 1
+    try:
+        with stream, ARCHIVE.open("rb") as source:
+            shutil.copyfileobj(source, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except OSError:
+        target.unlink(missing_ok=True)
+        raise
     for old in sorted(BACKUPS.glob("tests-*.json"))[:-KEEP_BACKUPS]:
         old.unlink()
 
