@@ -198,3 +198,23 @@ ENG.push(
    pros:['Survives autoclave curing temperatures','Very light with uniform cells'],cons:['Expensive','Brittle when cut'],use:['Aerospace sandwich panels','Race-car body panels','Helicopter rotor blades'],note:'',
    ar:{p:['يتحمل حرارة المعالجة في الأوتوكلاف','خفيف جداً وخلاياه منتظمة'],c:['مرتفع الثمن','هش عند القطع'],u:['ألواح الساندويتش في الطيران','ألواح هياكل سيارات السباق','شفرات دوّار المروحيات'],n:''}}
 );
+
+// Additional wrought aluminium tempers. Mechanical values from each linked
+// temper page, nominal alloy density from UNAM (kg/m³ divided by 1000).
+SRC.alrho = 'UNAM · Manual de diseño de estructuras de aluminio, p. 139 (density)';
+SRC_URL.alrho = 'https://tesiunamdocumentos.dgb.unam.mx/ptd2014/mayo/0713977/0713977.pdf#page=139';
+for (const [grade,rho,E,elong,uts,ys] of [
+  ['6061-T4',2.70,69,18,230,130], ['6061-O',2.70,69,20,130,76],
+  ['7075-O',2.81,70,12,240,120], ['7075-T73',2.81,70,7.1,500,410],
+  ['2024-O',2.78,71,15,200,100], ['5052-O',2.68,68,22,190,79],
+  ['3003-H14',2.73,70,8.3,160,130], ['6063-T5',2.70,68,11,180,140],
+  ['5083-O',2.66,68,17,300,140], ['2014-T6',2.80,72,6.8,490,420]
+]) {
+  const id='al'+grade.toLowerCase().replace('-','');
+  SRC[id]='MakeItFrom · '+grade+' Aluminum (mechanical properties)';
+  SRC_URL[id]='https://www.makeitfrom.com/material-properties/'+grade+'-Aluminum';
+  ENG.push({id,fam:'al',name:'Al '+grade,form:'Wrought · '+grade,std:'—',
+    rho,E,elong,uts,ys,utsMin:null,ysMin:null,src:[id,'alrho'],conf:'medium',
+    note:'Check the product form, thickness and temper on the mill certificate.',
+    ar:{n:'تحقّق من شكل المنتج وسماكته وحالة المعالجة في شهادة المصنع.'}});
+}

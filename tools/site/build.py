@@ -107,7 +107,7 @@ rep('Tensile Bench v1.8.2 by Ahmed Alsarraf', f'Tensile Bench {VERSION} by Ahmed
 
 # hero label
 rep('<p class="eyebrow">Tensile test logger · Arduino Nano · HX711 load cell · Chrome</p>',
-    '<p class="eyebrow"><span class="dot" aria-hidden="true"></span>New: visual equations and calculators</p>')
+    '<p class="eyebrow"><span class="dot" aria-hidden="true"></span>166 materials and test profiles</p>')
 
 # kickers above each section heading
 rep('<h2 id="how-title">How it works</h2>', '<p class="kicker">Four steps</p>\n      <h2 id="how-title">How it works</h2>')
@@ -305,7 +305,6 @@ fill['%%WIRING_SVG%%'] = '''<svg viewBox="0 0 320 210" aria-hidden="true">
 fill['%%ICON_THEME%%'] = ('<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
                           '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>')
 fill['%%ICON_DL%%'] = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>'
-fill['%%ICON_GH%%'] = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>'
 
 for k, v in fill.items():
     assert k in h, k

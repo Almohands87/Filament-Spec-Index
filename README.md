@@ -12,6 +12,18 @@ Pull-test your 3D prints on your own bench. Tensile Bench logs force from an HX7
 
 </div>
 
+## Materials catalog
+
+[Browse all 166 entries](https://almohands87.github.io/Filament-Spec-Index/docs/library.html) · [Compare PETG, PETG-CF and Fiberon PETG-rCF08](https://almohands87.github.io/Filament-Spec-Index/docs/library.html?tab=compare&pick=f:petg,f:petgcf,g:fiberonpetgrcf08) · [Import bench results](https://almohands87.github.io/Filament-Spec-Index/docs/library.html?tab=browse&group=you)
+
+Select up to eight rows with **+**, even across searches and pages. In **Compare**, star a reference and choose a property to see differences. Export the values, units and sources as CSV. **Copy link** is available for public materials. Imported test readings stay in the current page and are excluded from saved and shared selections.
+
+- 45 generic filament profiles supply the Finder and printing guidance.
+- 40 [Polymaker product and treatment profiles](https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance) add printed XY strength, density, notched Charpy impact, Vicat softening and HDT at 0.45 MPa where reported. No Z strength or modulus is inferred for these profiles.
+- 81 industrial materials include ten additional aluminium tempers with links to the mechanical and density references. Compare like test methods, directions and conditions. Flexural strength (MOR) is excluded from the tensile ranking and tensile requirement.
+
+**Your results** reads current and legacy TensileBench/1 JSON backups. It keeps spools, printers, orientations and print profiles separate and skips excluded or incomplete pulls. Series without a library density appear in the test chart only. Run the library regression checks with `node tools/library/test_catalog.cjs` after rebuilding and copying the page.
+
 ## What's new in v2.0.0
 
 - **English and Arabic.** The bench, the materials library and the website switch between English (the default) and Arabic with the **ع / EN** button in the header. Arabic is right to left in clear Modern Standard Arabic. Unit symbols (N, MPa, mm, °C), material, brand and printer names stay in Latin script, and numbers with their units keep their reading order. Messages, tooltips, dialogs, chart labels and the printed reports are translated as well. Saved data, CSV exports and file names stay in English, so results stay comparable whichever language you use. The choice is remembered and shared by the bench, the library and the website.

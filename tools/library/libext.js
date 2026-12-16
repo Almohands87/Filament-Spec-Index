@@ -2,10 +2,10 @@
 const QS=new URLSearchParams(location.search);
 const EMBED=QS.get('embed')==='1';
 if(EMBED) document.body.classList.add('embed');
-const TAB_IDS=['map','compare','select','calc','finder','data','eng'];
-Object.assign(S,{tab:TAB_IDS.includes(QS.get('tab'))?QS.get('tab'):'map',
+const TAB_IDS=['browse','compare','data','eng','finder','select','map','calc'];
+Object.assign(S,{tab:TAB_IDS.includes(QS.get('tab'))?QS.get('tab'):'browse',
   efam:'all',esort:'spec',eopen:null,eq:'',mprop:'s',mbasis:'yield',morient:'xy',midx:'tie',mhide:[],mq:'',rankAll:false,
-  ck:['f:petcf','f:abs','f:pa6cf','e:al6061','e:s235','e:ti64'],cq:'',fq:'',fgroup:'struct'});
+  ck:[],cq:'',fq:'',fgroup:'struct'});
 let USER=[],USER_NOTE='',USER_FROM='';
 const toAr=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 
@@ -41,7 +41,7 @@ en:{tabs:{map:'Property map',compare:'Compare',finder:'Filament finder',data:'Fi
   cmpEmpty:'Add materials to compare.',cTable:'Side by side',cMass:'Mass for the same job, vs reference',
   massNote:'Strength-limited tie, beam and panel, plus a stiffness-limited panel. Below 100% means lighter than the reference.',
   colTensile:'Tensile',colZ:'MPa, across layers',colYield:'Yield',colElong:'Elong.',mTie:'Tie',mBeam:'Beam',mPanel:'Panel',mPanelE:'Panel (stiffness)',
-  bDens:'Density',bStr:'Design strength',bStrN:'MPa · yield, or tensile where there is no yield; printed filaments: faint = XY, solid = Z',bE:'Young’s modulus',bSR:'Specific strength σ/ρ',bER:'Specific stiffness E/ρ',mapT:'On the map',
+  bDens:'Density',bStr:'Design strength',bStrN:'MPa · yield, or tensile where there is no yield; paired bars show XY and estimated Z. Product grades show XY only',bE:'Young’s modulus',bSR:'Specific strength σ/ρ',bER:'Specific stiffness E/ρ',mapT:'On the map',
   learnT:'How polymer structure decides printing, heat and strength',fsearch:'Search filaments: PET-CF, ABS, PA12…',group:'Show',gStruct:'Grouped by structure',gAZ:'A–Z',
   none:'Nothing matches.',
   footX:'<b>Metals</b> show the specification minimum (ASTM, EN, AMS) next to the typical handbook value: design to the minimum, compare tests with the typical. <b>Moulded plastics</b> are dry-as-moulded typicals, the solid benchmark for printed parts. <b>Composites</b> are laminate values along the fibres unless marked ±45°; printed fibre filaments behave much more like the off-axis case across layers. <b>Ceramics, glass and wood</b> show flexural strength. On the map, metal whiskers run from the minimum to the typical value.'},
@@ -76,7 +76,7 @@ ar:{tabs:{map:'خريطة الخواص',compare:'مقارنة المواد',find
   cmpEmpty:'أضف مواد للمقارنة.',cTable:'جنباً إلى جنب',cMass:'الكتلة اللازمة للمهمة نفسها نسبةً إلى المرجع',
   massNote:'قضيب شد وعارضة ولوح محدودة بالمقاومة، ولوح محدود بالصلابة. أقل من ١٠٠٪ يعني أخف من المرجع.',
   colTensile:'الشد',colZ:'ميجاباسكال، عبر الطبقات',colYield:'الخضوع',colElong:'الاستطالة',mTie:'شد',mBeam:'عارضة',mPanel:'لوح',mPanelE:'لوح (صلابة)',
-  bDens:'الكثافة',bStr:'المقاومة التصميمية',bStrN:'ميجاباسكال · الخضوع، أو الشد إن لم يوجد خضوع؛ في الفتائل: الباهت = XY والمصمت = Z',bE:'معامل المرونة',bSR:'المقاومة النوعية σ/ρ',bER:'الصلابة النوعية E/ρ',mapT:'على الخريطة',
+  bDens:'الكثافة',bStr:'المقاومة التصميمية',bStrN:'ميجاباسكال · الخضوع، أو الشد إن لم يوجد خضوع؛ الشريطان يعرضان XY وZ التقديري. منتجات المصنّعين تعرض XY فقط',bE:'معامل المرونة',bSR:'المقاومة النوعية σ/ρ',bER:'الصلابة النوعية E/ρ',mapT:'على الخريطة',
   learnT:'كيف يحدد تركيب البوليمر سلوك الطباعة والحرارة والمقاومة',fsearch:'ابحث في الفتائل: PET-CF أو ABS أو PA12…',group:'العرض',gStruct:'مجمّعة حسب التركيب',gAZ:'أبجدياً',
   none:'لا توجد نتائج.',
   footX:'<b>المعادن</b> تعرض الحد الأدنى للمواصفة (ASTM وEN وAMS) بجانب القيمة النموذجية: صمّم على الحد الأدنى وقارن اختباراتك بالنموذجي. <b>اللدائن المقولبة</b> قيم نموذجية جافة كما خرجت من القالب، وهي المرجع المصمت للقطع المطبوعة. <b>المواد المركبة</b> قيم رقائق على امتداد الألياف ما لم يُذكر ±٤٥°، والفتائل المطبوعة بالألياف تتصرف عبر الطبقات أقرب بكثير إلى الحالة خارج المحور. <b>السيراميك والزجاج والخشب</b> تعرض مقاومة الانحناء. في الخريطة يمتد خط المعدن من الحد الأدنى إلى القيمة النموذجية.'}
@@ -98,6 +98,8 @@ function allItems(){
   const out=[];
   M.forEach(m=>out.push({key:'f:'+m.id,kind:'fil',id:m.id,name:m.name,full:mf(m,'f'),fam:'fil',rho:m.density,E:m.modulus/1000,
     uts:m.tensile,z:m.tensile*m.zRatio,ys:null,elong:m.elong,hdt:m.hdt}));
+  GRADES.forEach(g=>out.push({...g,key:'g:'+g.id,kind:'fil',grade:true,fam:'fil',full:'Polymaker · '+g.name,
+    E:null,z:null,ys:null,elong:null}));
   ENG.forEach(e=>out.push({key:'e:'+e.id,kind:'eng',id:e.id,name:e.name,full:e.form,fam:e.fam,rho:e.rho,E:e.E,
     uts:e.uts??e.utsMin,ys:e.ys??e.ysMin,utsMin:e.utsMin,ysMin:e.ysMin,utsTyp:e.uts,ysTyp:e.ys,elong:e.elong,sb:e.sb}));
   USER.forEach((u,i)=>{ if(u.rho>0&&u.mean>0) out.push({key:'u:'+i,kind:'you',id:'u'+i,name:u.label,full:u.material||'',fam:'you',rho:u.rho,E:null,
@@ -117,7 +119,10 @@ const idxOf=(v,rho,k)=>Math.pow(v,1/k)/rho;
 function matchQ(it,q){
   const s=sq(q); if(!s) return false;
   const f=famOf(it.fam);
-  return [it.name,it.full,f.en,f.ar].some(x=>sq(x).includes(s));
+  const generic=it.kind==='fil'&&!it.grade?M.find(m=>m.id===it.id):null;
+  const words=[it.name,it.full,f.en,f.ar,generic?.full,...(generic?.brands||[]).flatMap(b=>[b.b,b.p])];
+  const tokens=q.trim().split(/\s+/).map(sq);
+  return words.some(x=>sq(x).includes(s))||tokens.every(k=>words.some(x=>sq(x).includes(k)));
 }
 const PRESETS={all:[],pvm:['ni','cu','el','cx','ce','wd'],fil:ENG_FAMS.map(f=>f.id).filter(id=>id!=='fil')};
 /* reference for the index line: your best series, else 6061-T6 (points carry display-unit x and y) */
@@ -193,7 +198,7 @@ function mapSvg(items,opt){
       (it.sd!=null?' ± '+nf(uc('MPa',it.sd),1)+' · n='+it.n:'')+(it.sb==='flex'&&d.y==='s'?' · MOR':'')+
       '|'+esc(t3('ax')[d.x])+' '+nv(it.x)+' '+uu(d.xq)+(it.tx&&it.tx!=='typ'?' ('+t3('vt')[it.tx]+')':'')+(it.xr?' · '+nv(it.xr[0])+'–'+nv(it.xr[1]):'')+(it.src?' ('+esc(it.src)+')':'')+
       (d.idx?'|'+esc(t2('index'))+' '+nv(idxOf(it.y,it.x,k)):'');
-    const act=it.kind==='fil'?' data-act="open" data-v="'+it.id+'"':it.kind==='eng'?' data-act="eopen" data-v="'+it.id+'"':'';
+    const act=it.grade?' data-act="lab:grade" data-v="'+it.key+'"':it.kind==='fil'?' data-act="open" data-v="'+it.id+'"':it.kind==='eng'?' data-act="eopen" data-v="'+it.id+'"':'';
     s+='<g class="pt'+(dim(it)?' dim':'')+'" data-tip="'+tip+'"'+act+'>';
     if(it.lo!=null) s+='<line class="wh" x1="'+cx+'" y1="'+Y(it.lo)+'" x2="'+cx+'" y2="'+cy+'" stroke="'+col+'"/><line class="wh" x1="'+(cx-3)+'" y1="'+Y(it.lo)+'" x2="'+(cx+3)+'" y2="'+Y(it.lo)+'" stroke="'+col+'"/>';
     if(it.xr&&inX(it.xr[0])) s+='<line class="rgw" x1="'+X(it.xr[0])+'" y1="'+cy+'" x2="'+X(it.xr[1])+'" y2="'+cy+'" stroke="'+col+'"/>';
@@ -267,6 +272,7 @@ function youBlock(){
 }
 function nameBtn(it){
   const n='<bdi>'+esc(it.name)+'</bdi>';
+  if(it.grade)return '<button class="lnk" data-act="lab:grade" data-v="'+it.key+'">'+n+'</button>';
   return it.kind==='fil'?'<button class="lnk" data-act="open" data-v="'+it.id+'">'+n+'</button>':
     it.kind==='eng'?'<button class="lnk" data-act="eopen" data-v="'+it.id+'">'+n+'</button>':'<b>'+n+'</b>';
 }
@@ -289,7 +295,7 @@ function rankTable(st){
 const QUICK=['f:pla','f:petg','f:abs','f:abspro','f:asa','f:pc','f:petcf','f:pa6cf','f:pa12cf','f:peek','e:absm','e:pa66gf','e:al6063','e:al7075','e:s4130','e:ss316','e:ti64','e:cfud','e:spruce','e:balsa'];
 function sugList(all){
   const q=S.cq.trim(), sel=new Set(S.ck);
-  const list=q?all.filter(i=>!sel.has(i.key)&&matchQ(i,q)).slice(0,14):QUICK.map(k=>all.find(i=>i.key===k)).filter(i=>i&&!sel.has(i.key));
+  const list=q?all.filter(i=>!sel.has(i.key)&&matchQ(i,q)).sort((a,b)=>Number(sq(b.name)===sq(q))-Number(sq(a.name)===sq(q))).slice(0,20):QUICK.map(k=>all.find(i=>i.key===k)).filter(i=>i&&!sel.has(i.key)).slice(0,6);
   if(!list.length) return '<span class="dim">'+t2('none')+'</span>';
   return (q?'':'<span class="lab">'+t2('quick')+'</span>')+list.map(i=>'<button class="chip" data-act="cmpadd" data-v="'+i.key+'"><span class="sw" style="background:'+famCol(i.fam)+'"></span><bdi>'+
     esc(i.name)+'</bdi><small>'+esc(famName(i.fam))+'</small></button>').join('');
@@ -299,14 +305,15 @@ function vCmp(){
   S.ck=S.ck.filter(k=>by.has(k));
   const sel=S.ck.map(k=>by.get(k));
   let h='<div class="view"><p class="lede">'+t2('cmpLede')+'</p>'+
-    '<div class="sbox"><div class="sfield"><input id="cq" type="search" autocomplete="off" value="'+esc(S.cq)+'" placeholder="'+esc(t2('cmpPh'))+'"></div>'+
+    '<div class="sbox"><div class="sfield"><input id="cq" aria-label="'+esc(t2('cmpPh'))+'" type="search"  autocomplete="off" value="'+esc(S.cq)+'" placeholder="'+esc(t2('cmpPh'))+'"></div>'+
     '<div class="csug" id="csug">'+sugList(all)+'</div></div>';
   h+='<div class="csel">'+sel.map((it,i)=>'<span class="cpill'+(i?'':' isref')+'"><span class="sw" style="background:'+famCol(it.fam)+'"></span><bdi>'+esc(it.name)+'</bdi>'+
     (i?'<button class="pbtn" data-act="cmpref" data-v="'+it.key+'" title="'+esc(t2('setRef'))+'" aria-label="'+esc(t2('setRef'))+'">☆</button>':'<em>'+t2('refMark')+'</em>')+
     '<button class="pbtn" data-act="cmprm" data-v="'+it.key+'" title="'+esc(t2('rm'))+'" aria-label="'+esc(t2('rm'))+'">×</button></span>').join('')+
     (sel.length?'<button class="chip" data-act="cmpclear">'+t2('clearAll')+'</button>':'')+'</div>';
+  h+=cmpTools(sel);
   if(!sel.length) return h+'<div class="empty">'+t2('cmpEmpty')+'</div></div>';
-  h+=cmpTable(sel)+cmpProps(sel)+(sel.length>=2?cmpRadar(sel):'')+cmpBars(sel);
+  h+=spotlight(sel)+cmpProps(sel)+cmpTable(sel)+(sel.length>=2?cmpRadar(sel):'')+cmpBars(sel);
   const pts=chartPts(all,'sd',true), ref=pts.find(p=>p.key===sel[0].key);
   h+='<section class="chart"><h4>'+t2('mapT')+' <em>σ/ρ</em></h4><div class="mapbox">'+mapSvg(pts,{hl:new Set(S.ck),k:1,ref,c:'sd',small:true,hlOnly:true})+'<div class="mtip" hidden></div></div></section>';
   return h+'</div>';
@@ -338,7 +345,7 @@ function cmpBars(sel){
         '<div class="trk">'+(g?'<div class="cf ghost" style="width:'+(g/max*100)+'%;background:'+col+'"></div>':'')+'<div class="cf" style="width:'+Math.max(1,v/max*100)+'%;background:'+col+'"></div></div></div>';}).join('')+'</section>';
   };
   return sec(t2('bDens'),'rho',it=>it.rho)+
-    sec(t2('bStr'),'MPa',it=>it.kind==='fil'?it.z:dStr(it),it=>it.kind==='fil'?it.uts:null,uu('MPa')+' · '+t2('bStrN').replace(/^MPa · |^ميجاباسكال · /,''))+
+    sec(t2('bStr'),'MPa',it=>it.z??dStr(it),it=>it.z?it.uts:null,uu('MPa')+' · '+t2('bStrN').replace(/^MPa · |^ميجاباسكال · /,''))+
     sec(t2('bE'),'GPa',it=>it.E)+
     sec(t2('bSR'),'sr',it=>dStr(it)/it.rho)+
     sec(t2('bER'),'er',it=>it.E?it.E/it.rho:0);
@@ -411,9 +418,9 @@ function engCard(e){
     R(t2('elong'),e.elong==null?'—':e.elong+'%','')+
     R(t2('sr'),fuu('sr',sr),t2('srN')+' · '+nf(sr/alsr*100)+'% '+t2('vs6061'))+'</div>';
   h+=engXBlock(e);
-  h+='<div class="pc"><div><div class="lab lab-p">'+t('strengths')+'</div><ul>'+engAr(e,'p').map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>'+
+  if(e.pros) h+='<div class="pc"><div><div class="lab lab-p">'+t('strengths')+'</div><ul>'+engAr(e,'p').map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div>'+
     '<div><div class="lab lab-c">'+t('weaknesses')+'</div><ul>'+engAr(e,'c').map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul></div></div>';
-  h+='<div class="tags"><div class="tl"><b>'+t2('goodFor')+'</b>'+engAr(e,'u').map(u=>'<em>'+esc(u)+'</em>').join('')+'</div></div>';
+  if(e.use) h+='<div class="tags"><div class="tl"><b>'+t2('goodFor')+'</b>'+engAr(e,'u').map(u=>'<em>'+esc(u)+'</em>').join('')+'</div></div>';
   if(engAr(e,'n')) h+='<p class="verdict">'+esc(engAr(e,'n'))+'</p>';
   h+='<div class="cardact"><button class="chip" data-act="cmpadd" data-v="e:'+e.id+'">'+t2('addCmp')+'</button></div>';
   h+='<div class="blk"><div class="lab">'+t2('sources')+'<span class="conf c-'+e.conf+'">'+arOpt(e.conf)+' '+t('conf')+'</span></div>'+
@@ -447,18 +454,28 @@ function libDensity(type){
 function seriesFromBackup(data){
   if(data?.format!=='TensileBench/1'||!Array.isArray(data.tests)) throw new Error(t2('badFile'));
   const groups=new Map();
-  data.tests.forEach(r=>{
-    if(r.excluded||r.status!=='Completed'||!(r.peakStress>0)) return;
-    const key=[r.materialType,r.brand,r.color,r.orientation].map(x=>x||'').join('|');
+  const keys=['nozzleC','bedC','nozzleMm','layerMm','fanMinPct','fanMaxPct','speedMms','infillPct','walls'];
+  const norm=x=>String(x??'').trim().replace(/\s+/g,' ').toLowerCase();
+  const num=v=>Number.isFinite(v)?+v.toFixed(4):null;
+  data.tests.forEach(entry=>{
+    const r=entry?.run??entry; // current archive or legacy flat export
+    if(!r||r.excluded||r.status!=='Completed'||!Number.isFinite(r.peakStress)||r.peakStress<=0||r.count===0) return;
+    const fields=[r.materialType||r.material,r.brand,r.color,r.batch,r.orientation,r.printer];
+    const key=JSON.stringify([r.source,...fields.map(norm),...keys.map(k=>num(r.print?.[k])),
+      r.anneal?.done??null,num(r.anneal?.tempC),num(r.anneal?.hours)]);
     if(!groups.has(key)) groups.set(key,{r,v:[]}); groups.get(key).v.push(r.peakStress);
   });
-  return [...groups.values()].map(({r,v})=>{
-    const n=v.length, mean=v.reduce((a,b)=>a+b,0)/n, sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):null, d=libDensity(r.materialType);
-    return {label:[r.brand,r.materialType,r.color].filter(Boolean).join(' ')+(r.orientation?' · '+r.orientation:''),material:r.materialType,
+  if(!groups.size)throw new Error(langText('No completed pulls with positive stress in this backup.','لا تحتوي النسخة على اختبارات مكتملة بإجهاد موجب.'));
+  return [...groups.values()].map(({r,v},index)=>{
+    const n=v.length, mean=v.reduce((a,b)=>a+b,0)/n, sd=n>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/(n-1)):null, d=libDensity(r.materialType||r.material);
+    return {label:[r.brand,r.materialType||r.material,r.color,r.batch,r.orientation,r.printer,
+        r.print?.layerMm!=null?r.print.layerMm+' mm':'',r.anneal?.done?'HT':'','#'+(index+1)].filter(Boolean).join(' · '),material:r.materialType||r.material,
       orientation:r.orientation,mean,sd,n,values:v,rho:d?.rho??null,rhoSource:d?.source??null};
   });
 }
 function setUser(list,from){
+  // Array indices may point to different specimens after replacing an archive.
+  if(from!=='Tensile Bench'||JSON.stringify(USER)!==JSON.stringify(list)) S.ck=S.ck.filter(k=>!k.startsWith('u:'));
   USER=list||[]; USER_FROM=from||'';
   const miss=[...new Set(USER.filter(u=>!(u.rho>0)).map(u=>u.material||'?'))];
   USER_NOTE=miss.length?t2('noRho')(miss.join(', ')):'';
@@ -468,15 +485,15 @@ window.addEventListener('message',e=>{
   const d=e.data;
   if(d&&d.type==='tb-series'&&Array.isArray(d.items)){
     setUser(d.items.map(u=>({...u,rho:u.rho>0?u.rho:(libDensity(u.material)?.rho??null),rhoSource:u.rhoSource||libDensity(u.material)?.source||null})),'Tensile Bench');
-    if(S.tab==='map'||S.tab==='compare') render();
+    if(['map','browse','compare'].includes(S.tab)) render();
   }
 });
 if(EMBED&&window.parent!==window) window.parent.postMessage({type:'tb-library-ready'},'*');
 document.addEventListener('change',async e=>{
   if(e.target.id!=='youFile'||!e.target.files[0]) return;
   const f=e.target.files[0];
-  try{ setUser(seriesFromBackup(JSON.parse(await f.text())),f.name); }
-  catch(err){ USER=[]; USER_NOTE=esc(err.message||t2('badFile')); }
+  try{ setUser(seriesFromBackup(JSON.parse(await f.text())),f.name); if(S.tab==='browse') Object.assign(catalog,{page:0,q:'',group:'you',family:'all'}); }
+  catch(err){notice(err instanceof SyntaxError?t2('badFile'):err.message||t2('badFile')); e.target.value='';return;}
   render();
 });
 /* live search boxes update only their own results, so typing keeps focus */

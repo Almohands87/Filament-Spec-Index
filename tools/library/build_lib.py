@@ -1,12 +1,22 @@
 """Build library.html from the Filament Spec Index plus the v2 additions.
 Every patch asserts that its anchor exists exactly once, so a changed source fails loudly."""
-import re, base64, pathlib, xdata
+import re, base64, pathlib, xdata, json
 here = pathlib.Path(__file__).parent
 src = (here / 'spec.html').read_text(encoding='utf-8')
 new = (here / 'newfil.js').read_text(encoding='utf-8')
 eng = (here / 'eng.js').read_text(encoding='utf-8') + '\n' + (here / 'eng2.js').read_text(encoding='utf-8')
 ext = (here / 'eqviz.js').read_text(encoding='utf-8') + '\n' + (here / 'libext.js').read_text(encoding='utf-8') + '\n' + (here / 'libext2.js').read_text(encoding='utf-8') + '\n' + (here / 'lib_v2.js').read_text(encoding='utf-8')
 css = (here / 'lib.css').read_text(encoding='utf-8') + '\n' + (here / 'eqviz.css').read_text(encoding='utf-8') + '\n' + (here / 'libtheme.css').read_text(encoding='utf-8')
+
+grades = json.loads((here / 'grades.json').read_text(encoding='utf-8'))
+assert len(set(g['id'] for g in grades)) == len(grades)
+for g in grades:
+    assert re.fullmatch('[a-z0-9]+', g['id']) and g['name'] and '<' not in g['name']
+    assert 0.5 <= g['rho'] <= 2.5 and 0 < g['uts'] < 500 and 0 < g['impact'] < 500
+    assert 0 < g['vicat'] <= 450 and (g['hdt'] is None or 0 < g['hdt'] <= 450)
+ext += '\nconst GRADES=' + json.dumps(grades, separators=(',', ':')) + ';\n'
+ext += (here / 'catalog.js').read_text(encoding='utf-8')
+css += '\n' + (here / 'catalog.css').read_text(encoding='utf-8')
 
 parts = dict(re.findall(r'//@@(\w+)\n(.*?)(?=//@@|\Z)', new, re.S))
 assert set(parts) == {'M', 'EXT', 'SAFETY', 'AR_M', 'AR_X'}, parts.keys()
@@ -101,19 +111,20 @@ h = once(h, "  h+='<p class=\"verdict\">'+esc(mf(m,'n'))+'</p>';",
 h = once(h, '/* ================= render + events ================= */',
          eng + '\n' + xjs + ext + '\n/* ================= render + events ================= */')
 h = once(h, "const TABS=[['finder','Finder'],['classes','Classes'],['compare','Compare'],['data','Data']];",
-         "const TABS=[['map'],['compare'],['select'],['calc'],['finder'],['data'],['eng']];\n"
+         "const TABS=TAB_IDS.map(id=>[id]);\n"
          "['en','ar'].forEach(l=>{T[l].eyebrow=T2[l].eyebrow;T[l].title=T2[l].title;T[l].sub=T2[l].sub({f:M.length,e:ENG.length});T[l].foot=T[l].foot.concat([T2[l].footX,T3[l].footY]);});")
-h = once(h, "'\">'+t('tabs')[i]+'</button>'", "'\">'+t2('tabs')[id]+'</button>'")
-h = once(h, "function render(){\n", "function render(){\n  document.body.dataset.tab=S.tab;\n")
+h = once(h, "'\">'+t('tabs')[i]+'</button>'", "'\">'+tabLabel(id)+'</button>'")
+h = once(h, "function render(){\n", "function render(){\n  document.body.dataset.tab=S.tab; syncCatalog();\n")
 h = once(h, "S.tab==='finder'?vFinder():S.tab==='classes'?vClasses():S.tab==='compare'?vCompare():vData()",
-         "(S.tab==='finder'?'':ubar())+(S.tab==='map'?vMap():S.tab==='compare'?vCmp():S.tab==='select'?vSel():S.tab==='calc'?vCalc():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():vFil()),afterRender()")
+         "(S.tab==='finder'?'':ubar())+(S.tab==='browse'?vBrowse():S.tab==='map'?vMap():S.tab==='compare'?vCmp():S.tab==='select'?vSel():S.tab==='calc'?vCalc():S.tab==='eng'?vEng():S.tab==='finder'?vFinder():vFil()),afterRender()")
 h = once(h, "if(S.tab!=='data'){S.tab='data'; S.open=v; S.struct='All'; S.fiber='All';}",
          "if(S.tab!=='data'){S.tab='data'; S.open=v; S.struct='All'; S.fiber='All'; S.fq='';}")
 h = once(h, "  else if(a==='lang'){setLang(v); return;}",
+         "  else if(a.startsWith('lab:')){labAction(a.slice(4),v,b); return;}\n"
          "  else if(a==='mhide') S.mhide=S.mhide.includes(v)?S.mhide.filter(x=>x!==v):S.mhide.concat(v);\n"
          "  else if(a==='preset') S.mhide=PRESETS[v].slice();\n"
          "  else if(a==='rankall') S.rankAll=!S.rankAll;\n"
-         "  else if(a==='cmpadd'){const from=S.tab; if(!S.ck.includes(v)){ if(S.ck.length>=8) S.ck.pop(); S.ck.push(v);} S.cq=''; S.tab='compare'; if(from!=='compare') window.scrollTo({top:0,behavior:'smooth'});}\n"
+         "  else if(a==='cmpadd'){const from=S.tab; b.closest('dialog')?.close(); if(!addKey(v)) return; S.cq=''; S.tab='compare'; if(from!=='compare') window.scrollTo({top:0,behavior:'smooth'});}\n"
          "  else if(a==='cmprm') S.ck=S.ck.filter(k=>k!==v);\n"
          "  else if(a==='cmpref') S.ck=[v].concat(S.ck.filter(k=>k!==v));\n"
          "  else if(a==='cmpclear') S.ck=[];\n"
@@ -134,6 +145,7 @@ h = once(h, "function setLang(v){L=v; try{localStorage.setItem('fsi-lang',v);}ca
          "function setLang(v){L=v; try{localStorage.setItem('fsi-lang',v);localStorage.setItem('tensile-bench/lang',v);}catch(e){}")
 h = once(h, "  lb.textContent=T[L].lang;\n",
          "  lb.textContent=T[L].lang;\n"
+         "  translateBar();\n"
          "  const tl=document.querySelector('.topbar .langico');\n"
          "  if(tl){tl.dataset.v=L==='ar'?'en':'ar';tl.textContent=L==='ar'?'EN':'ع';tl.lang=L==='ar'?'en':'ar';tl.setAttribute('aria-label',L==='ar'?'English':'العربية');tl.title=tl.getAttribute('aria-label');}\n"
          "  setTheme(document.documentElement.dataset.theme,false);\n")

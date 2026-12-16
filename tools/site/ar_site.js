@@ -2,6 +2,13 @@
 (()=>{
 const add=I18N.add, rule=I18N.rule, tr=s=>I18N.tr(s);
 add({
+ 'Explore the materials catalog':'تصفّح فهرس المواد',
+ 'Browse 166 materials':'تصفّح ١٦٦ مادة',
+ 'Compare materials':'مقارنة المواد',
+ 'Import test results':'استيراد نتائج الاختبارات',
+ 'Engineering calculators':'الحاسبات الهندسية',
+ 'Materials and analysis':'المواد والتحليل',
+ '166 materials and test profiles':'١٦٦ مادة وملف اختبار',
  'Tensile Bench — pull-test your 3D prints with an Arduino and a load cell':'Tensile Bench — اختبر شدّ مطبوعاتك ثلاثية الأبعاد باستخدام Arduino وخلية حِمل',
  'Skip to content':'تخطَّ إلى المحتوى','Tensile Bench':'Tensile Bench','Sections':'الأقسام','Results':'النتائج','How it works':'كيف يعمل','Features':'المزايا','Hardware':'العتاد',
  'Questions':'أسئلة','Library':'المكتبة','YouTube channel: Ahmed Alsarraf':'قناة يوتيوب: أحمد الصراف','Instagram: @a_alsarraf80s':'إنستغرام: @a_alsarraf80s',

@@ -4,7 +4,7 @@ S.units=(()=>{try{return localStorage.getItem('tb-units')==='imp'?'imp':'si';}ca
 Object.assign(S,{mchart:['sd','ed','es','kd','ck','hu','ts'].includes(QS.get('chart'))?QS.get('chart'):'sd',
   sel:{req:{ds:null,uts:null,E:null,el:null,T:null,rho:null},fams:[],proc:'any',idx:'s:beam',basis:'typ',orient:'xy',fail:false},
   calc:{mat:'e:al6061',kind:'beam',ov:{},in:{F:1000,L:500,shape:'rect',b:20,h:40,d:20,D:30,t:3,T:50,dT:50,K:1,bc:'cpt'}}});
-const UQ={MPa:[['MPa',1],['ksi',0.1450377]],GPa:[['GPa',1],['Msi',0.1450377]],rho:[['g/cm³',1],['lb/in³',0.0361273]],
+const UQ={impact:[['kJ/m²',1],['ft·lbf/in²',0.475769]],MPa:[['MPa',1],['ksi',0.1450377]],GPa:[['GPa',1],['Msi',0.1450377]],rho:[['g/cm³',1],['lb/in³',0.0361273]],
   C:[['°C',0],['°F',0]],dT:[['K',1],['°F',1.8]],cte:[['µm/m·K',1],['µin/in·°F',0.5555556]],k:[['W/m·K',1],['BTU/h·ft·°F',0.5777893]],
   kic:[['MPa·√m',1],['ksi·√in',0.9100477]],cp:[['J/kg·K',1],['BTU/lb·°F',0.000238846]],sr:[['kN·m/kg',1],['10³ in',4.014630]],
   er:[['MN·m/kg',1],['10⁶ in',4.014630]],mm:[['mm',1],['in',1/25.4]],mm2:[['mm²',1],['in²',1/645.16]],mm4:[['mm⁴',1],['in⁴',1/416231.4]],
@@ -155,6 +155,7 @@ function xv(it,f){
     return null;
   }
   if(it.kind==='fil'){
+    if(it.grade)return f==='hdt'&&it.hdt!=null?{v:it.hdt,t:'typ',s:'grade'}:null;
     const m=FIL_BY_ID(it.id); if(!m) return null;
     if(f==='hdt'&&m.hdt) return {v:m.hdt,t:'typ',s:'tds'};
     if(f==='tg'&&m.tg!=null) return {v:m.tg,t:'typ',s:'tds'};
@@ -182,7 +183,7 @@ function axv(it,a){
     case 'rho': return it.rho>0?{v:it.rho,t:it.kind==='you'?'est':'typ'}:null;
     case 's': {const s=sVal(it); return s.v>0?{v:s.v,lo:s.lo,t:s.t}:null;}
     case 'E': return it.E>0?{v:it.E,t:'typ'}:null;
-    case 'uts': return it.uts>0?{v:it.uts,t:it.kind==='you'?'meas':(it.kind==='eng'&&it.utsTyp==null?'min':'typ')}:null;
+    case 'uts': return it.uts>0&&it.sb!=='flex'?{v:it.uts,t:it.kind==='you'?'meas':(it.kind==='eng'&&it.utsTyp==null?'min':'typ')}:null;
     case 'T': return svc(it);
     default: {const x=xv(it,a); return x&&x.v!=null?x:null;}
   }
@@ -211,7 +212,9 @@ function chartTitles(c){const d=CHD[c], A=t3('ax'); return {xt:axU(A[d.x],d.xq),
 /* ---------- compare: more properties with provenance, and a radar profile ---------- */
 function provOf(it,f){
   const main=(v,t,src)=>v!=null&&isFinite(v)?{v,t,src}:null;
-  const esrc=it.kind==='eng'?ENG.find(e=>e.id===it.id).src.map(s=>'e:'+s):it.kind==='fil'?['tds']:[];
+  if(it.grade&&['impact','vicat','hdt045'].includes(f))return main(it[f==='hdt045'?'hdt':f],'typ',['grade']);
+  if(f==='hdt'&&(it.grade||it.kind!=='fil'))return null;
+  const esrc=it.grade?['grade']:it.kind==='eng'?ENG.find(e=>e.id===it.id).src.map(s=>'e:'+s):it.kind==='fil'?['tds']:[];
   switch(f){
     case 'dens': return main(it.rho,it.kind==='you'?'est':'typ',it.kind==='you'?['tds']:esrc);
     case 'uts': return it.uts>0?{...main(it.uts,it.kind==='you'?'meas':it.kind==='eng'&&it.utsTyp==null?'min':'typ',esrc),mor:it.sb==='flex'}:null;
@@ -224,8 +227,9 @@ function provOf(it,f){
   }
 }
 const XROWS=[['dens','rho'],['uts','MPa'],['ys','MPa'],['z','MPa'],['E','GPa'],['G','GPa'],['nu','-'],['elong','pct'],['hb','HB'],['hrc','HRC'],['kic','kic'],['fat','MPa'],['comp','MPa'],
-  ['cte','cte'],['k','k'],['cp','cp'],['tmax','C'],['hdt','C'],['tg','C'],['sol','C']];
+  ['cte','cte'],['k','k'],['cp','cp'],['tmax','C'],['hdt','C'],['hdt045','C'],['hdt18','C'],['vicat','C'],['impact','impact'],['tg','C'],['sol','C']];
 function srcLabel(k){
+  if(k==='grade')return gradeSource;
   if(k==='tds') return {l:t3('srcTds'),u:null};
   if(k.startsWith('x')){const s=XSRC[+k.slice(1)]; return {l:s.l,u:s.u};}
   const s=k.slice(2); return {l:SRC[s]||s,u:SRC_URL[s]||null};
@@ -239,12 +243,12 @@ function cmpProps(sel){
     if(cells.every(c=>!c)) return;
     rows+='<tr><th scope="row">'+esc(pn[f])+(uu(q)?' <small><span class="ltr">'+uu(q)+'</span></small>':'')+'</th>'+cells.map(c=>{
       if(!c) return '<td class="num">—</td>';
-      const val=c.v==null?'':(f==='nu'?String(+nf(c.v,3)):c.t==='est'?fu(q,c.v):fz(q,c.v));
+      const val=c.v==null?'':(f==='nu'?String(+nf(c.v,3)):fmtLab(q,c.v));
       const r=c.r?(c.v==null?'<span class="ltr">'+esc(rngTxt(q,c.r))+'</span>':'<small class="rg ltr">'+esc(rngTxt(q,c.r))+'</small>'):'';
       const sup=(c.src||[]).map(k=>ni(k)).filter((v,i,a)=>a.indexOf(v)===i).map(n=>'<sup>'+n+'</sup>').join('');
       return '<td class="num'+(c.t==='est'?' est':'')+'"'+(c.why?' title="'+esc(c.why)+'"':'')+'><span class="ltr">'+(c.t==='est'?'≈':'')+val+'</span>'+(c.mor?'<span class="vt vt-mor" title="'+esc(t2('flexB'))+'">MOR</span>':'')+vtb(c.t)+sup+r+'</td>';}).join('')+'</tr>';
   });
-  const head='<tr><th></th>'+sel.map(it=>'<th class="num"><span class="sw" style="background:'+famCol(it.fam)+'"></span><bdi>'+esc(it.name)+'</bdi></th>').join('')+'</tr>';
+  const head='<tr><th>'+t2('prop')+'</th>'+sel.map(it=>'<th class="num"><span class="sw" style="background:'+famCol(it.fam)+'"></span><bdi>'+esc(it.name)+'</bdi></th>').join('')+'</tr>';
   const src='<ol class="srcl">'+notes.map(k=>{const s=srcLabel(k); return '<li class="ltr">'+(s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.l)+'</a>':esc(s.l))+'</li>';}).join('')+'</ol>';
   return '<section class="rank"><h4>'+t3('xT')+'</h4><div class="tscroll"><table class="xtable"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
     '<p class="note">'+t3('xLegend')+' '+t3('fatNote')+'</p>'+src+'</section>';
@@ -307,7 +311,7 @@ function selStr(it){
 function selGet(it,id){
   switch(id){
     case 'ds': return selStr(it);
-    case 'uts': {if(it.kind==='fil') return {v:it.uts,t:'typ'}; const useMin=S.sel.basis==='min', v=useMin?(it.utsMin??it.utsTyp):(it.utsTyp??it.utsMin);
+    case 'uts': {if(it.sb==='flex')return null; if(it.kind==='fil') return {v:it.uts,t:'typ'}; const useMin=S.sel.basis==='min', v=useMin?(it.utsMin??it.utsTyp):(it.utsTyp??it.utsMin);
       return v!=null?{v,t:it.utsMin!=null&&v===it.utsMin&&(useMin||it.utsTyp==null)?'min':'typ'}:null;}
     case 'E': return it.E>0?{v:it.E,t:'typ'}:null;
     case 'el': return it.elong!=null?{v:it.elong,t:'typ'}:null;
